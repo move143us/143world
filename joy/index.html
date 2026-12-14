@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>143 — Love in the code</title>
+<meta name="claude:search" content="An interactive art piece: a slowly spinning, rainbow-tinted Earth floating in deep space while digital rain, like falling Matrix code, streams down its surface. Inside the falling streams, a vertical 1-4-3 lights up in warm red and cream, only over land, including the Hawaiian islands, timed to a beat in a 1-4-3 heartbeat. Viewers drag the globe, tap land to light their own 143, tap along to set the tempo, switch to a vertical 9:16 reel frame and record a clip.">
+<meta name="description" content="A Christmas gift to the world: a spinning Earth where 143, the number Fred Rogers used for “I love you,” keeps lighting up in the falling code.">
+<meta name="theme-color" content="#02030a">
+<link rel="canonical" href="https://143world.org/joy/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="143 World">
+<meta property="og:title" content="Love in the code">
+<meta property="og:description" content="A Christmas gift to the world. Somewhere in the falling code, 143 keeps lighting up.">
+<meta property="og:url" content="https://143world.org/joy/">
+<meta property="og:image" content="https://143world.org/joy/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500&family=Roboto+Slab:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#02030a;--ink:#fdf0d5;--dim:rgba(253,240,213,.72);--red:#c1121f;--hot:#e0283a;--blue:#669bbc;--glass:rgba(9,11,24,.66);--line:rgba(253,240,213,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+.ui{transition:opacity .7s ease}
+body.idle .ui.fade{opacity:0;pointer-events:none}
+body.clean .ui{opacity:0!important;pointer-events:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+#gl{display:block;width:100vw;height:100vh;height:100dvh;touch-action:none;cursor:grab}
+#gl.drag{cursor:grabbing}
+body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0 0 0 1px rgba(253,240,213,.16),0 0 80px rgba(102,155,188,.12)}
+#nogl{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--dim)}
+</style>
+<div id="stage"><canvas id="gl" aria-label="A spinning, rainbow-tinted Earth in space with digital rain flowing over it; a vertical 143 lights up inside the rain over land"></canvas></div>
+<div id="nogl">This piece needs WebGL, which this browser has turned off.</div>
+
+<style>
+#top{position:fixed;top:0;left:0;right:0;padding:max(18px,env(safe-area-inset-top)) 22px 0;pointer-events:none}
+#top h1{margin:0;font:800 clamp(30px,4.2vw,46px)/1.05 "Roboto Slab",Rockwell,Georgia,serif;letter-spacing:-.01em}
+#top p{margin:8px 0 0;max-width:34em;color:var(--dim);font-size:15px}
+#top .brand{margin-top:10px;font-size:13px;color:rgba(253,240,213,.5)}
+#top .brand a{color:inherit;text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(253,240,213,.2)}
+#top .brand a:hover{color:var(--ink)}
+#top .brand a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+<header id="top" class="ui fade">
+  <h1>Love in the code</h1>
+  <p>A Christmas gift to the world. Somewhere in the falling code, 143 keeps lighting up: the number Fred Rogers used for “I love you.” Tap any land to send one, or open Music and press play.</p>
+  <p class="brand">143 World · <a href="https://move143.com" target="_blank" rel="noopener">Move 143</a> · <a href="https://www.instagram.com/move143us/" target="_blank" rel="noopener">@move143us</a></p>
+</header>
+
+<style>
+#hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(9,11,24,.5);color:var(--dim);font-size:14px;white-space:nowrap;transition:opacity 1.2s}
+#hint.gone{opacity:0}
+@media (max-width:700px){#hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 32px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px)}}
+#bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;width:max-content;max-width:calc(100vw - 20px);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
+#bar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:12px;background:transparent;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+#bar button:hover{background:rgba(253,240,213,.09)}
+#bar button:focus-visible,.pop button:focus-visible,.pop input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#bar button[aria-pressed=true]{background:rgba(102,155,188,.3)}
+#bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar #send{background:var(--red);color:#fff}
+#bar #send:hover{background:var(--hot)}
+#bar #musicBtn.on{background:rgba(102,155,188,.3)}
+#bar button[hidden]{display:none}
+#bar #rec.on{background:var(--hot);color:#fff}
+#bar #rec.on .dot{animation:blink 1s steps(2) infinite}
+#beatDot{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.25;flex:none}
+@keyframes blink{50%{opacity:.2}}
+#bar claude-share{display:inline-flex;align-items:center}
+@media (max-width:760px){#bar .lbl{display:none}#bar #send .lbl,#bar #rec.on .lbl,#bar #tempoBtn .lbl,#bar #musicBtn .lbl{display:inline}}
+</style>
+<p id="hint" class="ui">Drag to turn the world · tap land to light up a 143 · open Music to hear Joy to the World</p>
+<nav id="bar" class="ui fade" aria-label="Controls">
+  <button id="play" type="button" title="Pause or play (P)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14"/></svg><span class="lbl">Pause</span></button>
+  <button id="send" type="button" title="Start a 1-4-3 heartbeat on the next bar (Space)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Send 143</span></button>
+  <button id="musicBtn" type="button" aria-haspopup="dialog" title="Songs of joy"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">Music</span></button>
+  <button id="tempoBtn" type="button" hidden aria-haspopup="dialog" title="Sync the rhythm to your song"><span id="beatDot"></span><span class="lbl" id="bpmLbl">120 BPM</span></button>
+  <button id="pal" type="button" title="Switch the rain colors (M)"><svg viewBox="0 0 24 24"><path d="M4 4v6M9 4v10M14 4v4M19 4v12M4 14v2M9 18v2M14 12v8"/></svg><span class="lbl">Rainbow rain</span></button>
+  <button id="reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for Reels (R)"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg><span class="lbl">9:16 Reel</span></button>
+  <button id="rec" type="button" hidden title="Record a clip of the canvas"><svg viewBox="0 0 24 24"><circle class="dot" cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg><span class="lbl">Record</span></button>
+  <button id="clean" type="button" title="Hide all controls (H). Tap the space around the Earth to bring them back"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 5 9 7a12 12 0 0 1-2.6 3.4M6.1 6.2C4.2 7.6 3 9.6 3 12c0 2 4 7 9 7a9.6 9.6 0 0 0 4.2-1"/></svg><span class="lbl">Hide UI</span></button>
+  <button id="fs" type="button" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button>
+</nav>
+
+<style>
+.pop{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 128px);transform:translateX(-50%);width:min(400px,calc(100vw - 24px));padding:18px;border-radius:18px;background:#0b0e1d;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:4}
+.pop[hidden]{display:none}
+.pop h2{margin:0 0 6px;font:800 21px/1.15 "Roboto Slab",Rockwell,Georgia,serif}
+.pop p{margin:0 0 12px;color:var(--dim);font-size:14px}
+#tap{display:block;width:100%;min-height:76px;border-radius:14px;border:0;background:var(--red);color:#fff;font:800 24px/1 "Roboto Slab",Rockwell,Georgia,serif;cursor:pointer;touch-action:manipulation}
+#tap:active{background:var(--hot)}
+#tapInfo{margin:8px 0 12px;min-height:1.4em;text-align:center;color:var(--ink);font-size:14px}
+.pop .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pop label{display:flex;gap:8px;align-items:center;font-weight:600}
+.pop input{width:96px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:#050713;font-size:16px}
+.pop .sm{font-size:13px;margin:12px 0 0}
+.pop .done{margin-left:auto;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+</style>
+<div id="tempo" class="pop" role="dialog" aria-label="Sync the rhythm to your song" hidden>
+  <h2>Sync to “joy”</h2>
+  <p>Play the song and tap along on the beat, starting on a “1”. After eight taps the tempo locks in and the 1·4·3 heartbeat follows the song. The T key taps too.</p>
+  <button id="tap" type="button">Tap</button>
+  <p id="tapInfo" aria-live="polite"></p>
+  <div class="row"><label for="bpm">Tempo</label><input id="bpm" type="number" min="60" max="200" step="0.5" inputmode="decimal"><span>BPM</span><button id="tempoDone" class="done" type="button">Done</button></div>
+  <p class="sm">Every recording starts on bar 1. In the Reels editor, start the song on a downbeat and the heartbeat lands on the beat.</p>
+</div>
+
+<style>
+.pop{max-height:calc(100dvh - 180px);overflow:auto}
+.pop h3{margin:16px 0 8px;font-size:14px;font-weight:700;color:var(--ink)}
+.box{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(193,18,31,.16);border:1px solid rgba(224,40,58,.35)}
+.box div{flex:1;display:grid}
+.box strong{font:800 18px/1.2 "Roboto Slab",Rockwell,Georgia,serif}
+.box span{color:var(--dim);font-size:13px}
+#songBtn{min-height:48px;min-width:88px;padding:0 16px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+#songBtn:hover{background:var(--hot)}
+#tracks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#tracks li{display:grid;gap:6px;padding:10px 12px;border-radius:12px;background:rgba(253,240,213,.05)}
+#tracks b{font-weight:700}
+#tracks small{color:var(--dim);font-size:13px}
+#tracks .links{display:flex;gap:6px;flex-wrap:wrap}
+#tracks a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+#tracks a:hover{background:rgba(253,240,213,.09)}
+#tracks a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+<div id="music" class="pop" role="dialog" aria-label="Songs of joy" hidden>
+  <h2>Songs of joy</h2>
+  <div class="box">
+    <div><strong>Joy to the World</strong><span>Music box. Plays right here, with every 143 on the beat.</span></div>
+    <button id="songBtn" type="button">Play</button>
+  </div>
+  <p class="sm">Words by Isaac Watts (1719), tune by Lowell Mason (1839), both in the public domain. Arranged for this page.</p>
+  <h3>Listen in your music app</h3>
+  <ol id="tracks"></ol>
+  <p class="sm">These open in Spotify, Apple Music or YouTube. The page can’t stream them itself.</p>
+  <div class="row"><button id="musicDone" class="done" type="button">Done</button></div>
+</div>
+
+<style>
+#toast{position:fixed;top:max(18px,env(safe-area-inset-top));right:18px;max-width:min(360px,calc(100vw - 36px));padding:12px 14px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);font-size:14px;opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:6}
+#toast.show{opacity:1;transform:none}
+#clip{position:fixed;inset:0;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.72);z-index:5}
+#clip.show{display:grid}
+#clip .card{display:grid;gap:12px;justify-items:center;padding:16px;border-radius:18px;background:#0b0e1d;border:1px solid var(--line);max-height:calc(100dvh - 40px)}
+#clip video{max-width:min(80vw,560px);max-height:calc(100dvh - 190px);border-radius:10px;background:#000}
+#clip p{margin:0;color:var(--dim);font-size:14px;text-align:center;max-width:36em}
+#clip .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+#clip button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:600}
+#clip button.primary{background:var(--red);border-color:var(--red);color:#fff}
+#clip button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="clip" role="dialog" aria-modal="true" aria-label="Your recorded clip">
+  <div class="card">
+    <video id="clipVid" playsinline loop controls autoplay muted></video>
+    <p id="clipNote"></p>
+    <div class="row"><button id="clipSave" class="primary" type="button">Save clip</button><button id="clipClose" type="button">Close</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const cv = $('#gl');
+const gl = cv.getContext('webgl', {antialias: true, alpha: false, premultipliedAlpha: false});
+
+const toastEl = $('#toast');
+let toastT = 0;
+function toast(msg, ms = 3200) {
+  toastEl.textContent = msg; toastEl.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), ms);
+}
+
+const LAND = ["00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000011000000000111111110000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000111111111111111111111111100000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000111110000111100011111111111111111100000000000011100000000000000000000000000000100000000000000000000000000", "00000000000000000000001111111000000000000001111111111111100000000000000000000000000011000000000111111111000000000000000000000000", "00000000000000000000001111110000011111100000111111111111000000000000000000000000000100001111111111111111111111001111100000000000", "10000011111111111111111111110000011111110000011111111100000000000000001111111000000011111111111111111111111111111111111111111111", "11100111111111111111111111111111111011111100011111110000111000000000111111111001111111111111111111111111111111111111111111111111", "00000011111111111111111111111111100000011000001111000000010000000001111011111111111111111111111111111111111111111111111111111111", "00000011111111111111111111111110000011111000000110000000000000000011110011111111111111111111111111111111111111111111111111111000", "00000001100000001111111111111110000011111100000000000000000000100000110011111111111111111111111111111111111111111100000011000000", "00000000000000000111111111111111111011111110000000000000000001110001001111111111111111111111111111111111111111111000000010000000", "00000000000000000011111111111111111111111111000000000000000001111111111111111111111111111111111111111111111111111110000000000000", "00000000000000000001111111111111111111111111100000000000000000011111111111111111111111111111111111111111111111111110000000000000", "00000000000000000000111111111111001111111000000000000000000000011111111111111111110111111111111111111111111111111000000000000000", "00000000000000000000111111111111111111110000000000000000000001111111101111000011101111111111111111111111111111110010000000000000", "00000000000000000000111111111111111111000000000000000000000001111000010111111111100111111111111111111111111111000000000000000000", "00000000000000000000111111111111111110000000000000000000000001110000000100111111110111111111111111111111111001000100000000000000", "00000000000000000000011111111111111110000000000000000000000000111111000000000111111111111111111111111111111001011100000000000000", "00000000000000000000001111111111111100000000000000000000000001111111100100001111111111111111111111111111111000100000000000000000", "00000000000000000000000111111111001000000000000000000000000011111111111111111111111111111111111111111111111000000000000000000000", "00000000000000000000000001111100000000000000000000000000000111111111111111110111110111111111111111111111111000000000000000000000", "00000002200000000000000000111000000000000000000000000000000111111111111111111111111110001111111111111111110000000000000000000000", "00000002200000000000000000111100100110000000000000000000001111111111111111111011111110000111111001111110000000000000000000000000", "00000002200000000000000000011111100000100000000000000000001111111111111111111101111100000011110001111100000000000000000000000000", "00000000000000000000000000000001110000000000000000000000001111111111111111111101110000000011100000111110000000000000000000000000", "00000000000000000000000000000000010000000000000000000000001111111111111111111110000000000001000000011110000000000000000000000000", "00000000000000000000000000000000001001111100000000000000000111111111111111111111110000000001000000010100000010000000000000000000", "00000000000000000000000000000000000011111110000000000000000011111111111111111111110000000000100000010000000010000000000000000000", "00000000000000000000000000000000000011111111110000000000000000000011111111111111100000000000000000101000110000000000000000000000", "00000000000000000000000000000000000011111111110000000000000000000001111111111111000000000000000000011001110000000000000000000000", "00000000000000000000000000000000000111111111111100000000000000000001111111111110000000000000000000001001111100011000000000000000", "00000000000000000000000000000000000111111111111111100000000000000000111111111100000000000000000000001100001100011110000000000000", "00000000000000000000000000000000000011111111111111110000000000000000111111111100000000000000000000000011000000000111100000000000", "00000000000000000000000000000000000011111111111111100000000000000000011111111100000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000001111111111111100000000000000000011111111100000000000000000000000000000000110010000000000000", "00000000000000000000000000000000000000111111111111000000000000000000111111111100110000000000000000000000000011111011000000000000", "00000000000000000000000000000000000000011111111111000000000000000000111111111000110000000000000000000000000111111111000000000000", "00000000000000000000000000000000000000011111111111000000000000000000011111111001100000000000000000000000011111111111100000000000", "00000000000000000000000000000000000000011111111100000000000000000000011111111000100000000000000000000000111111111111110000000000", "00000000000000000000000000000000000000011111111000000000000000000000011111110000000000000000000000000000011111111111111000000000", "00000000000000000000000000000000000000011111111000000000000000000000001111100000000000000000000000000000011111111111111000000000", "00000000000000000000000000000000000000111111110000000000000000000000001111000000000000000000000000000000011110011111110000000000", "00000000000000000000000000000000000000111111000000000000000000000000000000000000000000000000000000000000000000000111110000000000", "00000000000000000000000000000000000000111111000000000000000000000000000000000000000000000000000000000000000000000011100000000010", "00000000000000000000000000000000000000111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000111000000000000000000000000000000000000000000000000000000000000000000000000000000000001000", "00000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000001110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000110000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "00000000000000000000000000000000000000000100000000000000000000000000000000000000000000000000000001111100000011100000000000000000", "00000000000000000000000000000000000000001110000000000000000000000000000000000111111111111101111111111111111111111111111000000000", "00000000000000000000000000000000000001111110000000000000000111111111111111111111111111111111111111111111111111111111111111110000", "00000000000000000111111111111111111111111110000000000001111111111111111111111111111111111111111111111111111111111111111111111100", "00000001111111111111111111111111111111111111110000011111111111111111111111111111111111111111111111111111111111111111111111111111", "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111", "11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"];
+
+if (!gl) { $('#nogl').style.display = 'grid'; }
+else main();
+
+function main() {
+  // ---------- shader helpers ----------
+  const NOISE = `
+  float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+  float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n3(p);p=p*2.03+vec3(1.7,9.2,3.1);a*=.5;}return s;}
+  vec3 hue(float h){return clamp(abs(mod(h*6.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}
+  `;
+  function prog(vs, fs) {
+    const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(sh)); return sh; };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, 'precision highp float;\n' + fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const nm = gl.getActiveUniform(p, i).name; u[nm] = gl.getUniformLocation(p, nm); }
+    return {p, u, a: name => gl.getAttribLocation(p, name)};
+  }
+
+  const SPHERE_VS = `
+  attribute vec3 aP; attribute vec2 aT;
+  uniform mat4 uP, uM; uniform float uD, uS;
+  varying vec3 vN, vO, vV; varying vec2 vT;
+  void main(){
+    vec3 w=(uM*vec4(aP,1.)).xyz; vN=w; vO=aP; vT=aT;
+    vec3 pos=w*uS+vec3(0.,0.,-uD); vV=-pos;
+    gl_Position=uP*vec4(pos,1.);
+  }`;
+
+  const earthP = prog(SPHERE_VS, NOISE + `
+  uniform sampler2D uTex; uniform float uTime, uPulse, uTint, uBeat; uniform vec3 uL;
+  varying vec3 vN, vO, vV; varying vec2 vT;
+  void main(){
+    vec3 n=normalize(vN), v=normalize(vV);
+    vec3 base=texture2D(uTex,vT).rgb;
+    vec3 p=vO*vec3(2.4,4.4,2.4)+vec3(uTime*.011,0.,uTime*.005);
+    float c=smoothstep(.5,.79,fbm(p));
+    float d=smoothstep(.45,.85,fbm(vO*8.+vec3(0.,0.,uTime*.018)));
+    c=clamp(c*(.7+.6*d),0.,1.)*.86;
+    float dif=max(dot(n,uL),0.);
+    float water=smoothstep(.02,.16,base.b-max(base.r,base.g)*.9);
+    float spec=pow(max(dot(reflect(-uL,n),v),0.),34.)*water*(1.-c)*.55;
+    vec3 col=mix(base,vec3(.97,.98,1.),c)*(.4+.8*dif)+spec;
+    float fr=pow(1.-max(dot(n,v),0.),2.2);
+    float ang=atan(n.y,n.x)/6.2832;
+    vec3 tint=hue(fract(ang+.58+uTime*.006));
+    col=mix(col,col*(.5+tint*.95),uTint);
+    col+=tint*fr*(.7+uBeat*.35);
+    col*=vec3(.94,.88,1.06);
+    col+=vec3(1.,.22,.28)*fr*uPulse*.9+vec3(1.,.9,.8)*uPulse*.05;
+    gl_FragColor=vec4(col,1.);
+  }`);
+
+  const rainP = prog(SPHERE_VS, `
+  uniform sampler2D uTex; uniform float uAmt;
+  varying vec3 vN, vO, vV; varying vec2 vT;
+  void main(){
+    float f=max(dot(normalize(vN),normalize(vV)),0.);
+    vec3 c=texture2D(uTex,vT).rgb;
+    gl_FragColor=vec4(c*uAmt*smoothstep(0.,.42,f)*(.6+.4*f),1.);
+  }`);
+
+  const atmoP = prog(SPHERE_VS, NOISE + `
+  uniform float uTime, uPulse, uBeat;
+  varying vec3 vN, vO, vV; varying vec2 vT;
+  void main(){
+    vec3 n=normalize(vN); float d=dot(n,normalize(vV));
+    float i=pow(clamp(-d*2.15,0.,1.),2.2);
+    float ang=atan(n.y,n.x)/6.2832;
+    vec3 c=mix(vec3(.35,.6,1.),hue(fract(ang+.58+uTime*.006)),.78);
+    c=mix(c,vec3(1.,.3,.35),uPulse*.6);
+    gl_FragColor=vec4(c*i*(1.1+uBeat*.3+uPulse*.9),1.);
+  }`);
+
+  const skyP = prog(`attribute vec2 aP; void main(){gl_Position=vec4(aP,0.,1.);}`, `
+  uniform vec2 uR; uniform float uTime;
+  float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+    return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+  float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n2(p);p=p*2.02+vec2(3.1,1.7);a*=.5;}return s;}
+  void main(){
+    vec2 uv=gl_FragCoord.xy/uR; vec2 p=(uv-.5)*vec2(uR.x/uR.y,1.);
+    float a=fb(p*2.1+vec2(uTime*.004,0.)), b=fb(p*3.6+vec2(4.2,-uTime*.003));
+    vec3 c=vec3(.004,.006,.02);
+    c+=vec3(.17,.05,.24)*pow(a,3.2)*1.1+vec3(.02,.12,.17)*pow(b,4.)*1.2;
+    c*=1.-.5*length(p);
+    gl_FragColor=vec4(c,1.);
+  }`);
+
+  const starP = prog(`
+  attribute vec3 aP; attribute vec3 aS;
+  uniform mat4 uP, uM; uniform float uTime, uPx;
+  varying vec3 vC; varying float vB;
+  void main(){
+    gl_Position=uP*vec4((uM*vec4(aP*120.,1.)).xyz,1.);
+    gl_PointSize=aS.x*uPx;
+    vB=aS.y*(.72+.28*sin(uTime*(.6+aS.z*2.)+aS.z*40.));
+    vC=mix(vec3(.75,.85,1.),vec3(1.,.86,.7),fract(aS.z*7.));
+  }`, `
+  varying vec3 vC; varying float vB;
+  void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d); gl_FragColor=vec4(vC*a*a*vB,1.); }`);
+
+  // ---------- geometry ----------
+  function sphere(seg, rings) {
+    const P = [], T = [], I = [];
+    for (let j = 0; j <= rings; j++) {
+      const v = j / rings, lat = Math.PI / 2 - v * Math.PI;
+      for (let i = 0; i <= seg; i++) {
+        const u = i / seg, lon = u * 2 * Math.PI - Math.PI;
+        P.push(Math.cos(lat) * Math.sin(lon), Math.sin(lat), Math.cos(lat) * Math.cos(lon)); T.push(u, v);
+      }
+    }
+    for (let j = 0; j < rings; j++) for (let i = 0; i < seg; i++) {
+      const a = j * (seg + 1) + i, b = a + seg + 1;
+      I.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+    const buf = (data, tgt = gl.ARRAY_BUFFER) => { const b = gl.createBuffer(); gl.bindBuffer(tgt, b); gl.bufferData(tgt, data, gl.STATIC_DRAW); return b; };
+    return {p: buf(new Float32Array(P)), t: buf(new Float32Array(T)), i: buf(new Uint16Array(I), gl.ELEMENT_ARRAY_BUFFER), n: I.length};
+  }
+  const sph = sphere(128, 64);
+  const tri = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tri);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+
+  const STARS = 4200, sp = new Float32Array(STARS * 3), ss = new Float32Array(STARS * 3);
+  for (let i = 0; i < STARS; i++) {
+    let x, y, z;
+    if (i < 2600) {
+      do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 1 || x * x + y * y + z * z < .01);
+    } else {
+      const t = Math.random() * Math.PI * 2, w = (Math.random() + Math.random() + Math.random() - 1.5) * .16;
+      x = Math.cos(t); y = w; z = Math.sin(t);
+      const c = Math.cos(1.05), s = Math.sin(1.05); const y2 = y * c - x * s; x = y * s + x * c; y = y2;
+    }
+    const l = Math.hypot(x, y, z); sp.set([x / l, y / l, z / l], i * 3);
+    const big = Math.random() < .06;
+    ss.set([big ? 2.2 + Math.random() * 1.6 : .9 + Math.random() * 1.1, (i < 2600 ? .55 : .32) + Math.random() * (big ? .6 : .4), Math.random()], i * 3);
+  }
+  const starBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.bufferData(gl.ARRAY_BUFFER, sp, gl.STATIC_DRAW);
+  const starSBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, starSBuf); gl.bufferData(gl.ARRAY_BUFFER, ss, gl.STATIC_DRAW);
+
+  // ---------- textures ----------
+  function makeTex(src) {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, src);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([14, 40, 92]));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, src ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    if (src) gl.generateMipmap(gl.TEXTURE_2D);
+    return t;
+  }
+  const aniso = gl.getExtension('EXT_texture_filter_anisotropic');
+  let earthTex = makeTex(null);
+  const img = new Image();
+  img.onload = () => {
+    earthTex = makeTex(img);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+  };
+  img.src = 'earth.jpg';
+
+  // ---------- digital rain on a world-map-shaped canvas ----------
+  const RW = 2048, RH = 1024, CELL = 16, COLS = RW / CELL, ROWS = RH / CELL, TICK = .06;
+  const rc = document.createElement('canvas'); rc.width = RW; rc.height = RH;
+  const rx = rc.getContext('2d', {alpha: false});
+  rx.fillStyle = '#000'; rx.fillRect(0, 0, RW, RH);
+  rx.textBaseline = 'middle'; rx.textAlign = 'center';
+  const GLYPHS = 'ｦｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0256789Z:.=*+-<>¦|';
+  const rnd = () => GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  const RAIN_FONT = `500 ${CELL - 2}px "Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","MS Gothic",monospace`;
+  const LOVE_FONT = s => `800 ${Math.round((CELL + 1) * s)}px "Roboto Slab",Rockwell,Georgia,serif`;
+  try { document.fonts.load(RAIN_FONT, 'ｱ1'); document.fonts.load(LOVE_FONT(1), '143'); } catch (e) {}
+  const rainTex = makeTex(null);
+  gl.bindTexture(gl.TEXTURE_2D, rainTex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+
+  let palette = 0;
+  const cols = Array.from({length: COLS}, () => ({y: -Math.random() * ROWS * 1.5, s: .3 + Math.random() * .65, r: -1, len: 8 + Math.random() * 30}));
+  const trail = (c, t) => palette ? 'hsl(140 90% 52%)' : `hsl(${(c / COLS * 360 + t * 9) % 360} 92% 62%)`;
+  const head = (c, t) => palette ? 'hsl(140 100% 90%)' : `hsl(${(c / COLS * 360 + t * 9) % 360} 100% 90%)`;
+  function glyph(ch, c, r, color, alpha = 1, mirror = true) {
+    const x = c * CELL + CELL / 2, y = r * CELL + CELL / 2;
+    rx.globalAlpha = alpha; rx.fillStyle = color;
+    if (mirror) { rx.save(); rx.translate(x, y); rx.scale(-1, 1); rx.fillText(ch, 0, 0); rx.restore(); }
+    else rx.fillText(ch, x, y);
+    rx.globalAlpha = 1;
+  }
+
+  // land: '1' land, '2' Hawaii; a vertical 143 needs land in all three cells
+  const landAt = (c, r) => r >= 0 && r < ROWS && LAND[r][(c % COLS + COLS) % COLS] !== '0';
+  const landOK = (c, top) => landAt(c, top) && landAt(c, top + 1) && landAt(c, top + 2);
+
+  // flares: a vertical 1-4-3 that falls in with a rain stream, then lights up on a beat
+  const flares = [];
+  let pulse = 0;
+  function rainTick(t) {
+    rx.fillStyle = 'rgba(0,0,0,0.075)'; rx.fillRect(0, 0, RW, RH);
+    rx.font = RAIN_FONT;
+    for (let i = 0; i < 40; i++) {
+      const c = (Math.random() * COLS) | 0, r = (Math.random() * ROWS) | 0;
+      glyph(rnd(), c, r, trail(c, t), .38);
+    }
+    for (let c = 0; c < COLS; c++) {
+      const k = cols[c]; k.y += k.s;
+      const r = Math.floor(k.y);
+      if (r !== k.r) {
+        if (k.r >= 0 && k.r < ROWS) { rx.fillStyle = '#000'; rx.fillRect(c * CELL, k.r * CELL, CELL, CELL); glyph(rnd(), c, k.r, trail(c, t)); }
+        if (r >= 0 && r < ROWS) { rx.fillStyle = '#000'; rx.fillRect(c * CELL, r * CELL, CELL, CELL); glyph(rnd(), c, r, head(c, t)); }
+        k.r = r;
+      }
+      if (k.y > ROWS + k.len && !k.held) { k.y = -Math.random() * 30; k.s = .3 + Math.random() * .65; k.r = -1; }
+    }
+    for (let i = flares.length - 1; i >= 0; i--) {
+      const f = flares[i];
+      if (t < f.spawn) continue;
+      const k = cols[f.c];
+      if (!f.hooked) { // steer this column's stream so it writes 1, 4, 3 just before the beat
+        const ticks = Math.max(3, (f.ign - t) / TICK);
+        k.y = f.top - 9; k.r = Math.floor(k.y); k.s = Math.min(2.2, Math.max(.25, 11.5 / ticks)); k.held = true;
+        f.hooked = true;
+      }
+      if (t < f.ign) {
+        rx.font = RAIN_FONT;
+        for (let j = 0; j < 3; j++) {
+          if (k.y < f.top + j) break;
+          const rr = f.top + j;
+          rx.fillStyle = '#000'; rx.fillRect(f.c * CELL, rr * CELL, CELL, CELL);
+          glyph('143'[j], f.c, rr, Math.floor(k.y) === rr ? head(f.c, t) : trail(f.c, t), 1, false);
+        }
+        continue;
+      }
+      k.held = false;
+      if (!f.lit) { f.lit = true; pulse = Math.max(pulse, f.strong ? 1 : .35); }
+      const a = t - f.ign, life = f.hold + f.decay;
+      if (a >= life) { flares.splice(i, 1); continue; }
+      const on = a < .07 ? a / .07 : a < f.hold ? 1 : 1 - (a - f.hold) / f.decay;
+      const s = f.s, cx = f.c * CELL + CELL / 2, cy = (f.top + 1.5) * CELL, step = CELL * s * .98, w = CELL * s, h = step * 3;
+      const draw = dx => {
+        rx.fillStyle = '#000'; rx.shadowColor = '#000'; rx.shadowBlur = CELL * 1.3 * s;
+        rx.fillRect(cx - w / 2 - 2 + dx, cy - h / 2, w + 4, h);
+        rx.fillRect(cx - w / 2 - 2 + dx, cy - h / 2, w + 4, h);
+        rx.font = LOVE_FONT(s);
+        rx.shadowColor = `rgba(255,40,60,${.85 * on})`; rx.shadowBlur = 11 * s * on;
+        rx.fillStyle = `rgba(255,${Math.round(150 + 90 * on)},${Math.round(130 + 85 * on)},${.4 + .6 * on})`;
+        for (let j = 0; j < 3; j++) rx.fillText('143'[j], cx + dx, cy + (j - 1) * step);
+        rx.shadowBlur = 0; rx.shadowColor = 'transparent';
+      };
+      draw(0);
+      if (cx - w < 0) draw(RW); else if (cx + w > RW) draw(-RW);
+    }
+  }
+  function uploadRain() {
+    gl.bindTexture(gl.TEXTURE_2D, rainTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, rc);
+    gl.generateMipmap(gl.TEXTURE_2D);
+  }
+
+  // ---------- camera, globe orientation ----------
+  const FOV = 32 * Math.PI / 180, TILT = -0.2;
+  let yaw = 118 * Math.PI / 180, pitch = 0.34, zoom = 1, spin = 2 * Math.PI / 110;
+  let vYaw = 0, vPitch = 0, dist = 4, aspect = 1;
+  function rot() {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), cz = Math.cos(TILT), sz = Math.sin(TILT), cx = Math.cos(pitch), sx = Math.sin(pitch);
+    const Ry = [[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]], Rz = [[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]], Rx = [[1, 0, 0], [0, cx, -sx], [0, sx, cx]];
+    const mul = (A, B) => A.map(row => [0, 1, 2].map(j => row[0] * B[0][j] + row[1] * B[1][j] + row[2] * B[2][j]));
+    return mul(Rx, mul(Rz, Ry));
+  }
+  const m4 = R => new Float32Array([R[0][0], R[1][0], R[2][0], 0, R[0][1], R[1][1], R[2][1], 0, R[0][2], R[1][2], R[2][2], 0, 0, 0, 0, 1]);
+  function persp(a) { const t = 1 / Math.tan(FOV / 2), n = .1, f = 400; return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); }
+  let reel = false;
+  function fit() {
+    const tv = Math.tan(FOV / 2), R = 1.14;
+    const fillV = reel ? .62 : .8, fillH = reel ? .92 : .9;
+    dist = Math.max(R / (fillV * tv), R / (fillH * tv * aspect)) / zoom;
+  }
+  function cellOf(w, R) {
+    const o = [R[0][0] * w[0] + R[1][0] * w[1] + R[2][0] * w[2], R[0][1] * w[0] + R[1][1] * w[1] + R[2][1] * w[2], R[0][2] * w[0] + R[1][2] * w[1] + R[2][2] * w[2]];
+    const lat = Math.asin(Math.max(-1, Math.min(1, o[1]))), lon = Math.atan2(o[0], o[2]);
+    return {c: Math.floor((lon + Math.PI) / (2 * Math.PI) * COLS) % COLS, r: Math.max(1, Math.min(ROWS - 2, Math.floor((Math.PI / 2 - lat) / Math.PI * ROWS)))};
+  }
+  function viewZ(latDeg, lonDeg) { // how squarely a place faces the camera (1 = dead centre)
+    const la = latDeg * Math.PI / 180, lo = lonDeg * Math.PI / 180, R = rot();
+    const o = [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+    return R[2][0] * o[0] + R[2][1] * o[1] + R[2][2] * o[2];
+  }
+  function pick(clientX, clientY) {
+    const b = cv.getBoundingClientRect();
+    const nx = ((clientX - b.left) / b.width) * 2 - 1, ny = 1 - ((clientY - b.top) / b.height) * 2;
+    const tv = Math.tan(FOV / 2);
+    let d = [nx * tv * aspect, ny * tv, -1]; const l = Math.hypot(...d); d = d.map(x => x / l);
+    const bq = -dist * d[2], disc = bq * bq - (dist * dist - 1.012 * 1.012);
+    if (disc < 0) return null;
+    const t = bq - Math.sqrt(disc), p = [t * d[0], t * d[1], t * d[2] + dist];
+    const n = Math.hypot(...p);
+    return cellOf(p.map(x => x / n), rot());
+  }
+  const busy = c => flares.some(f => Math.abs(f.c - c) < 2);
+  function randomLand(cone = 52) {
+    const cz = Math.cos(cone * Math.PI / 180), R = rot();
+    for (let i = 0; i < 80; i++) {
+      let w; do { w = [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]; const l = Math.hypot(...w); w = w.map(x => x / l); } while (w[2] < cz);
+      const p = cellOf(w, R), top = p.r - 1;
+      if (landOK(p.c, top) && !busy(p.c)) return {c: p.c, top};
+    }
+    return null;
+  }
+  const hawaiiVisible = () => viewZ(20.5, -157.3) > .3;
+  const hawaii = () => { const c = Math.random() < .5 ? 7 : 8; return busy(c) ? null : {c, top: 23}; };
+  function nearestLand(p) {
+    for (let rad = 0; rad <= 6; rad++)
+      for (let dc = -rad; dc <= rad; dc++) for (let dr = -rad; dr <= rad; dr++) {
+        if (Math.max(Math.abs(dc), Math.abs(dr)) !== rad) continue;
+        const c = (p.c + dc + COLS) % COLS, top = p.r - 1 + dr;
+        if (landOK(c, top)) return {c, top};
+      }
+    return null;
+  }
+
+  // ---------- beat clock ----------
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !reduce, T = 0, rainAcc = 0;
+  let bpm = 120; try { const v = parseFloat(localStorage.getItem('143-bpm')); if (v >= 60 && v <= 200) bpm = v; } catch (e) {}
+  let beatLen = 60 / bpm, beat0 = 0, nextBeat = 0, phraseBase = 0;
+  const SONG_BPM = 90, SONG_BEATS = 40;
+  const song = {on: false, aAnchor: 0, tAnchor: 0, k: 0, i: 0, timer: 0, bus: null, saved: 120};
+  const PRE = 1.1; // seconds a stream needs to fall in before the 143 lights
+  function addFlare(spot, ign, o) {
+    if (!spot) return;
+    flares.push({c: spot.c, top: spot.top, ign, spawn: Math.max(T, ign - PRE), s: o.s || 1, hold: o.hold, decay: o.decay, strong: !!o.strong});
+  }
+  // 8-bar phrase: bar 1 breathes, then 1 · 4 · 3 on the beat, then four bars of scattered 143s
+  function onBeat(n, t) {
+    if (song.on) { // Joy to the World: 1 on "Joy!", 4 on "let earth receive her", 3 on the last "and nature sing"
+      const p = n % SONG_BEATS, B = beatLen;
+      const strong = {s: 1.35, hold: 2.6 * B, decay: 1.6 * B, strong: true};
+      const soft = {s: 1.15, hold: 1.8 * B, decay: 1.6 * B};
+      if (p === 0) addFlare(hawaiiVisible() ? hawaii() || randomLand() : randomLand(), t, strong);
+      else if (p >= 8 && p <= 11) addFlare(randomLand(), t, strong);
+      else if (p === 32 || p === 34 || p === 36) addFlare(randomLand(), t, strong);
+      else if ((p === 16 || p === 20 || p === 24 || p === 28) && Math.random() < .55) addFlare(hawaiiVisible() && Math.random() < .3 ? hawaii() : randomLand(), t, soft);
+      return;
+    }
+    const pos = ((n - phraseBase) % 32 + 32) % 32, bar = pos >> 2, b = pos & 3, B = beatLen;
+    const strong = {s: 1.2, hold: 2.6 * B, decay: 1.6 * B, strong: true};
+    const soft = {s: 1, hold: 1.8 * B, decay: 1.6 * B};
+    if (bar === 1 && b === 0) addFlare(hawaiiVisible() ? hawaii() || randomLand() : randomLand(), t, strong);
+    else if (bar === 2) addFlare(randomLand(), t, strong);
+    else if (bar === 3 && b < 3) addFlare(randomLand(), t, strong);
+    else if (bar >= 4 && b === 0 && Math.random() < .7) addFlare(hawaiiVisible() && Math.random() < .3 ? hawaii() : randomLand(), t, soft);
+    else if ((bar === 0 || bar >= 4) && b === 2 && Math.random() < .3) addFlare(randomLand(), t, soft);
+  }
+  function schedule() {
+    while (beat0 + nextBeat * beatLen <= T + PRE + .15) { onBeat(nextBeat, beat0 + nextBeat * beatLen); nextBeat++; }
+  }
+  function resetGrid(startNow) { // beat 0 = now, bar 1 of the phrase
+    beat0 = T; nextBeat = 0; phraseBase = 0;
+    for (let i = flares.length - 1; i >= 0; i--) if (!flares[i].lit) { cols[flares[i].c].held = false; flares.splice(i, 1); }
+  }
+  function setBpm(v, keepPhase) {
+    v = Math.round(Math.max(60, Math.min(200, v)) * 10) / 10;
+    if (!isFinite(v)) return;
+    const n = (T - beat0) / beatLen;
+    bpm = v; beatLen = 60 / bpm;
+    if (keepPhase) { beat0 = T - n * beatLen; }
+    nextBeat = Math.ceil((T - beat0) / beatLen);
+    for (let i = flares.length - 1; i >= 0; i--) if (!flares[i].lit && !flares[i].hooked) flares.splice(i, 1);
+    $('#bpmLbl').textContent = `${bpm} BPM`; $('#bpm').value = bpm;
+    try { localStorage.setItem('143-bpm', String(bpm)); } catch (e) {}
+  }
+  function heartbeatSoon() { // the next bar becomes "1"
+    const bar = Math.ceil(nextBeat / 4) * 4;
+    phraseBase = bar - 4;
+  }
+
+  // ---------- sizing ----------
+  function resize() {
+    const b = cv.getBoundingClientRect();
+    if (reel) { cv.width = 1080; cv.height = 1920; }
+    else { const pr = Math.min(window.devicePixelRatio || 1, 2); cv.width = Math.round(b.width * pr); cv.height = Math.round(b.height * pr); }
+    aspect = cv.width / cv.height; fit();
+  }
+  new ResizeObserver(resize).observe(cv);
+
+  // ---------- draw ----------
+  function bindSphere(P) {
+    const ap = P.a('aP'), at2 = P.a('aT');
+    gl.bindBuffer(gl.ARRAY_BUFFER, sph.p); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 3, gl.FLOAT, false, 0, 0);
+    if (at2 >= 0) { gl.bindBuffer(gl.ARRAY_BUFFER, sph.t); gl.enableVertexAttribArray(at2); gl.vertexAttribPointer(at2, 2, gl.FLOAT, false, 0, 0); }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, sph.i);
+  }
+  const L = (() => { const v = [-.55, .42, .72], l = Math.hypot(...v); return v.map(x => x / l); })();
+  function draw(beatEnv) {
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const P = persp(aspect), R = rot(), M = m4(R);
+
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+    gl.useProgram(skyP.p);
+    gl.uniform2f(skyP.u.uR, cv.width, cv.height); gl.uniform1f(skyP.u.uTime, T);
+    const sa = skyP.a('aP'); gl.bindBuffer(gl.ARRAY_BUFFER, tri); gl.enableVertexAttribArray(sa); gl.vertexAttribPointer(sa, 2, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disableVertexAttribArray(sa);
+
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    gl.useProgram(starP.p);
+    const st = T * .004, cs = Math.cos(st), sn = Math.sin(st);
+    gl.uniformMatrix4fv(starP.u.uP, false, P);
+    gl.uniformMatrix4fv(starP.u.uM, false, new Float32Array([cs, 0, -sn, 0, 0, 1, 0, 0, sn, 0, cs, 0, 0, 0, 0, 1]));
+    gl.uniform1f(starP.u.uTime, T); gl.uniform1f(starP.u.uPx, Math.max(1, cv.height / 900) * (reel ? 1.4 : 1.15));
+    const s1 = starP.a('aP'), s2 = starP.a('aS');
+    gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.enableVertexAttribArray(s1); gl.vertexAttribPointer(s1, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, starSBuf); gl.enableVertexAttribArray(s2); gl.vertexAttribPointer(s2, 3, gl.FLOAT, false, 0, 0);
+    gl.drawArrays(gl.POINTS, 0, STARS);
+    gl.disableVertexAttribArray(s2);
+
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
+    const common = (Pg, scale) => {
+      gl.useProgram(Pg.p); bindSphere(Pg);
+      gl.uniformMatrix4fv(Pg.u.uP, false, P); gl.uniformMatrix4fv(Pg.u.uM, false, M);
+      gl.uniform1f(Pg.u.uD, dist); gl.uniform1f(Pg.u.uS, scale);
+    };
+    gl.depthMask(false); gl.cullFace(gl.FRONT);
+    common(atmoP, 1.11); gl.uniform1f(atmoP.u.uTime, T); gl.uniform1f(atmoP.u.uPulse, pulse); gl.uniform1f(atmoP.u.uBeat, beatEnv);
+    gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    gl.disable(gl.BLEND); gl.depthMask(true); gl.cullFace(gl.BACK);
+    common(earthP, 1);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, earthTex); gl.uniform1i(earthP.u.uTex, 0);
+    gl.uniform1f(earthP.u.uTime, T); gl.uniform1f(earthP.u.uPulse, pulse); gl.uniform1f(earthP.u.uTint, .32); gl.uniform1f(earthP.u.uBeat, beatEnv);
+    gl.uniform3f(earthP.u.uL, L[0], L[1], L[2]);
+    gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
+    common(rainP, 1.012);
+    gl.bindTexture(gl.TEXTURE_2D, rainTex); gl.uniform1i(rainP.u.uTex, 0);
+    gl.uniform1f(rainP.u.uAmt, (palette ? 1.2 : 1.15) * (1 + .1 * beatEnv));
+    gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    gl.depthMask(true);
+  }
+
+  const dot = $('#beatDot');
+  let last = performance.now(), dragging = false;
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (playing) {
+      if (song.on && actx) T = song.tAnchor + (actx.currentTime - song.aAnchor); else T += dt;
+      yaw += spin * dt;
+      schedule();
+      rainAcc += dt; let dirty = false;
+      while (rainAcc > TICK) { rainTick(T); rainAcc -= TICK; dirty = true; }
+      if (flares.some(f => !f.lit && f.ign <= T)) { rainTick(T); rainAcc = 0; dirty = true; } // light exactly on the beat
+      if (dirty) uploadRain();
+      pulse *= Math.exp(-dt * 2.4);
+    }
+    const ph = (T - beat0) / beatLen, fr = ph - Math.floor(ph), down = (Math.floor(ph) % 4 + 4) % 4 === 0;
+    const beatEnv = Math.exp(-fr * 7) * (down ? 1 : .6);
+    dot.style.opacity = (.25 + .75 * beatEnv).toFixed(2);
+    if (!dragging) {
+      yaw += vYaw * dt; pitch += vPitch * dt;
+      vYaw *= Math.exp(-dt * 2.5); vPitch *= Math.exp(-dt * 2.5);
+      pitch += (Math.max(-.2, Math.min(.75, pitch)) - pitch) * Math.min(1, dt * 2);
+    }
+    pitch = Math.max(-1.25, Math.min(1.25, pitch));
+    draw(playing ? beatEnv : 0);
+    requestAnimationFrame(frame);
+  }
+  for (let i = 0; i < 40; i++) rainTick(0);
+  uploadRain();
+  requestAnimationFrame(frame);
+
+  // ---------- input ----------
+  const ptrs = new Map(); let downAt = null, pinch0 = 0, zoom0 = 1;
+  cv.addEventListener('pointerdown', e => {
+    cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (ptrs.size === 1) { dragging = true; downAt = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0}; vYaw = vPitch = 0; cv.classList.add('drag'); }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; downAt = null; }
+  });
+  cv.addEventListener('pointermove', e => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoom = Math.max(.6, Math.min(2.2, zoom0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0)); fit(); return; }
+    const k = 3.2 / cv.getBoundingClientRect().height;
+    yaw += dx * k; pitch += dy * k;
+    vYaw = dx * k * 60; vPitch = dy * k * 60;
+    if (downAt) downAt.moved += Math.abs(dx) + Math.abs(dy);
+  });
+  const up = e => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size === 0) {
+      dragging = false; cv.classList.remove('drag');
+      if (downAt && downAt.moved < 8 && performance.now() - downAt.t < 400) tap(e.clientX, e.clientY);
+      downAt = null;
+    }
+  };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(.6, Math.min(2.2, zoom * Math.exp(-e.deltaY * .0012))); fit(); }, {passive: false});
+  let oceanTold = false;
+  function tap(x, y) {
+    const p = pick(x, y);
+    if (!p) { if (document.body.classList.contains('clean')) setClean(false); return; }
+    if (!playing) { toast('Paused. Press play to watch it light up.'); return; }
+    const spot = nearestLand(p);
+    if (!spot) { if (!oceanTold) { toast('143s only bloom on land. Try a continent, or Hawaii.'); oceanTold = true; } return; }
+    const k = Math.ceil((T + .45 - beat0) / beatLen); // land on the next beat
+    flares.forEach(f => { if (f.c === spot.c && !f.lit) f.c = -1; });
+    for (let i = flares.length - 1; i >= 0; i--) if (flares[i].c < 0) flares.splice(i, 1);
+    flares.push({c: spot.c, top: spot.top, ign: beat0 + k * beatLen, spawn: T, s: 1.5, hold: 3 * beatLen, decay: 2 * beatLen, strong: true});
+  }
+
+  // ---------- controls ----------
+  const playBtn = $('#play'), palBtn = $('#pal'), reelBtn = $('#reel'), recBtn = $('#rec');
+  function setPlay(v) {
+    playing = v;
+    if (song.on && actx) { try { v ? actx.resume() : actx.suspend(); } catch (e) {} }
+    playBtn.querySelector('.lbl').textContent = v ? 'Pause' : 'Play';
+    $('#playIcon').setAttribute('d', v ? 'M8 5v14M16 5v14' : 'M7 4.5v15l12-7.5z');
+  }
+  function setPal(v) { palette = v; palBtn.querySelector('.lbl').textContent = v ? 'Matrix rain' : 'Rainbow rain'; }
+  function setReel(v) {
+    reel = v; document.body.classList.toggle('reel', v); reelBtn.setAttribute('aria-pressed', String(v));
+    requestAnimationFrame(resize);
+  }
+  function setClean(v) { document.body.classList.toggle('clean', v); if (v) toast('Controls hidden. Press H, or tap the space around the Earth, to bring them back.', 2600); }
+  function full() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else { const r = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => toast('Full screen is not available in this view.')); }
+    } catch (e) { toast('Full screen is not available in this view.'); }
+  }
+  playBtn.onclick = () => setPlay(!playing);
+  function sendLove() { if (!playing) setPlay(true); if (song.on) { const k = Math.ceil((T + .5 - beat0) / beatLen); addFlare(randomLand(), beat0 + k * beatLen, {s: 1.35, hold: 2.6 * beatLen, decay: 1.6 * beatLen, strong: true}); } else heartbeatSoon(); }
+  $('#send').onclick = sendLove;
+  palBtn.onclick = () => setPal(palette ? 0 : 1);
+  reelBtn.onclick = () => setReel(!reel);
+  $('#clean').onclick = () => setClean(true);
+  $('#fs').onclick = full;
+  setPlay(playing);
+  setBpm(bpm, false);
+  if (reduce) toast('Motion is paused because your device asks for reduced motion. Press play to start.', 5000);
+
+  // tempo: tap along, starting on a "1"
+  const pop = $('#tempo'), tapInfo = $('#tapInfo'), bpmIn = $('#bpm');
+  let taps = [], tapClock = 0;
+  function openTempo(v) { if (v) openMusic(false); pop.hidden = !v; if (v) { taps = []; tapInfo.textContent = `Now ${bpm} BPM. Tap on the beat to change it.`; $('#tap').focus(); } }
+  function doTap() {
+    if (song.on) { tapInfo.textContent = 'The music box sets the tempo while it plays.'; return; }
+    if (!playing) setPlay(true);
+    const now = performance.now();
+    if (taps.length && now - taps[taps.length - 1].ms > 2200) taps = [];
+    taps.push({ms: now, t: T});
+    clearTimeout(tapClock);
+    if (taps.length < 4) { tapInfo.textContent = `Keep tapping… ${taps.length}`; return; }
+    const iv = []; for (let i = 1; i < taps.length; i++) iv.push(taps[i].ms - taps[i - 1].ms);
+    const sorted = [...iv].sort((a, b) => a - b), med = sorted[sorted.length >> 1];
+    const good = iv.filter(x => Math.abs(x - med) < med * .18);
+    const avg = good.reduce((a, b) => a + b, 0) / good.length;
+    let v = 60000 / avg; v = Math.round(v * 2) / 2;
+    if (taps.length >= 8) {
+      setBpm(v, false);
+      // the first tap was a "1": line the bars up with it
+      const first = taps.find(x => true), n = Math.round((T - first.t) / beatLen);
+      beat0 = T - n * beatLen - ((T - first.t) - n * beatLen);
+      beat0 = first.t; nextBeat = Math.ceil((T - beat0) / beatLen); phraseBase = 0;
+      tapInfo.textContent = `Locked: ${bpm} BPM. Keep tapping to refine, or press Done.`;
+    } else tapInfo.textContent = `About ${v} BPM… ${8 - taps.length} more`;
+  }
+  $('#tempoBtn').onclick = () => openTempo(pop.hidden);
+  $('#tempoDone').onclick = () => openTempo(false);
+  $('#tap').addEventListener('pointerdown', e => { e.preventDefault(); doTap(); });
+  $('#tap').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); doTap(); } });
+  bpmIn.addEventListener('change', () => { if (song.on) { bpmIn.value = bpm; return; } const v = parseFloat(bpmIn.value); if (v >= 60 && v <= 200) setBpm(v, true); else bpmIn.value = bpm; });
+
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea')) return;
+    const k = e.key.toLowerCase();
+    if (k === ' ') { e.preventDefault(); sendLove(); }
+    else if (k === 't') doTap();
+    else if (k === 'p') setPlay(!playing);
+    else if (k === 'm') setPal(palette ? 0 : 1);
+    else if (k === 'r') setReel(!reel);
+    else if (k === 'h') setClean(!document.body.classList.contains('clean'));
+    else if (k === 'f') full();
+    else if (k === 'escape') { closeClip(); openTempo(false); openMusic(false); }
+    wake();
+  });
+
+  let idleT = 0;
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!rec && pop.hidden && $('#music').hidden) document.body.classList.add('idle'); }, 3800); }
+  ['pointermove', 'pointerdown'].forEach(ev => addEventListener(ev, wake, {passive: true}));
+  wake();
+  setTimeout(() => $('#hint').classList.add('gone'), 9000);
+
+
+  // ---------- music box: Joy to the World (public domain), played live in time with the 143s ----------
+  // melody in eighth notes (2/4, key of D): Isaac Watts 1719 / Lowell Mason 1839
+  const MEL = [[74,2],[73,1.5],[71,.5],[69,3],[67,1],[66,2],[64,2],[62,3],[69,1],[71,3],[71,1],[73,3],[73,1],[74,3],[74,1],
+    [74,1],[73,1],[71,1],[69,1],[69,1.5],[67,.5],[66,1],[74,1],[74,1],[73,1],[71,1],[69,1],[69,1.5],[67,.5],[66,1],[66,1],
+    [66,1],[66,1],[66,1],[66,.5],[67,.5],[69,3],[67,.5],[66,.5],[64,1],[64,1],[64,1],[64,.5],[66,.5],[67,3],[66,.5],[64,.5],
+    [62,1],[74,2],[71,1],[69,1.5],[67,.5],[66,1],[67,1],[66,2],[64,2],[62,4]];
+  const NOTES = []; { let b = 0; for (const [m, e] of MEL) { NOTES.push({b, m, d: e / 2}); b += e / 2; } }
+  const CH = {D: [38, [57, 62, 66]], G: [43, [55, 59, 62]], A: [45, [57, 61, 64]]};
+  const CHORDS = [[0,'D'],[4,'G'],[5,'A'],[6,'D'],[8,'G'],[10,'A'],[12,'D'],[26,'A'],[30,'D'],[31,'G'],[32,'D'],[33,'G'],[34,'D'],[35,'A'],[36,'D']];
+  const EV = [];
+  NOTES.forEach(n => EV.push({b: n.b, kind: 'mel', m: n.m, d: n.d}));
+  CHORDS.forEach(([b, c], i) => { const end = i + 1 < CHORDS.length ? CHORDS[i + 1][0] : 38; EV.push({b, kind: 'ch', c, d: end - b}); });
+  EV.sort((a, b) => a.b - b.b);
+  let actx = null, master = null, verb = null, recDest = null;
+  function ensureAudio() {
+    if (actx) return true;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+    actx = new AC();
+    const comp = actx.createDynamicsCompressor(); comp.connect(actx.destination);
+    master = actx.createGain(); master.gain.value = .8; master.connect(comp);
+    try { recDest = actx.createMediaStreamDestination(); master.connect(recDest); } catch (e) { recDest = null; }
+    verb = actx.createConvolver();
+    const len = actx.sampleRate * 2.6, ir = actx.createBuffer(2, len, actx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    verb.buffer = ir; const wet = actx.createGain(); wet.gain.value = .32; verb.connect(wet); wet.connect(master);
+    return true;
+  }
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  function bell(bus, t, m, dur, vel) {
+    const g = actx.createGain(); g.connect(bus);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .006); g.gain.exponentialRampToValueAtTime(.0006, t + 1.5 + dur * .5);
+    [[1, 1], [2, .42], [3, .16], [4.2, .07]].forEach(([r, a]) => {
+      const o = actx.createOscillator(), og = actx.createGain(); o.type = 'sine'; o.frequency.value = hz(m) * r; og.gain.value = a;
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + 2.2 + dur * .5);
+    });
+  }
+  function pad(bus, t, c, dur) {
+    const [root, tri] = CH[c], end = t + dur * beatLen;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1300; lp.connect(bus);
+    const voice = (m, type, v) => {
+      const o = actx.createOscillator(), g = actx.createGain(); o.type = type; o.frequency.value = hz(m);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .09); g.gain.setValueAtTime(v, end - .06); g.gain.linearRampToValueAtTime(0, end + .25);
+      o.connect(g); g.connect(lp); o.start(t); o.stop(end + .3);
+    };
+    tri.forEach(m => voice(m, 'triangle', .028));
+    voice(root, 'sine', .16); voice(root + 12, 'triangle', .03);
+  }
+  function pump() { // schedule audio a little ahead of the audio clock
+    if (!song.on) return;
+    const horizon = actx.currentTime + .35, L = SONG_BEATS * beatLen;
+    for (;;) {
+      const e = EV[song.i], t = song.aAnchor + song.k * L + e.b * beatLen;
+      if (t > horizon) break;
+      if (t > actx.currentTime - .02) {
+        if (e.kind === 'mel') { bell(song.bus, t, e.m, e.d * beatLen, .2); bell(verb, t, e.m, e.d * beatLen, .06); }
+        else pad(song.bus, t, e.c, e.d);
+      }
+      if (++song.i >= EV.length) { song.i = 0; song.k++; }
+    }
+  }
+  function songStart() {
+    if (!ensureAudio()) { toast('Audio is not available in this browser.'); return; }
+    try { actx.resume(); } catch (e) {}
+    if (song.on) songStop(true); else song.saved = bpm;
+    const lead = .9;
+    bpm = SONG_BPM; beatLen = 60 / bpm;
+    song.aAnchor = actx.currentTime + lead; song.tAnchor = T + lead;
+    beat0 = song.tAnchor; nextBeat = 0;
+    for (let i = flares.length - 1; i >= 0; i--) if (!flares[i].lit) { cols[flares[i].c].held = false; flares.splice(i, 1); }
+    song.bus = actx.createGain(); song.bus.gain.value = 1; song.bus.connect(master);
+    song.on = true; song.k = 0; song.i = 0;
+    clearInterval(song.timer); song.timer = setInterval(pump, 40); pump();
+    if (!playing) setPlay(true);
+    $('#songBtn').textContent = 'Stop'; $('#musicBtn').classList.add('on');
+    $('#bpmLbl').textContent = `${bpm} BPM`; $('#bpm').value = bpm;
+  }
+  function songStop(restarting) {
+    if (!song.on) return;
+    clearInterval(song.timer);
+    const bus = song.bus, now = actx.currentTime;
+    bus.gain.cancelScheduledValues(now); bus.gain.setValueAtTime(bus.gain.value, now); bus.gain.linearRampToValueAtTime(0, now + .35);
+    setTimeout(() => { try { bus.disconnect(); } catch (e) {} }, 600);
+    song.on = false;
+    if (!restarting) {
+      try { actx.resume(); } catch (e) {}
+      setBpm(song.saved, false);
+      $('#songBtn').textContent = 'Play'; $('#musicBtn').classList.remove('on');
+    }
+  }
+  $('#songBtn').onclick = () => { song.on ? songStop() : songStart(); };
+
+  const TRACKS = [
+    {t: 'joy (feat. Joe Bae)', a: 'Alabaster Co.', q: 'joy Alabaster Co Joe Bae', note: 'from FRUIT'},
+    {t: 'Joy to the World', a: 'Whitney Houston', q: 'Joy to the World Whitney Houston', note: 'from The Preacher’s Wife'},
+    {t: 'Joy to the World', a: 'Pentatonix', q: 'Joy to the World Pentatonix', note: 'a cappella'},
+    {t: 'Joy to the World (Joyful, Joyful)', a: 'Phil Wickham', q: 'Joy to the World Joyful Joyful Phil Wickham', note: ''},
+    {t: 'Joy to the World', a: 'Forrest Frank', q: 'Joy to the World Forrest Frank', note: ''}
+  ];
+  const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  $('#tracks').innerHTML = TRACKS.map(k => {
+    const q = encodeURIComponent(k.q);
+    return `<li><div><b>${esc(k.t)}</b> <small>· ${esc(k.a)}${k.note ? ', ' + esc(k.note) : ''}</small></div><div class="links">
+      <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a>
+      <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a></div></li>`;
+  }).join('');
+  function openMusic(v) { if (v) openTempo(false); $('#music').hidden = !v; if (v) $('#songBtn').focus(); }
+  $('#musicBtn').onclick = () => openMusic($('#music').hidden);
+  $('#musicDone').onclick = () => openMusic(false);
+
+  // ---------- recording ----------
+  let dl = null;
+  (async () => { try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) { dl = null; } recBtn.hidden = !dl; $('#tempoBtn').hidden = !dl; })();
+  let clipAudio = false, rec = null, chunks = [], recStart = 0, recTick = 0, clipBlob = null, clipExt = 'webm';
+  const MAX_SEC = 30; let recMax = MAX_SEC;
+  function mime(audio) {
+    const list = audio ? ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'] : ['video/mp4;codecs=avc1.640028', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (const m of list) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+    return '';
+  }
+  function recLabel(s) { recBtn.querySelector('.lbl').textContent = s; }
+  function startRec() {
+    if (!cv.captureStream || !window.MediaRecorder) { toast('This browser cannot record the canvas. Use your phone’s screen recorder with the controls hidden (H).', 5200); return; }
+    const withSong = song.on && recDest;
+    const m = mime(withSong);
+    let stream;
+    try {
+      const v = cv.captureStream(30);
+      stream = withSong ? new MediaStream([...v.getVideoTracks(), ...recDest.stream.getAudioTracks()]) : v;
+      rec = new MediaRecorder(stream, m ? {mimeType: m, videoBitsPerSecond: 12e6} : {videoBitsPerSecond: 12e6}); }
+    catch (e) { rec = null; toast('Recording could not start in this view.'); return; }
+    clipExt = (rec.mimeType || m).includes('mp4') ? 'mp4' : 'webm'; clipAudio = !!withSong;
+    chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      stream.getVideoTracks().forEach(t => t.stop());
+      clipBlob = new Blob(chunks, {type: rec.mimeType || 'video/' + clipExt});
+      rec = null; recBtn.classList.remove('on'); recLabel('Record'); clearInterval(recTick);
+      openClip();
+    };
+    if (!playing) setPlay(true);
+    openTempo(false);
+    if (withSong) songStart(); // the clip begins at the top of the carol
+    else resetGrid(); // the clip starts on bar 1, so it lines up with a downbeat in the Reels editor
+    recMax = withSong ? .9 + 38 * beatLen + 2 : MAX_SEC;
+    rec.start(250); recStart = performance.now(); recBtn.classList.add('on');
+    recLabel('Stop 0:00');
+    recTick = setInterval(() => {
+      const s = Math.floor((performance.now() - recStart) / 1000);
+      recLabel(`Stop 0:${String(s).padStart(2, '0')}`);
+      if ((performance.now() - recStart) / 1000 >= recMax && rec) rec.stop();
+    }, 250);
+    toast(withSong ? 'Recording one verse of Joy to the World, with the music box audio. It stops on its own at the last note.' : reel ? `Recording 1080×1920 at ${bpm} BPM, silent. Only the art is captured, never the controls.` : 'Recording. Tip: turn on 9:16 Reel first for an Instagram-ready frame.', 4600);
+  }
+  recBtn.onclick = () => { if (rec) rec.stop(); else startRec(); };
+
+  const clip = $('#clip'), vid = $('#clipVid'), note = $('#clipNote'), saveBtn = $('#clipSave');
+  let clipURL = '';
+  function openClip() {
+    if (!clipBlob || !clipBlob.size) { toast('Nothing was recorded.'); return; }
+    if (clipURL) URL.revokeObjectURL(clipURL);
+    clipURL = URL.createObjectURL(clipBlob); vid.src = clipURL;
+    const mb = (clipBlob.size / 1048576).toFixed(1);
+    note.textContent = clipExt === 'mp4'
+      ? (clipAudio ? `MP4, ${mb} MB, with the music box carol. Ready to post as is.` : `MP4, ${mb} MB, silent, ${bpm} BPM, starting on bar 1. In Reels, add the song and start it on a downbeat.`)
+      : `WebM, ${mb} MB. Instagram prefers MP4: record in Chrome or Safari for MP4, or convert this file before posting.`;
+    saveBtn.hidden = !dl;
+    if (!dl) note.textContent += ' Saving is not available in this view; open this page on claude.ai in a desktop browser to save.';
+    clip.classList.add('show'); (dl ? saveBtn : $('#clipClose')).focus();
+  }
+  function closeClip() { clip.classList.remove('show'); vid.pause(); }
+  $('#clipClose').onclick = closeClip;
+  clip.addEventListener('click', e => { if (e.target === clip) closeClip(); });
+  saveBtn.onclick = async () => {
+    if (!dl || !clipBlob) return;
+    try {
+      const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      await dl.save({filename: `143-love-in-the-code-${stamp}.${clipExt}`, data: clipBlob});
+      toast('Clip saved.'); closeClip();
+    } catch (err) {
+      const c = err && err.code;
+      if (c === 'declined') toast('Save cancelled.');
+      else if (c === 'rate_limited') toast('A save prompt is already open. Try again in a moment.');
+      else if (c === 'host_unavailable') toast('This app cannot save files. Open the page in a browser or on a computer.', 5000);
+      else toast('Saving is not available here.');
+    }
+  };
+}
+}
+</script>
+</body>
+</html>
