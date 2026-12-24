@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="143 World">
-<meta property="og:title" content="Earth, held in love">
-<meta property="og:description" content="A Christmas gift to the world. See Earth held in love, and send yours out.">
+<meta property="og:title" content="Love in the code">
+<meta property="og:description" content="143 means ‘I Love You’ 🤟. A Christmas gift sent with joy for you: our Earth, held in love">
 <meta property="og:url" content="https://143world.org/joy/">
 <meta property="og:image" content="https://143world.org/joy/og-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -110,7 +110,7 @@ body.clean .who{display:none}
   <button id="clean" type="button" title="Hide all controls (H). Tap the space around the Earth to bring them back"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 5 9 7a12 12 0 0 1-2.6 3.4M6.1 6.2C4.2 7.6 3 9.6 3 12c0 2 4 7 9 7a9.6 9.6 0 0 0 4.2-1"/></svg><span class="lbl">Hide</span></button>
   <button id="play" type="button" title="Pause or play (P)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14"/></svg><span class="lbl">Pause</span></button>
   <button id="fs" type="button" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button>
-  <button id="aboutBtn" type="button" aria-haspopup="dialog" title="About this gift"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="lbl">About</span></button>
+    <button id="aboutBtn" type="button" aria-haspopup="dialog" title="About this gift"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="lbl">About</span></button>
 </nav>
 
 <style>
@@ -153,8 +153,13 @@ body.clean .who{display:none}
 #tracks a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
 #tracks a:hover{background:rgba(253,240,213,.09)}
 #tracks a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pop .x{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:12px;background:transparent;color:var(--dim);font-size:28px;line-height:1;cursor:pointer;touch-action:manipulation}
+.pop .x:hover{color:var(--ink);background:rgba(253,240,213,.09)}
+.pop .x:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#music h2{padding-right:44px}
 </style>
 <div id="music" class="pop" role="dialog" aria-label="Songs of joy" hidden>
+  <button id="musicX" class="x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button>
   <h2>Songs of joy</h2>
   <div class="box">
     <div><strong>Joy to the World</strong><span>Music box. Plays right here, with every 143 on the beat.</span></div>
@@ -163,13 +168,13 @@ body.clean .who{display:none}
   <p class="sm">Words by Isaac Watts (1719), tune by Lowell Mason (1839), both in the public domain. Arranged for this page.</p>
   <h3>Listen in your music app</h3>
   <ol id="tracks"></ol>
-  <p class="sm">These open in Spotify, Apple Music or YouTube (one is on YouTube only). The page can’t stream them itself.</p>
+  <p class="sm">These open in Spotify, Apple Music or YouTube. The page can’t stream them itself.</p>
   <div class="row"><button id="musicDone" class="done" type="button">Done</button></div>
 </div>
 
 <style>
 #about{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:22px 22px 18px;z-index:5}
-#about h2{font-size:24px;margin-bottom:12px}
+#about h2{font-size:24px;margin-bottom:12px;padding-right:44px}
 #about p{color:var(--ink);opacity:.9;font-size:15px;line-height:1.55}
 #about .why p:last-child{margin-bottom:4px}
 #about h3{margin:18px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
@@ -210,6 +215,7 @@ body.clean .who{display:none}
 </div>
 
 <div id="about" class="pop" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+  <button id="aboutX" class="x" type="button" aria-label="Close"><span aria-hidden="true">×</span></button>
   <h2 id="aboutTitle">About this gift</h2>
   <div class="why">
     <p>This Christmas, I wanted to give the whole world a gift. Not a thing, but a feeling: that our pale blue dot is held in love.</p>
@@ -905,7 +911,7 @@ function main() {
   function updateMission(R) {
     if (!mission) { pathN = 0; return; }
     const prog = (T - mission.t0) / MDUR, fade = prog <= 1 ? 1 : Math.max(0, 1 - (prog - 1) * MDUR / 4);
-    if (fade <= 0) { mission = null; pathN = 0; lastEnd = T; caption(''); return; }
+    if (fade <= 0) { mission = null; pathN = 0; lastEnd = T; if (!ride) caption(''); return; }
     const {pts, K, S} = missionPath(mission, R), pr = Math.min(1, prog);
     const arr = new Float32Array((pts.length + 4) * 6); let j = 0;
     const put = (p, a, sz, w) => { arr.set([p[0], p[1], p[2], a, sz, w], j); j += 6; };
@@ -925,8 +931,7 @@ function main() {
     }
     pathN = j / 6;
     gl.bindBuffer(gl.ARRAY_BUFFER, pathBuf); gl.bufferData(gl.ARRAY_BUFFER, arr.subarray(0, j), gl.DYNAMIC_DRAW);
-    let txt = ''; for (const [t0, s] of PHASES) if (pr >= t0) txt = s;
-    caption(txt + ' · not to scale');
+    // no caption here: words about the mission appear only during "Fly Artemis II"
   }
   function kscPhi(R) { const k = toWorld(R, KSC); return k[2] > 0 ? Math.atan2(k[0], k[2]) : null; }
   function launchSoon() { // turn the Earth so Florida is in view, then launch
@@ -1890,7 +1895,8 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
 
   // ---------- who appears, and when ----------
   const people = []; // {p (place), u (unit vector on Earth, body frame), t0, life, h, label}
-  const labelPool = Array.from({length: 6}, () => { const d = document.createElement('div'); d.className = 'who'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); return d; });
+  const whoEl = document.createElement('div'); whoEl.className = 'who'; whoEl.setAttribute('aria-live', 'polite'); document.body.appendChild(whoEl);
+  let whoFocus = null, hits = []; // tap a person to see where they're from
   function placeNear(lat, lon, maxDeg = 14) {
     const u = lla(lat, lon), lim = Math.cos(maxDeg * Math.PI / 180); let best = null, bd = lim;
     for (const p of PLACES) for (const q of p.u) { const d = V.dot(u, q); if (d > bd) { bd = d; best = p; } }
@@ -1916,8 +1922,8 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   }
   const easeBack = x => { const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
   function drawPeople(P, VW, R) {
-    for (const d of labelPool) d.style.opacity = '0';
-    if (cam || !atlasReady || !people.length) return;
+    hits = []; whoEl.style.opacity = '0';
+    if (cam || !atlasReady || !people.length) { whoFocus = null; return; }
     for (let i = people.length - 1; i >= 0; i--) if (T - people[i].t0 > people[i].life) people.splice(i, 1);
     const eye = [0, 0, dist], list = [];
     for (const q of people) {
@@ -1952,16 +1958,24 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
     gl.drawArrays(gl.TRIANGLES, 0, list.length * 6);
     gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2); gl.disableVertexAttribArray(a3);
     gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
-    // name tags under the people who came with a 143
-    const b = cv.getBoundingClientRect(); let n = 0;
+    // where each person stands on screen, so a tap can show where they're from
+    const b = cv.getBoundingClientRect();
     const PV = (m, v) => [0, 1, 2, 3].map(r => m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r] * v[3]);
+    const scr = v => { const c = PV(P, v); return [b.left + (c[0] / c[3] * .5 + .5) * b.width, b.top + (1 - (c[1] / c[3] * .5 + .5)) * b.height]; };
     for (const it of list) {
-      if (!it.q.label || n >= labelPool.length || it.a < .05) continue;
-      const vv = PV(VW, [it.w[0], it.w[1], it.w[2], 1]), cl = PV(P, vv);
-      const x = b.left + (cl[0] / cl[3] * .5 + .5) * b.width, y = b.top + (1 - (cl[1] / cl[3] * .5 + .5)) * b.height;
-      const d = labelPool[n++]; const txt = '🤟 ' + it.q.p.name;
-      if (d.textContent !== txt) d.textContent = txt;
-      d.style.transform = `translate(${x.toFixed(1)}px,${(y + 3).toFixed(1)}px) translateX(-50%)`; d.style.opacity = (Math.min(1, it.a) * .95).toFixed(2);
+      if (it.a < .3) continue;
+      const v = PV(VW, [it.w[0], it.w[1] + it.bob, it.w[2], 1]);
+      const [x0, yb] = scr([v[0] - it.h * .3333, v[1], v[2], 1]), [x1, yt] = scr([v[0] + it.h * .3333, v[1] + it.h, v[2], 1]);
+      hits.push({q: it.q, x0, x1, y0: yt, y1: yb, a: it.a});
+    }
+    if (whoFocus) {
+      const left = whoFocus.until - performance.now(), hh = hits.find(k => k.q === whoFocus.q);
+      if (left <= 0 || !hh) whoFocus = null;
+      else {
+        if (whoEl.textContent !== whoFocus.q.p.name) whoEl.textContent = whoFocus.q.p.name;
+        whoEl.style.transform = `translate(${((hh.x0 + hh.x1) / 2).toFixed(1)}px,${(hh.y1 + 3).toFixed(1)}px) translateX(-50%)`;
+        whoEl.style.opacity = (Math.min(1, hh.a, left / 400) * .95).toFixed(2);
+      }
     }
   }
 
@@ -2044,7 +2058,19 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   cv.addEventListener('wheel', e => { e.preventDefault(); if (ride) { ride.zoom = Math.max(.5, Math.min(3, ride.zoom * Math.exp(e.deltaY * .0012))); return; } zoom = Math.max(.6, Math.min(2.2, zoom * Math.exp(-e.deltaY * .0012))); fit(); }, {passive: false});
   let oceanTold = false;
   let tapsCounted = 0;
+  let whoTaps = 0;
+  function personAt(x, y) { // the person whose body is closest to the finger (crowds overlap, so not just the front one)
+    let best = null, bd = Infinity;
+    for (const k of hits) {
+      const px = Math.max(0, (44 - (k.x1 - k.x0)) / 2), py = Math.max(0, (44 - (k.y1 - k.y0)) / 2);
+      if (x < k.x0 - px || x > k.x1 + px || y < k.y0 - py || y > k.y1 + py) continue;
+      const d = Math.hypot(x - (k.x0 + k.x1) / 2, y - (k.y0 + k.y1) / 2); if (d <= bd) { bd = d; best = k.q; }
+    }
+    return best;
+  }
   function tap(x, y) {
+    const who = personAt(x, y);
+    if (who) { whoFocus = {q: who, until: performance.now() + 3000}; if (++whoTaps <= 20) track('tap-person', 'Tapped a person'); return; }
     const p = pick(x, y);
     if (!p) { if (document.body.classList.contains('clean')) setClean(false); return; }
     if (!playing) { toast('Paused. Press play to watch it light up.'); return; }
@@ -2177,6 +2203,27 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
     verb.buffer = ir; const wet = actx.createGain(); wet.gain.value = .32; verb.connect(wet); wet.connect(master);
     return true;
   }
+  let unlockEl = null;
+  function silentWav() { // half a second of silence: a playing media element tells iPhones this page is playing sound
+    const n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf), s = (o, t) => [...t].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    s(0, 'RIFF'); v.setUint32(4, 36 + n, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, 'data'); v.setUint32(40, n, true);
+    new Uint8Array(buf, 44).fill(128);
+    return URL.createObjectURL(new Blob([buf], {type: 'audio/wav'}));
+  }
+  function unlockAudio() { // phones only let a page make sound from inside a tap, so do everything here
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // play even with the iPhone's silent switch on
+    try {
+      if (!unlockEl) { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute('playsinline', ''); }
+      const p = unlockEl.play(); if (p && p.catch) p.catch(() => {});
+    } catch (e) {}
+    if (!actx) return;
+    try { const b = actx.createBuffer(1, 1, 22050), src = actx.createBufferSource(); src.buffer = b; src.connect(actx.destination); src.start(0); } catch (e) {}
+    try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => { // phones pause audio in the background; pick it back up on return
+    if (!document.hidden && song.on && playing && actx && actx.state !== 'running') { try { const r = actx.resume(); if (r && r.catch) r.catch(() => {}); } catch (e) {} }
+  });
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   function bell(bus, t, m, dur, vel) {
     const g = actx.createGain(); g.connect(bus);
@@ -2213,7 +2260,8 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   function songStart() {
     track('music-box', 'Played the music box');
     if (!ensureAudio()) { toast('Audio is not available in this browser.'); return; }
-    try { actx.resume(); } catch (e) {}
+    unlockAudio();
+    setTimeout(() => { if (song.on && playing && actx && actx.state !== 'running') toast('No music? Tap Play once more, and check your volume.', 5000); }, 1600);
     if (song.on) songStop(true); else song.saved = bpm;
     const lead = .9;
     bpm = SONG_BPM; beatLen = 60 / bpm;
@@ -2237,27 +2285,28 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
     if (!restarting) {
       try { actx.resume(); } catch (e) {}
       setBpm(song.saved, false);
+      if (unlockEl) { try { unlockEl.pause(); } catch (e) {} }
       $('#songBtn').textContent = 'Play'; $('#musicBtn').classList.remove('on');
     }
   }
   $('#songBtn').onclick = () => { song.on ? songStop() : songStart(); };
 
   const TRACKS = [
-    {t: 'joy (feat. Joe Bae)', a: 'Alabaster Co.', q: 'joy Alabaster Co Joe Bae', note: 'from FRUIT'},
-    {t: 'Ode to Joy to the World', a: 'The Piano Guys', q: 'Ode to Joy to the World The Piano Guys', note: '', yt: 'https://www.youtube.com/watch?v=JyVEKsNFDjw'},
-    {t: 'Joy to the World', a: 'Whitney Houston', q: 'Joy to the World Whitney Houston', note: ''},
-    {t: 'Joy to the World', a: 'Dolly Parton', q: 'Joy to the World Dolly Parton', note: ''},
-    {t: 'Joy to the World', a: 'Pentatonix', q: 'Joy to the World Pentatonix', note: 'a cappella'},
+    {t: 'joy (feat. Joe Bae)', a: 'Alabaster Co.', q: 'joy Alabaster Co Joe Bae', note: 'from FRUIT', sp: 'https://open.spotify.com/track/2yHP74Y0griIMDxfp3mESV', am: 'https://music.apple.com/us/album/joy-feat-joe-bae/1583243573?i=1583243575'},
+    {t: 'Ode to Joy to the World', a: 'The Piano Guys', q: 'Ode to Joy to the World The Piano Guys', note: '', yt: 'https://www.youtube.com/watch?v=JyVEKsNFDjw', sp: 'https://open.spotify.com/track/26UkaF44kpKQKEdaCIAI9D', am: 'https://music.apple.com/us/song/ode-to-joy-to-the-world/1445949679'},
+    {t: 'Joy to the World', a: 'Whitney Houston', q: 'Joy to the World Whitney Houston', note: '', sp: 'https://open.spotify.com/track/0sKAxwRubZuqKadRspVY96', am: 'https://music.apple.com/us/song/joy-to-the-world-feat-the-georgia-mass-choir/267931144'},
+    {t: 'Joy to the World', a: 'Dolly Parton', q: 'Joy to the World Dolly Parton', note: '', sp: 'https://open.spotify.com/track/4F6NM49EV3EtVomGlnuens', am: 'https://music.apple.com/us/song/joy-to-the-world/158657225'},
+    {t: 'Joy to the World', a: 'Pentatonix', q: 'Joy to the World Pentatonix', note: 'a cappella', sp: 'https://open.spotify.com/track/28vlppNXOSeMYi6Mwou6qs', am: 'https://music.apple.com/us/song/joy-to-the-world/1049043324'},
     {t: 'Joy to the World', a: 'Temple Praise Band', q: '', note: '', yt: 'https://www.youtube.com/watch?v=RihPNxg15IU', ytOnly: true},
-    {t: 'Joy to the World', a: 'Forrest Frank', q: 'Joy to the World Forrest Frank', note: ''}
+    {t: 'Joy to the World', a: 'Forrest Frank', q: 'Joy to the World Forrest Frank', note: '', sp: 'https://open.spotify.com/track/7puNvK35ZfRTiYniwkyCTX', am: 'https://music.apple.com/us/song/joy-to-the-world/1729878292'}
   ];
   const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   $('#tracks').innerHTML = TRACKS.map(k => {
     const q = encodeURIComponent(k.q);
     const yt = k.yt || `https://www.youtube.com/results?search_query=${q}`;
     return `<li><div><b>${esc(k.t)}</b> <small>· ${esc(k.a)}${k.note ? ', ' + esc(k.note) : ''}</small></div><div class="links">${k.ytOnly ? '' : `
-      <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a>`}
+      <a href="${esc(k.sp || 'https://open.spotify.com/search/' + q)}" target="_blank" rel="noopener">Spotify</a>
+      <a href="${esc(k.am || 'https://music.apple.com/us/search?term=' + q)}" target="_blank" rel="noopener">Apple Music</a>`}
       <a href="${esc(yt)}" target="_blank" rel="noopener">YouTube</a></div></li>`;
   }).join('');
   function openMusic(v) { if (v) { openTempo(false); openAbout(false); } $('#music').hidden = !v; if (v) $('#songBtn').focus(); }
@@ -2293,6 +2342,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   if (!welcomed) setTimeout(() => { welcomeBg.hidden = false; requestAnimationFrame(() => welcomeBg.classList.add('show')); $('#wGo').focus({preventScroll: true}); }, 700);
   $('#aboutLink').addEventListener('click', e => { e.preventDefault(); openAbout(true); });
   $('#aboutDone').onclick = () => openAbout(false);
+  $('#aboutX').onclick = () => openAbout(false);
   $('#about').addEventListener('keydown', e => {
     if (e.key !== 'Tab') return;
     const f = [...$('#about').querySelectorAll('a[href],button')], i = f.indexOf(document.activeElement);
@@ -2302,6 +2352,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   addEventListener('pointerdown', e => { if (!$('#about').hidden && !e.target.closest('#about,#aboutBtn,#aboutLink')) openAbout(false); });
   $('#musicBtn').onclick = () => openMusic($('#music').hidden);
   $('#musicDone').onclick = () => openMusic(false);
+  $('#musicX').onclick = () => openMusic(false);
 
   // ---------- recording ----------
   let dl = null;
