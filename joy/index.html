@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>143 — Love in the code</title>
 <meta name="claude:search" content="An interactive art piece: a slowly spinning, rainbow-tinted Earth floating in deep space while digital rain, like falling Matrix code, streams down its surface. Inside the falling streams, a vertical 1-4-3 lights up in warm red and cream, only over land, including the Hawaiian islands, timed to a beat in a 1-4-3 heartbeat. As each 143 lights, a little blocky person in that place's traditional dress raises both hands signing "I love you" in ASL; Let 143 Shine brings out a person in every country. Viewers drag the globe, tap land to light their own 143, ride along with Artemis II from Kennedy around the Moon and home, switch to a vertical 9:16 reel frame and record a clip.">
-<meta name="description" content="A Christmas gift to the world: our pale blue dot, held in love. Tap any land to send a 143, Mr. Rogers’ shorthand for “I love you.”">
+<meta name="description" content="143 means ‘I Love You’ 🤟. Sending you this Christmas gift: Rejoice, our world is held in love!">
 <meta name="theme-color" content="#02030a">
 <link rel="canonical" href="https://143world.org/joy/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="143 World">
 <meta property="og:title" content="Love in the code">
-<meta property="og:description" content="143 means ‘I Love You’ 🤟. A Christmas gift sent with joy for you: our Earth, held in love">
+<meta property="og:description" content="143 means ‘I Love You’ 🤟. Sending you this Christmas gift: Rejoice, our world is held in love!">
 <meta property="og:url" content="https://143world.org/joy/">
 <meta property="og:image" content="https://143world.org/joy/og-v2.jpg">
 <meta property="og:image:width" content="1200">
@@ -55,16 +55,33 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
 #top .brand a{color:inherit;pointer-events:auto;text-decoration:underline;text-decoration-color:rgba(253,240,213,.25);text-underline-offset:3px;padding:13px 0}
 #top .brand a:hover{color:var(--ink)}
 #top .brand a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#infoBtn{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:6px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--dim);cursor:pointer;vertical-align:middle;pointer-events:auto;position:relative;top:-3px;touch-action:manipulation}
+#infoBtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#infoBtn:hover,#infoBtn[aria-expanded=true]{color:var(--ink);background:rgba(253,240,213,.09)}
+#infoBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#top .intro{display:none}
+#top.open .intro{display:block}
+@media (hover:hover){#top:has(#infoBtn:hover) .intro{display:block}}
 </style>
 <header id="top" class="ui fade">
-  <h1>Love in the code</h1>
-  <p>A Christmas gift to the world: our pale blue dot, held in love. Watch the falling code for 143, “I love you.” Tap any land to light one up. The people who appear sign 🤟, “I love you” in American Sign Language.</p>
-  <p class="brand"><a href="https://move143.com" target="_blank" rel="noopener">Move 143: a movement in motion</a> · <a id="aboutLink" href="#about" aria-haspopup="dialog">About this project</a><span id="supportWrap" hidden> · <a id="support" href="#" target="_blank" rel="noopener">Support this gift</a></span></p>
+  <h1>Love in the code<button id="infoBtn" type="button" aria-expanded="false" aria-controls="intro" aria-label="What is this?" title="What is this?"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></h1>
+  <p id="intro" class="intro">A Christmas gift to the world: our pale blue dot, held in love. Watch the falling code for 143, “I love you.” Tap any land to light one up. The people who appear sign 🤟, “I love you” in American Sign Language.</p>
+  <p class="brand"><a href="https://move143.com" target="_blank" rel="noopener">Move 143: a movement in motion</a> · <a id="aboutLink" href="#about" aria-haspopup="dialog">About this project</a><span id="supportWrap" hidden> · <a id="support" href="#" target="_blank" rel="noopener">Support me</a></span></p>
 </header>
 
+<script>
+{
+  const b = document.getElementById('infoBtn'), t = document.getElementById('top');
+  const set = o => { t.classList.toggle('open', o); b.setAttribute('aria-expanded', String(o)); };
+  b.addEventListener('click', e => { e.stopPropagation(); set(!t.classList.contains('open')); });
+  document.addEventListener('pointerdown', e => { if (!b.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+}
+</script>
 <style>
 #hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(9,11,24,.5);color:var(--dim);font-size:14px;white-space:nowrap;transition:opacity 1.2s}
 #hint.gone{opacity:0}
+#hint{z-index:3;pointer-events:none;background:rgba(9,11,24,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #mission{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 4px);transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:999px;background:rgba(9,11,24,.55);color:var(--ink);font-size:13px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .8s;pointer-events:none}
 #mission.on{opacity:.92}
 @media (min-width:900px){#mission{left:auto;right:18px;transform:none}}
@@ -1268,7 +1285,7 @@ function main() {
       else if (tag < .905) p = 'The free return home';
       else if (ev.chute) p = 'Three parachutes open';
       else p = 'Reentry: the heat shield takes the fire';
-      txt = `Artemis II · ${p} · ${dateOf(tag)} · not to scale`;
+      txt = `Artemis II · ${p} · ${dateOf(tag)}`;
     }
     caption(txt);
   }
@@ -2070,7 +2087,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   }
   function tap(x, y) {
     const who = personAt(x, y);
-    if (who) { whoFocus = {q: who, until: performance.now() + 3000}; if (++whoTaps <= 20) track('tap-person', 'Tapped a person'); return; }
+    if (who) { hintSeen(); whoFocus = {q: who, until: performance.now() + 3000}; if (++whoTaps <= 20) track('tap-person', 'Tapped a person'); return; }
     const p = pick(x, y);
     if (!p) { if (document.body.classList.contains('clean')) setClean(false); return; }
     if (!playing) { toast('Paused. Press play to watch it light up.'); return; }
@@ -2079,6 +2096,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
     const k = Math.ceil((T + .45 - beat0) / beatLen); // land on the next beat
     for (let i = flares.length - 1; i >= 0; i--) if (flares[i].c === spot.c && !flares[i].lit) { cols[spot.c].held = false; flares.splice(i, 1); }
     flares.push({c: spot.c, top: spot.top, ign: beat0 + k * beatLen, spawn: T, s: 1.5, hold: 3 * beatLen, decay: 2 * beatLen, strong: true});
+    hintSeen();
     if (++tapsCounted <= 20) track('tap-143', 'Tapped land to light a 143');
   }
 
@@ -2110,7 +2128,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   $('#clean').onclick = () => setClean(true);
   $('#fs').onclick = full;
   // share: the phone's share sheet where there is one, otherwise copy the link
-  const SHARE = {title: 'Love in the code', text: '143 means “I love you.” A Christmas gift for you: our pale blue dot, held in love. 🌍', url: 'https://143world.org/joy/'};
+  const SHARE = {title: 'Love in the code', text: '143 means ‘I Love You’ 🤟. Sending you this Christmas gift: Rejoice, our world is held in love!', url: 'https://143world.org/joy/'};
   $('#share').onclick = async () => {
     if (navigator.share) {
       try { await navigator.share(SHARE); track('sent-143-share', 'Sent a 143 (share sheet)'); return; }
@@ -2174,6 +2192,12 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   ['pointermove', 'pointerdown'].forEach(ev => addEventListener(ev, wake, {passive: true}));
   wake();
   setTimeout(() => $('#hint').classList.add('gone'), 9000);
+  let hintTapped = false;
+  function hintSeen() { if (hintTapped) return; hintTapped = true; $('#hint').classList.add('gone'); } // they found it; no need to say it again
+  setTimeout(() => { // one gentle reminder if no one has tapped yet
+    if (hintTapped || ride || !$('#music').hidden || !$('#about').hidden || !$('#welcomeBg').hidden || document.body.classList.contains('clean')) return;
+    const h = $('#hint'); h.classList.remove('gone'); setTimeout(() => h.classList.add('gone'), 7000);
+  }, 35000);
 
 
   // ---------- music box: Joy to the World (public domain), played live in time with the 143s ----------
