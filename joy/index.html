@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>143 — Love in the code</title>
-<meta name="claude:search" content="An interactive art piece: a slowly spinning, rainbow-tinted Earth floating in deep space while digital rain, like falling Matrix code, streams down its surface. Inside the falling streams, a vertical 1-4-3 lights up in warm red and cream, only over land, including the Hawaiian islands, timed to a beat in a 1-4-3 heartbeat. Viewers drag the globe, tap land to light their own 143, tap along to set the tempo, switch to a vertical 9:16 reel frame and record a clip.">
-<meta name="description" content="A Christmas gift to the world: a spinning Earth where 143, the number Fred Rogers used for “I love you,” keeps lighting up in the falling code.">
+<meta name="claude:search" content="An interactive art piece: a slowly spinning, rainbow-tinted Earth floating in deep space while digital rain, like falling Matrix code, streams down its surface. Inside the falling streams, a vertical 1-4-3 lights up in warm red and cream, only over land, including the Hawaiian islands, timed to a beat in a 1-4-3 heartbeat. As each 143 lights, a little blocky person in that place's traditional dress raises both hands signing "I love you" in ASL; Let 143 Shine brings out a person in every country. Viewers drag the globe, tap land to light their own 143, ride along with Artemis II from Kennedy around the Moon and home, switch to a vertical 9:16 reel frame and record a clip.">
+<meta name="description" content="A Christmas gift to the world: our pale blue dot, held in love. Tap any land to send a 143, Mr. Rogers’ shorthand for “I love you.”">
 <meta name="theme-color" content="#02030a">
 <link rel="canonical" href="https://143world.org/joy/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="143 World">
-<meta property="og:title" content="Love in the code">
-<meta property="og:description" content="A Christmas gift to the world. Somewhere in the falling code, 143 keeps lighting up.">
+<meta property="og:title" content="Earth, held in love">
+<meta property="og:description" content="A Christmas gift to the world. See Earth held in love, and send yours out.">
 <meta property="og:url" content="https://143world.org/joy/">
-<meta property="og:image" content="https://143world.org/joy/og.jpg">
+<meta property="og:image" content="https://143world.org/joy/og-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -33,6 +33,7 @@ body.idle .ui.fade{opacity:0;pointer-events:none}
 body.clean .ui{opacity:0!important;pointer-events:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script data-goatcounter="https://143world.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -51,19 +52,23 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
 #top h1{margin:0;font:800 clamp(30px,4.2vw,46px)/1.05 "Roboto Slab",Rockwell,Georgia,serif;letter-spacing:-.01em}
 #top p{margin:8px 0 0;max-width:34em;color:var(--dim);font-size:15px}
 #top .brand{margin-top:10px;font-size:13px;color:rgba(253,240,213,.5)}
-#top .brand a{color:inherit;text-decoration:none;pointer-events:auto;border-bottom:1px solid rgba(253,240,213,.2)}
+#top .brand a{color:inherit;pointer-events:auto;text-decoration:underline;text-decoration-color:rgba(253,240,213,.25);text-underline-offset:3px;padding:13px 0}
 #top .brand a:hover{color:var(--ink)}
 #top .brand a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </style>
 <header id="top" class="ui fade">
   <h1>Love in the code</h1>
-  <p>A Christmas gift to the world. Somewhere in the falling code, 143 keeps lighting up: the number Fred Rogers used for “I love you.” Tap any land to send one, or open Music and press play.</p>
-  <p class="brand">143 World · <a href="https://move143.com" target="_blank" rel="noopener">Move 143</a> · <a href="https://www.instagram.com/move143us/" target="_blank" rel="noopener">@move143us</a></p>
+  <p>A Christmas gift to the world: our pale blue dot, held in love. Watch the falling code for 143, “I love you.” Tap any land to light one up. The people who appear sign 🤟, “I love you” in American Sign Language.</p>
+  <p class="brand"><a href="https://move143.com" target="_blank" rel="noopener">Move 143: a movement in motion</a> · <a id="aboutLink" href="#about" aria-haspopup="dialog">About this project</a><span id="supportWrap" hidden> · <a id="support" href="#" target="_blank" rel="noopener">Support this gift</a></span></p>
 </header>
 
 <style>
 #hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(9,11,24,.5);color:var(--dim);font-size:14px;white-space:nowrap;transition:opacity 1.2s}
 #hint.gone{opacity:0}
+#mission{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 4px);transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:999px;background:rgba(9,11,24,.55);color:var(--ink);font-size:13px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .8s;pointer-events:none}
+#mission.on{opacity:.92}
+@media (min-width:900px){#mission{left:auto;right:18px;transform:none}}
+@media (max-width:899px){#mission{top:auto;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 128px);white-space:normal;text-align:center}}
 @media (max-width:700px){#hint{white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 32px);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px)}}
 #bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:6px;width:max-content;max-width:calc(100vw - 20px);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px}
 #bar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 13px;border:0;border-radius:12px;background:transparent;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
@@ -71,8 +76,8 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
 #bar button:focus-visible,.pop button:focus-visible,.pop input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #bar button[aria-pressed=true]{background:rgba(102,155,188,.3)}
 #bar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bar #send{background:var(--red);color:#fff}
-#bar #send:hover{background:var(--hot)}
+#bar #share{background:var(--red);color:#fff}
+#bar #share:hover{background:var(--hot)}
 #bar #musicBtn.on{background:rgba(102,155,188,.3)}
 #bar button[hidden]{display:none}
 #bar #rec.on{background:var(--hot);color:#fff}
@@ -80,19 +85,32 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
 #beatDot{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.25;flex:none}
 @keyframes blink{50%{opacity:.2}}
 #bar claude-share{display:inline-flex;align-items:center}
-@media (max-width:760px){#bar .lbl{display:none}#bar #send .lbl,#bar #rec.on .lbl,#bar #tempoBtn .lbl,#bar #musicBtn .lbl{display:inline}}
+#bar #moonBtn[aria-pressed=true]{background:rgba(102,155,188,.42)}
+#bar #aboutBtn{position:relative}
+#bar #aboutBtn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(90deg,hsl(0 85% 70%),hsl(45 90% 68%),hsl(120 70% 65%),hsl(200 85% 70%),hsl(270 75% 74%),hsl(330 80% 72%));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none}
+#bar #aboutBtn:hover::before{opacity:.75}
+#bar .emo{font-size:17px;line-height:1;width:18px;text-align:center}
+body.riding #top,body.riding #hint{opacity:0!important;pointer-events:none!important}
+body.riding #gl{cursor:move}
+@media (max-width:980px){#bar #clean .lbl,#bar #fs .lbl{display:none}}
+.who{position:fixed;left:0;top:0;padding:3px 9px;border-radius:999px;background:rgba(9,11,24,.62);color:var(--ink);font-size:12px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;z-index:2;will-change:transform}
+body.clean .who{display:none}
+@media (max-width:760px){#bar .lbl{display:none}#bar #send .lbl,#bar #rec.on .lbl,#bar #share .lbl,#bar #moonBtn .lbl{display:inline}}
+@media (max-width:899px){body.riding #mission{top:calc(max(16px,env(safe-area-inset-top)) + 4px);bottom:auto}}
 </style>
-<p id="hint" class="ui">Drag to turn the world · tap land to light up a 143 · open Music to hear Joy to the World</p>
+<p id="mission" class="ui" aria-live="polite"></p>
+<p id="hint" class="ui">Tap any land to light a 143 · then send one to someone you love</p>
 <nav id="bar" class="ui fade" aria-label="Controls">
-  <button id="play" type="button" title="Pause or play (P)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14"/></svg><span class="lbl">Pause</span></button>
-  <button id="send" type="button" title="Start a 1-4-3 heartbeat on the next bar (Space)"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Send 143</span></button>
-  <button id="musicBtn" type="button" aria-haspopup="dialog" title="Songs of joy"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">Music</span></button>
-  <button id="tempoBtn" type="button" hidden aria-haspopup="dialog" title="Sync the rhythm to your song"><span id="beatDot"></span><span class="lbl" id="bpmLbl">120 BPM</span></button>
-  <button id="pal" type="button" title="Switch the rain colors (M)"><svg viewBox="0 0 24 24"><path d="M4 4v6M9 4v10M14 4v4M19 4v12M4 14v2M9 18v2M14 12v8"/></svg><span class="lbl">Rainbow rain</span></button>
-  <button id="reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for Reels (R)"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg><span class="lbl">9:16 Reel</span></button>
+  <button id="musicBtn" type="button" aria-haspopup="dialog" title="Songs of joy"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">Play Music</span></button>
+  <button id="send" type="button" title="Send light out from the globe, then a 1-4-3 heartbeat (Space)"><svg viewBox="0 0 24 24"><path d="M12 2.5c-1.6 2-2.3 3.2-2.3 4.3a2.3 2.3 0 0 0 4.6 0c0-1.1-.7-2.3-2.3-4.3z"/><path d="M12 9.1v1.4"/><rect x="8.5" y="10.5" width="7" height="11" rx="1"/></svg><span class="lbl">Let 143 Shine</span></button>
+  <button id="moonBtn" type="button" aria-pressed="false" title="Ride along with Artemis II, from the launch pad at Kennedy to the Moon and home (A)"><span class="emo" aria-hidden="true">🚀</span><span class="lbl">Fly Artemis II</span></button>
+  <button id="share" type="button" title="Send this page to someone you love"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="lbl">Send 143</span></button>
+  <button id="reel" type="button" aria-pressed="false" title="Vertical 9:16 frame for Reels (R)"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/></svg><span class="lbl">Reel</span></button>
   <button id="rec" type="button" hidden title="Record a clip of the canvas"><svg viewBox="0 0 24 24"><circle class="dot" cx="12" cy="12" r="6" fill="currentColor" stroke="none"/></svg><span class="lbl">Record</span></button>
-  <button id="clean" type="button" title="Hide all controls (H). Tap the space around the Earth to bring them back"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 5 9 7a12 12 0 0 1-2.6 3.4M6.1 6.2C4.2 7.6 3 9.6 3 12c0 2 4 7 9 7a9.6 9.6 0 0 0 4.2-1"/></svg><span class="lbl">Hide UI</span></button>
+  <button id="clean" type="button" title="Hide all controls (H). Tap the space around the Earth to bring them back"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c5 0 9 5 9 7a12 12 0 0 1-2.6 3.4M6.1 6.2C4.2 7.6 3 9.6 3 12c0 2 4 7 9 7a9.6 9.6 0 0 0 4.2-1"/></svg><span class="lbl">Hide</span></button>
+  <button id="play" type="button" title="Pause or play (P)"><svg viewBox="0 0 24 24"><path id="playIcon" d="M8 5v14M16 5v14"/></svg><span class="lbl">Pause</span></button>
   <button id="fs" type="button" title="Full screen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button>
+  <button id="aboutBtn" type="button" aria-haspopup="dialog" title="About this gift"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span class="lbl">About</span></button>
 </nav>
 
 <style>
@@ -145,8 +163,71 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
   <p class="sm">Words by Isaac Watts (1719), tune by Lowell Mason (1839), both in the public domain. Arranged for this page.</p>
   <h3>Listen in your music app</h3>
   <ol id="tracks"></ol>
-  <p class="sm">These open in Spotify, Apple Music or YouTube. The page can’t stream them itself.</p>
+  <p class="sm">These open in Spotify, Apple Music or YouTube (one is on YouTube only). The page can’t stream them itself.</p>
   <div class="row"><button id="musicDone" class="done" type="button">Done</button></div>
+</div>
+
+<style>
+#about{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 40px);padding:22px 22px 18px;z-index:5}
+#about h2{font-size:24px;margin-bottom:12px}
+#about p{color:var(--ink);opacity:.9;font-size:15px;line-height:1.55}
+#about .why p:last-child{margin-bottom:4px}
+#about h3{margin:18px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+#about ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+#about li{display:grid;grid-template-columns:28px 1fr;gap:6px;font-size:14px;line-height:1.5;color:var(--dim)}
+#about li b{color:var(--ink);font-weight:600}
+#about .em{font-size:17px;line-height:1.3}
+#about .sig{margin:18px 0 0;padding:10px 14px;border-radius:12px;font-size:13px;color:var(--ink);text-align:center;background:linear-gradient(90deg,hsl(0 85% 70%/.16),hsl(45 90% 68%/.16),hsl(120 70% 65%/.16),hsl(200 85% 70%/.16),hsl(270 75% 74%/.16),hsl(330 80% 72%/.16));border:1px solid rgba(253,240,213,.12)}
+#about .sig a{color:inherit}
+#aboutLink{cursor:pointer}
+</style>
+<style>
+#welcomeBg{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:rgba(2,3,10,.5);opacity:0;transition:opacity .6s ease}
+#welcomeBg.show{opacity:1}
+#welcomeBg[hidden]{display:none}
+#welcome{width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:26px 24px 20px;border-radius:22px;background:rgba(11,14,29,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center}
+#welcome .em{font-size:34px;line-height:1;margin:0 0 10px}
+#welcome h2{margin:0 0 12px;font:800 26px/1.15 "Roboto Slab",Rockwell,Georgia,serif;color:var(--ink)}
+#welcome p{margin:0 0 12px;color:var(--ink);opacity:.88;font-size:15.5px;line-height:1.55}
+#welcome .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin-top:8px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+#welcome .go:hover{background:var(--hot)}
+#welcome .alt{display:flex;gap:8px;margin-top:8px}
+#welcome .alt button{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+#welcome .alt button:hover{background:rgba(253,240,213,.08)}
+#welcome button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#welcome .soft{margin:14px 0 0;font-size:13px;color:var(--dim);opacity:1}
+</style>
+<div id="welcomeBg" hidden>
+  <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <p class="em" aria-hidden="true">🎧</p>
+    <h2 id="welcomeTitle">Welcome. Take a breath.</h2>
+    <p>You’re looking at our pale blue dot, held in love. Hidden in the falling code, a message keeps lighting up: 143, “I love you.”</p>
+    <p>If you can, put on headphones and start a song of joy. Then slow down, watch, and tap any land to light a 143.</p>
+    <button id="wGo" class="go" type="button"><span aria-hidden="true">🎵</span> Play “Joy to the World” and begin</button>
+    <div class="alt"><button id="wSongs" type="button">Choose a song</button><button id="wSkip" type="button">Just look around</button></div>
+    <p class="soft">When you’re ready, send a 143 to someone you love.</p>
+  </div>
+</div>
+
+<div id="about" class="pop" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" hidden>
+  <h2 id="aboutTitle">About this gift</h2>
+  <div class="why">
+    <p>This Christmas, I wanted to give the whole world a gift. Not a thing, but a feeling: that our pale blue dot is held in love.</p>
+    <p>This year the Artemis II crew flew farther from Earth than any people before them, and looked back at home. All of us live on that small, bright world. Hidden in the noise of it all, like code in the rain, is a message: 143. I love you.</p>
+    <p>My Uncle Clay asked his whole life, “Why can’t every day be like Christmas?” This is a small answer. Send a 143 to someone you love, today and any day.</p>
+  </div>
+  <h3>A few fun facts</h3>
+  <ul>
+    <li><span class="em" aria-hidden="true">💌</span><span><b>143 means “I love you”:</b> 1 letter, 4 letters, 3 letters. Mr. Fred Rogers popularized it, and Pennsylvania celebrates 1-4-3 Day on the 143rd day of each year (usually May 23).</span></li>
+    <li><span class="em" aria-hidden="true">🤟</span><span><b>“I love you” in American Sign Language</b> blends three letters into one handshape: I, L and Y.</span></li>
+    <li><span class="em" aria-hidden="true">🌍</span><span><b>200 people live on this globe:</b> one for every country, plus Hawaiʻi, Greenland and Antarctica. Press Let 143 Shine to see them all at once.</span></li>
+    <li><span class="em" aria-hidden="true">🚀</span><span><b>Artemis II</b> launched from Kennedy Space Center on April 1, 2026, swung around the far side of the Moon and splashed down off San Diego on April 10. Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen were the first people to fly to the Moon since 1972.</span></li>
+    <li><span class="em" aria-hidden="true">🎶</span><span><b>The music box</b> plays “Joy to the World” note by note, right in your browser. Words by Isaac Watts (1719), tune by Lowell Mason (1839).</span></li>
+    <li><span class="em" aria-hidden="true">📖</span><span><b>Agapaō,</b> the Greek word for love, appears 143 times in one common edition of the New Testament.</span></li>
+    <li><span class="em" aria-hidden="true">📏</span><span><b>Nothing here is to scale.</b> Love isn’t either.</span></li>
+  </ul>
+  <p class="sig">Made with love by Bronson Chang · <a id="aboutSupport" href="https://ko-fi.com/bronsonchang" target="_blank" rel="noopener">Donations to support are appreciated</a></p>
+  <div class="row"><button id="aboutDone" class="done" type="button">Close</button></div>
 </div>
 
 <style>
@@ -177,6 +258,15 @@ const $ = s => document.querySelector(s);
 const cv = $('#gl');
 const gl = cv.getContext('webgl', {antialias: true, alpha: false, premultipliedAlpha: false});
 
+// what we count: 143s sent (the share sheet or a copied link), plus a few moments of joy
+const track = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path, title, event: true}); } catch (e) {} };
+const SUPPORT_URL = 'https://ko-fi.com/bronsonchang'; // the quiet support links (header and About)
+if (SUPPORT_URL) {
+  $('#support').href = SUPPORT_URL; $('#supportWrap').hidden = false;
+  $('#support').addEventListener('click', () => track('support', 'Support this gift (header)'));
+  const as = $('#aboutSupport'); if (as && as.tagName === 'A') { as.href = SUPPORT_URL; as.addEventListener('click', () => track('support-about', 'Support this gift (About)')); }
+}
+if (SUPPORT_URL) { const sa = document.createElement('a'); sa.href = SUPPORT_URL; sa.target = '_blank'; sa.rel = 'noopener'; sa.textContent = $('#aboutSupport').textContent; sa.addEventListener('click', () => track('support', 'Support this gift')); $('#aboutSupport').replaceChildren(sa); }
 const toastEl = $('#toast');
 let toastT = 0;
 function toast(msg, ms = 3200) {
@@ -213,16 +303,16 @@ function main() {
 
   const SPHERE_VS = `
   attribute vec3 aP; attribute vec2 aT;
-  uniform mat4 uP, uM; uniform float uD, uS;
+  uniform mat4 uP, uM, uV; uniform float uS; uniform vec3 uC, uCam;
   varying vec3 vN, vO, vV; varying vec2 vT;
   void main(){
     vec3 w=(uM*vec4(aP,1.)).xyz; vN=w; vO=aP; vT=aT;
-    vec3 pos=w*uS+vec3(0.,0.,-uD); vV=-pos;
-    gl_Position=uP*vec4(pos,1.);
+    vec3 pos=w*uS+uC; vV=uCam-pos;
+    gl_Position=uP*uV*vec4(pos,1.);
   }`;
 
   const earthP = prog(SPHERE_VS, NOISE + `
-  uniform sampler2D uTex; uniform float uTime, uPulse, uTint, uBeat; uniform vec3 uL;
+  uniform sampler2D uTex; uniform float uTime, uPulse, uTint, uBeat, uNear; uniform vec3 uL;
   varying vec3 vN, vO, vV; varying vec2 vT;
   void main(){
     vec3 n=normalize(vN), v=normalize(vV);
@@ -235,7 +325,8 @@ function main() {
     float water=smoothstep(.02,.16,base.b-max(base.r,base.g)*.9);
     float spec=pow(max(dot(reflect(-uL,n),v),0.),34.)*water*(1.-c)*.55;
     vec3 col=mix(base,vec3(.97,.98,1.),c)*(.4+.8*dif)+spec;
-    float fr=pow(1.-max(dot(n,v),0.),2.2);
+    col*=mix(1.,.8+.4*fbm(vO*140.),uNear);
+    float fr=pow(1.-max(dot(n,v),0.),2.2)*(1.-.88*uNear);
     float ang=atan(n.y,n.x)/6.2832;
     vec3 tint=hue(fract(ang+.58+uTime*.006));
     col=mix(col,col*(.5+tint*.95),uTint);
@@ -255,7 +346,7 @@ function main() {
   }`);
 
   const atmoP = prog(SPHERE_VS, NOISE + `
-  uniform float uTime, uPulse, uBeat;
+  uniform float uTime, uPulse, uBeat, uK;
   varying vec3 vN, vO, vV; varying vec2 vT;
   void main(){
     vec3 n=normalize(vN); float d=dot(n,normalize(vV));
@@ -263,7 +354,7 @@ function main() {
     float ang=atan(n.y,n.x)/6.2832;
     vec3 c=mix(vec3(.35,.6,1.),hue(fract(ang+.58+uTime*.006)),.78);
     c=mix(c,vec3(1.,.3,.35),uPulse*.6);
-    gl_FragColor=vec4(c*i*(1.1+uBeat*.3+uPulse*.9),1.);
+    gl_FragColor=vec4(c*i*(1.1+uBeat*.3+uPulse*.9)*uK,1.);
   }`);
 
   const skyP = prog(`attribute vec2 aP; void main(){gl_Position=vec4(aP,0.,1.);}`, `
@@ -281,18 +372,94 @@ function main() {
     gl_FragColor=vec4(c,1.);
   }`);
 
+  const flashP = prog(`attribute vec2 aP; void main(){gl_Position=vec4(aP,0.,1.);}`, `
+  uniform vec2 uR; uniform float uR0, uAge;
+  void main(){
+    vec2 p=(gl_FragCoord.xy-.5*uR)/(.5*uR.y);
+    float r=length(p), a=atan(p.y,p.x);
+    float o=max(r-uR0,0.);
+    float inside=1.-smoothstep(uR0*.97,uR0,r);
+    float rays=.72+.28*sin(a*18.+uAge*.6)*sin(a*7.-1.3);
+    float halo=exp(-o/(uR0*(.07+uAge*.4)))*(1.-inside*.55)*rays;
+    float ringR=uR0*(1.+uAge*1.1);
+    float ring=exp(-pow((r-ringR)/(uR0*(.05+uAge*.14)),2.));
+    float e=exp(-uAge*1.25)*smoothstep(0.,.12,uAge+.02);
+    float body=inside*.32*exp(-uAge*2.6);
+    gl_FragColor=vec4(vec3(1.,.98,.94)*(halo*1.15*e+ring*.6*e+body),1.);
+  }`);
+  let flashAt = -1e9;
+
   const starP = prog(`
   attribute vec3 aP; attribute vec3 aS;
-  uniform mat4 uP, uM; uniform float uTime, uPx;
+  uniform mat4 uP, uM, uV; uniform float uTime, uPx;
   varying vec3 vC; varying float vB;
   void main(){
-    gl_Position=uP*vec4((uM*vec4(aP*120.,1.)).xyz,1.);
+    gl_Position=uP*vec4((uV*vec4((uM*vec4(aP*120.,1.)).xyz,0.)).xyz,1.);
     gl_PointSize=aS.x*uPx;
     vB=aS.y*(.72+.28*sin(uTime*(.6+aS.z*2.)+aS.z*40.));
     vC=mix(vec3(.75,.85,1.),vec3(1.,.86,.7),fract(aS.z*7.));
   }`, `
   varying vec3 vC; varying float vB;
   void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d); gl_FragColor=vec4(vC*a*a*vB,1.); }`);
+
+  const moonP = prog(SPHERE_VS, NOISE + `
+  uniform vec3 uL;
+  varying vec3 vN, vO, vV; varying vec2 vT;
+  void main(){
+    vec3 n=normalize(vN), v=normalize(vV);
+    float maria=smoothstep(.46,.68,fbm(vO*1.7+vec3(3.,1.,7.)));
+    float crat=fbm(vO*9.);
+    vec3 base=mix(vec3(.8,.79,.77),vec3(.4,.41,.45),maria)*(.8+.32*crat);
+    float dif=max(dot(n,uL),0.);
+    vec3 col=base*(.09+1.05*dif);
+    col+=vec3(.6,.72,1.)*pow(1.-max(dot(n,v),0.),3.)*.18;
+    gl_FragColor=vec4(col,1.);
+  }`);
+
+  const pathP = prog(`
+  attribute vec3 aP; attribute vec3 aA;
+  uniform mat4 uP, uV; uniform float uPx;
+  varying vec2 vA;
+  void main(){ gl_Position=uP*uV*vec4(aP,1.); gl_PointSize=aA.y*uPx; vA=aA.xz; }`, `
+  varying vec2 vA;
+  void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d);
+    gl_FragColor=vec4(mix(vec3(1.,.8,.5),vec3(1.),vA.y)*a*a*vA.x,1.); }`);
+
+  // the spacecraft: lit meshes, two-sided
+  const craftP = prog(`
+  attribute vec3 aP, aN, aC;
+  uniform mat4 uP, uV, uW;
+  varying vec3 vN, vC, vW;
+  void main(){ vec4 w=uW*vec4(aP,1.); vW=w.xyz; vN=(uW*vec4(aN,0.)).xyz; vC=aC; gl_Position=uP*uV*w; }`, `
+  uniform vec3 uL, uCam, uHeatDir; uniform float uHeat;
+  varying vec3 vN, vC, vW;
+  void main(){
+    vec3 n=normalize(vN), v=normalize(uCam-vW);
+    if(dot(n,v)<0.) n=-n;
+    float dif=max(dot(n,uL),0.);
+    float sp=pow(max(dot(n,normalize(uL+v)),0.),36.)*.45;
+    vec3 col=vC*(.24+.9*dif+.28*max(dot(n,v),0.))+sp*vec3(1.,.97,.9)+vC*.2*pow(1.-max(dot(n,v),0.),2.);
+    col+=vec3(1.,.42,.16)*uHeat*(.25+.75*max(dot(n,uHeatDir),0.));
+    gl_FragColor=vec4(col,1.);
+  }`);
+  // little people: upright cards standing on the globe, drawn from a sprite atlas
+  const figP = prog(`
+  attribute vec3 aA; attribute vec4 aQ; attribute vec2 aT;
+  uniform mat4 uP, uV;
+  varying vec2 vT; varying float vA;
+  void main(){ vec4 v=uV*vec4(aA,1.); v.xy+=vec2(aQ.x*aQ.z*.6667,aQ.y*aQ.z); gl_Position=uP*v; vT=aT; vA=aQ.w; }`, `
+  uniform sampler2D uTex; varying vec2 vT; varying float vA;
+  void main(){ gl_FragColor=texture2D(uTex,vT)*vA; }`);
+  // engine plumes, reentry plasma, splash: soft glowing points sized in world units
+  const glowP = prog(`
+  attribute vec3 aP; attribute vec4 aA;
+  uniform mat4 uP, uV; uniform float uPx;
+  varying vec3 vA;
+  void main(){ vec4 v=uV*vec4(aP,1.); gl_Position=uP*v; gl_PointSize=clamp(aA.y*uPx/max(-v.z,.0005),1.,200.); vA=aA.xzw; }`, `
+  varying vec3 vA;
+  void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,0.,d);
+    vec3 c=mix(mix(vec3(1.,.5,.16),vec3(1.,.32,.6),vA.z),vec3(1.,.97,.9),clamp(vA.y,0.,1.));
+    gl_FragColor=vec4(c*a*a*vA.x,1.); }`);
 
   // ---------- geometry ----------
   function sphere(seg, rings) {
@@ -331,6 +498,7 @@ function main() {
   }
   const starBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.bufferData(gl.ARRAY_BUFFER, sp, gl.STATIC_DRAW);
   const starSBuf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, starSBuf); gl.bufferData(gl.ARRAY_BUFFER, ss, gl.STATIC_DRAW);
+  const pathBuf = gl.createBuffer(); let pathN = 0;
 
   // ---------- textures ----------
   function makeTex(src) {
@@ -424,7 +592,7 @@ function main() {
         continue;
       }
       k.held = false;
-      if (!f.lit) { f.lit = true; pulse = Math.max(pulse, f.strong ? 1 : .35); }
+      if (!f.lit) { f.lit = true; pulse = Math.max(pulse, f.strong ? 1 : .35); personFor143(f); }
       const a = t - f.ign, life = f.hold + f.decay;
       if (a >= life) { flares.splice(i, 1); continue; }
       const on = a < .07 ? a / .07 : a < f.hold ? 1 : 1 - (a - f.hold) / f.decay;
@@ -451,7 +619,7 @@ function main() {
 
   // ---------- camera, globe orientation ----------
   const FOV = 32 * Math.PI / 180, TILT = -0.2;
-  let yaw = 118 * Math.PI / 180, pitch = 0.34, zoom = 1, spin = 2 * Math.PI / 110;
+  let yaw = 85 * Math.PI / 180, pitch = 0.34, zoom = 1, spin = 2 * Math.PI / 110;
   let vYaw = 0, vPitch = 0, dist = 4, aspect = 1;
   function rot() {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cz = Math.cos(TILT), sz = Math.sin(TILT), cx = Math.cos(pitch), sx = Math.sin(pitch);
@@ -460,13 +628,19 @@ function main() {
     return mul(Rx, mul(Rz, Ry));
   }
   const m4 = R => new Float32Array([R[0][0], R[1][0], R[2][0], 0, R[0][1], R[1][1], R[2][1], 0, R[0][2], R[1][2], R[2][2], 0, 0, 0, 0, 1]);
-  function persp(a) { const t = 1 / Math.tan(FOV / 2), n = .1, f = 400; return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); }
-  let reel = false;
+  function persp(a, n = .1, f = 400) { const t = 1 / Math.tan(FOV / 2); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]); }
+  let reel = false, cam = null; // cam: {eye, tgt, up} while riding along with Artemis II
   function fit() {
     const tv = Math.tan(FOV / 2), R = 1.14;
     const fillV = reel ? .62 : .8, fillH = reel ? .92 : .9;
-    dist = Math.max(R / (fillV * tv), R / (fillH * tv * aspect)) / zoom;
+    const d0 = Math.max(R / (fillV * tv), R / (fillH * tv * aspect));
+    dist = d0 / zoom;
+    // the Moon sits in the distance, upper right (above the Earth in a tall frame); not to scale
+    const dep = d0 + 3.2, wide = aspect >= 1.15, tall = aspect < .8 && !reel;
+    MP = tall ? [.6 * dep * tv * aspect, -.44 * dep * tv, -3.2] : [(wide ? .66 : .4) * dep * tv * aspect, (wide ? .46 : .74) * dep * tv, -3.2];
   }
+  let MP = [2.75, 1.2, -3.2];
+  const MOON_R = .3;
   function cellOf(w, R) {
     const o = [R[0][0] * w[0] + R[1][0] * w[1] + R[2][0] * w[2], R[0][1] * w[0] + R[1][1] * w[1] + R[2][1] * w[2], R[0][2] * w[0] + R[1][2] * w[1] + R[2][2] * w[2]];
     const lat = Math.asin(Math.max(-1, Math.min(1, o[1]))), lon = Math.atan2(o[0], o[2]);
@@ -558,7 +732,7 @@ function main() {
     if (keepPhase) { beat0 = T - n * beatLen; }
     nextBeat = Math.ceil((T - beat0) / beatLen);
     for (let i = flares.length - 1; i >= 0; i--) if (!flares[i].lit && !flares[i].hooked) flares.splice(i, 1);
-    $('#bpmLbl').textContent = `${bpm} BPM`; $('#bpm').value = bpm;
+    $('#bpm').value = bpm;
     try { localStorage.setItem('143-bpm', String(bpm)); } catch (e) {}
   }
   function heartbeatSoon() { // the next bar becomes "1"
@@ -586,7 +760,9 @@ function main() {
   function draw(beatEnv) {
     gl.viewport(0, 0, cv.width, cv.height);
     gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const P = persp(aspect), R = rot(), M = m4(R);
+    const P = cam ? persp(aspect, .0016, 300) : persp(aspect), R = rot(), M = m4(R);
+    const VW = cam ? lookAt(cam.eye, cam.tgt, cam.up) : new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -dist, 1]);
+    const EYE = cam ? cam.eye : [0, 0, dist];
 
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     gl.useProgram(skyP.p);
@@ -600,6 +776,7 @@ function main() {
     const st = T * .004, cs = Math.cos(st), sn = Math.sin(st);
     gl.uniformMatrix4fv(starP.u.uP, false, P);
     gl.uniformMatrix4fv(starP.u.uM, false, new Float32Array([cs, 0, -sn, 0, 0, 1, 0, 0, sn, 0, cs, 0, 0, 0, 0, 1]));
+    gl.uniformMatrix4fv(starP.u.uV, false, VW);
     gl.uniform1f(starP.u.uTime, T); gl.uniform1f(starP.u.uPx, Math.max(1, cv.height / 900) * (reel ? 1.4 : 1.15));
     const s1 = starP.a('aP'), s2 = starP.a('aS');
     gl.bindBuffer(gl.ARRAY_BUFFER, starBuf); gl.enableVertexAttribArray(s1); gl.vertexAttribPointer(s1, 3, gl.FLOAT, false, 0, 0);
@@ -610,33 +787,1202 @@ function main() {
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE);
     const common = (Pg, scale) => {
       gl.useProgram(Pg.p); bindSphere(Pg);
-      gl.uniformMatrix4fv(Pg.u.uP, false, P); gl.uniformMatrix4fv(Pg.u.uM, false, M);
-      gl.uniform1f(Pg.u.uD, dist); gl.uniform1f(Pg.u.uS, scale);
+      gl.uniformMatrix4fv(Pg.u.uP, false, P); gl.uniformMatrix4fv(Pg.u.uM, false, M); gl.uniformMatrix4fv(Pg.u.uV, false, VW);
+      gl.uniform3f(Pg.u.uCam, EYE[0], EYE[1], EYE[2]); gl.uniform1f(Pg.u.uS, scale);
     };
     gl.depthMask(false); gl.cullFace(gl.FRONT);
-    common(atmoP, 1.11); gl.uniform1f(atmoP.u.uTime, T); gl.uniform1f(atmoP.u.uPulse, pulse); gl.uniform1f(atmoP.u.uBeat, beatEnv);
+    common(atmoP, 1.11); gl.uniform1f(atmoP.u.uTime, T);
+    gl.uniform1f(atmoP.u.uK, cam ? .12 + .88 * Math.min(1, Math.max(0, (V.len(EYE) - 1.05) / .35)) : 1); gl.uniform1f(atmoP.u.uPulse, pulse); gl.uniform1f(atmoP.u.uBeat, beatEnv);
     gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
     gl.disable(gl.BLEND); gl.depthMask(true); gl.cullFace(gl.BACK);
     common(earthP, 1);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, earthTex); gl.uniform1i(earthP.u.uTex, 0);
     gl.uniform1f(earthP.u.uTime, T); gl.uniform1f(earthP.u.uPulse, pulse); gl.uniform1f(earthP.u.uTint, .32); gl.uniform1f(earthP.u.uBeat, beatEnv);
     gl.uniform3f(earthP.u.uL, L[0], L[1], L[2]);
+    gl.uniform1f(earthP.u.uNear, cam ? Math.max(0, Math.min(1, 1 - (V.len(EYE) - 1.02) / .6)) : 0);
     gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    // the Moon
+    common(moonP, MOON_R);
+    gl.uniformMatrix4fv(moonP.u.uM, false, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]));
+    gl.uniform3f(moonP.u.uC, MP[0], MP[1], MP[2]); gl.uniform3f(moonP.u.uL, L[0], L[1], L[2]);
+    gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    if (ride) drawRide(P, VW, EYE, false);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false);
     common(rainP, 1.012);
     gl.bindTexture(gl.TEXTURE_2D, rainTex); gl.uniform1i(rainP.u.uTex, 0);
     gl.uniform1f(rainP.u.uAmt, (palette ? 1.2 : 1.15) * (1 + .1 * beatEnv));
     gl.drawElements(gl.TRIANGLES, sph.n, gl.UNSIGNED_SHORT, 0);
+    // Artemis II path
+    if (pathN) {
+      gl.useProgram(pathP.p);
+      gl.uniformMatrix4fv(pathP.u.uP, false, P); gl.uniformMatrix4fv(pathP.u.uV, false, VW);
+      gl.uniform1f(pathP.u.uPx, Math.max(1, cv.height / 900));
+      const a1 = pathP.a('aP'), a2 = pathP.a('aA');
+      gl.bindBuffer(gl.ARRAY_BUFFER, pathBuf);
+      gl.enableVertexAttribArray(a1); gl.vertexAttribPointer(a1, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 3, gl.FLOAT, false, 24, 12);
+      gl.drawArrays(gl.POINTS, 0, pathN);
+      gl.disableVertexAttribArray(a2);
+    }
+    if (ride) drawRide(P, VW, EYE, true);
+    drawPeople(P, VW, R);
     gl.depthMask(true);
+    const fAge = (performance.now() - flashAt) / 1000;
+    if (!cam && fAge >= 0 && fAge < 3.4) { // white light pouring off the whole globe into space
+      gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+      gl.useProgram(flashP.p);
+      gl.uniform2f(flashP.u.uR, cv.width, cv.height); gl.uniform1f(flashP.u.uAge, fAge);
+      gl.uniform1f(flashP.u.uR0, Math.tan(Math.asin(Math.min(.999, 1 / dist))) / Math.tan(FOV / 2));
+      const fa = flashP.a('aP'); gl.bindBuffer(gl.ARRAY_BUFFER, tri); gl.enableVertexAttribArray(fa); gl.vertexAttribPointer(fa, 2, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.disableVertexAttribArray(fa);
+    }
   }
 
-  const dot = $('#beatDot');
+  // ---------- Artemis II: Kennedy (Apr 1, 2026) -> around the Moon -> off San Diego (Apr 10, 2026) ----------
+  const V = {
+    add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sc: (a, k) => [a[0] * k, a[1] * k, a[2] * k],
+    sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mix: (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k],
+    dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+    cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+    len: a => Math.hypot(a[0], a[1], a[2]), nrm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; }
+  };
+  const lla = (la, lo) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+  const toWorld = (R, o) => [R[0][0] * o[0] + R[0][1] * o[1] + R[0][2] * o[2], R[1][0] * o[0] + R[1][1] * o[1] + R[1][2] * o[2], R[2][0] * o[0] + R[2][1] * o[1] + R[2][2] * o[2]];
+  const KSC = lla(28.627, -80.621);   // Launch Complex 39B, Kennedy Space Center
+  const SPLASH = lla(32.5, -118.0);   // Pacific Ocean off the coast of San Diego (approximate)
+  const cellAt = (la, lo) => ({c: Math.floor((lo + 180) / 360 * COLS) % COLS, r: Math.floor((90 - la) / 180 * ROWS)});
+  const MDUR = 22;
+  let mission = null, lastEnd = -99, prevPhi = null, yawAnim = null;
+  const capEl = $('#mission');
+  function caption(txt) { if (capEl.dataset.t !== txt) { capEl.dataset.t = txt; capEl.textContent = txt; } capEl.classList.toggle('on', !!txt); }
+  function startMission() {
+    const R = rot(), K = toWorld(R, KSC), e1 = V.nrm(MP);
+    // the flight plane faces the viewer (tilted a little), so the figure eight reads at a glance
+    const f = [0, .35, 1], e3 = V.nrm(V.add(f, V.sc(e1, -V.dot(f, e1)))), e2 = V.cross(e3, e1);
+    mission = {t0: T, e2, th0: Math.atan2(V.dot(K, e2), V.dot(K, e1)), sent: 0};
+    const fl = nearestLand({c: cellAt(28.4, -81.2).c, r: cellAt(28.4, -81.2).r + 1});
+    if (fl) flares.push({c: fl.c, top: fl.top, ign: T + .6, spawn: T, s: 1.3, hold: 2.4, decay: 1.4, strong: false});
+  }
+  function crPt(p0, p1, p2, p3, t) {
+    const t2 = t * t, t3 = t2 * t;
+    return [0, 1, 2].map(i => .5 * (2 * p1[i] + (-p0[i] + p2[i]) * t + (2 * p0[i] - 5 * p1[i] + 4 * p2[i] - p3[i]) * t2 + (-p0[i] + 3 * p1[i] - 3 * p2[i] + p3[i]) * t3));
+  }
+  function missionPath(m, R, fine) {
+    const e1 = V.nrm(MP), D = V.len(MP);
+    const e2 = V.nrm(V.add(m.e2, V.sc(e1, -V.dot(m.e2, e1))));
+    const P = (x, y) => V.add(V.sc(e1, x), V.sc(e2, y));
+    const K = toWorld(R, KSC), S = toWorld(R, SPLASH), W = [];
+    const add = (p, t) => W.push({p, t});
+    add(K, 0);
+    if (fine) add(V.sc(K, 1.03), .008);
+    const th0 = m.th0 + .12;
+    add(P(1.1 * Math.cos(th0), 1.1 * Math.sin(th0)), .02);
+    // the first day: up into a high, elliptical Earth orbit
+    let dth = ((Math.PI - .35 - th0) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); if (dth < Math.PI) dth += 2 * Math.PI;
+    const n = Math.ceil(dth / (Math.PI / 7));
+    for (let i = 1; i <= n; i++) { const th = th0 + dth * i / n, r = 1.18 + .8 * Math.sin(Math.PI * i / n) ** 2; add(P(r * Math.cos(th), r * Math.sin(th)), .02 + .18 * i / n); }
+    // translunar injection, out to the Moon
+    [[-.35, -1.7, .24], [.3 * D, -1.0, .31], [.58 * D, -.05, .37], [D - .62, .6, .44]].forEach(([x, y, t]) => add(P(x, y), t));
+    // around the far side of the Moon (Apr 6)
+    const rf = MOON_R * 1.9;
+    for (let a = 115, i = 0; a >= -115; a -= 23, i++) add(P(D + rf * Math.cos(a * Math.PI / 180), rf * Math.sin(a * Math.PI / 180)), .46 + i * .012);
+    // free return: the figure eight back to Earth
+    [[D - .62, -.6, .61], [.56 * D, .05, .68], [.28 * D, 1.0, .76], [-.1, 1.75, .84]].forEach(([x, y, t]) => add(P(x, y), t));
+    add(V.sc(S, 1.45), .91); add(V.sc(S, 1.12), .96); add(S, 1);
+    const out = [];
+    for (let i = 0; i < W.length - 1; i++) {
+      const p0 = W[Math.max(0, i - 1)].p, p1 = W[i].p, p2 = W[i + 1].p, p3 = W[Math.min(W.length - 1, i + 2)].p;
+      const steps = Math.max(2, Math.ceil(V.len(V.add(p2, V.sc(p1, -1))) / (fine ? .008 : .035)));
+      for (let k = 0; k < steps; k++) { const u = k / steps; out.push({p: crPt(p0, p1, p2, p3, u), t: W[i].t + (W[i + 1].t - W[i].t) * u}); }
+    }
+    out.push({p: S, t: 1});
+    return {pts: out, K, S, e1, e2};
+  }
+  const PHASES = [[0, 'Artemis II · Liftoff from Kennedy Space Center, Florida · April 1, 2026'], [.05, 'Artemis II · A day in high Earth orbit'],
+    [.21, 'Artemis II · Translunar injection: on to the Moon'], [.45, 'Artemis II · Around the far side of the Moon · April 6, 2026'],
+    [.6, 'Artemis II · The free return home'], [.93, 'Artemis II · Splashdown off the coast of San Diego · April 10, 2026']];
+  function updateMission(R) {
+    if (!mission) { pathN = 0; return; }
+    const prog = (T - mission.t0) / MDUR, fade = prog <= 1 ? 1 : Math.max(0, 1 - (prog - 1) * MDUR / 4);
+    if (fade <= 0) { mission = null; pathN = 0; lastEnd = T; caption(''); return; }
+    const {pts, K, S} = missionPath(mission, R), pr = Math.min(1, prog);
+    const arr = new Float32Array((pts.length + 4) * 6); let j = 0;
+    const put = (p, a, sz, w) => { arr.set([p[0], p[1], p[2], a, sz, w], j); j += 6; };
+    let cap = pts[pts.length - 1].p;
+    for (let i = 0; i < pts.length; i++) {
+      const q = pts[i], done = q.t <= pr;
+      if (i % 2 === 0 || done) put(q.p, (done ? .62 : .13) * fade, done ? 2.4 : 1.7, 0);
+      if (i > 0 && pts[i - 1].t <= pr && q.t > pr) { const f = (pr - pts[i - 1].t) / (q.t - pts[i - 1].t || 1); cap = V.add(pts[i - 1].p, V.sc(V.add(q.p, V.sc(pts[i - 1].p, -1)), f)); }
+    }
+    if (prog < 1) { put(cap, 1.5, 7, 1); put(cap, .32, 26, 1); }
+    if (prog < .05) put(K, 1.2 * (1 - prog / .05), 30, .6);
+    if (prog >= 1 && prog < 1.12) { put(S, 1.4 * (1 - (prog - 1) / .12), 34, .8); }
+    if (prog >= 1 && !mission.sent) {
+      mission.sent = 1;
+      const fl = nearestLand({c: cellAt(32.9, -117.1).c, r: cellAt(32.9, -117.1).r + 1});
+      if (fl) flares.push({c: fl.c, top: fl.top, ign: T + .3, spawn: T, s: 1.5, hold: 3, decay: 1.6, strong: true});
+    }
+    pathN = j / 6;
+    gl.bindBuffer(gl.ARRAY_BUFFER, pathBuf); gl.bufferData(gl.ARRAY_BUFFER, arr.subarray(0, j), gl.DYNAMIC_DRAW);
+    let txt = ''; for (const [t0, s] of PHASES) if (pr >= t0) txt = s;
+    caption(txt + ' · not to scale');
+  }
+  function kscPhi(R) { const k = toWorld(R, KSC); return k[2] > 0 ? Math.atan2(k[0], k[2]) : null; }
+  function launchSoon() { // turn the Earth so Florida is in view, then launch
+    if (mission) return;
+    if (!playing) setPlay(true);
+    const lo = -80.621 * Math.PI / 180, target = -.4 - lo;
+    let d = ((target - yaw) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    yawAnim = {from: yaw, to: yaw + d, t0: performance.now(), dur: 1400};
+  }
+
+  // ---------- 🚀 Fly on Artemis II: ride along from the pad, around the Moon and home ----------
+  function lookAt(e, t, u) {
+    const f = V.nrm(V.sub(t, e));
+    let s = V.cross(f, u); if (V.len(s) < 1e-6) s = V.cross(f, Math.abs(f[1]) < .9 ? [0, 1, 0] : [1, 0, 0]);
+    s = V.nrm(s); const v = V.cross(s, f);
+    return new Float32Array([s[0], v[0], -f[0], 0, s[1], v[1], -f[1], 0, s[2], v[2], -f[2], 0, -V.dot(s, e), -V.dot(v, e), V.dot(f, e), 1]);
+  }
+  const SC = .0026; // spacecraft scale (very much not to scale, so you can see it)
+  const COL = {orange: [.86, .44, .14], white: [.93, .93, .9], dark: [.15, .15, .17], silver: [.74, .76, .8], cm: [.86, .87, .9],
+    panel: [.1, .17, .46], gold: [.86, .66, .27], heat: [.32, .2, .13], chute: [.96, .46, .12], line: [.8, .8, .78]};
+  const MESH = (() => {
+    const mk = () => ({P: [], N: [], C: []});
+    const push = (m, p, n, c) => { m.P.push(p[0], p[1], p[2]); m.N.push(n[0], n[1], n[2]); m.C.push(c[0], c[1], c[2]); };
+    function lathe(m, prof, col, seg = 20, o = [0, 0, 0], colFn = null) {
+      for (let k = 0; k < prof.length - 1; k++) {
+        const [r0, y0] = prof[k], [r1, y1] = prof[k + 1];
+        let nr = y1 - y0, ny = -(r1 - r0); const l = Math.hypot(nr, ny) || 1; nr /= l; ny /= l;
+        for (let i = 0; i < seg; i++) {
+          const a0 = i / seg * 2 * Math.PI, a1 = (i + 1) / seg * 2 * Math.PI, c = colFn ? colFn(i, k) : col;
+          const v = (r, y, a) => [o[0] + r * Math.cos(a), o[1] + y, o[2] + r * Math.sin(a)];
+          const n = a => [nr * Math.cos(a), ny, nr * Math.sin(a)];
+          [[r0, y0, a0], [r0, y0, a1], [r1, y1, a1], [r0, y0, a0], [r1, y1, a1], [r1, y1, a0]].forEach(([r, y, a]) => push(m, v(r, y, a), n(a), c));
+        }
+      }
+    }
+    function box(m, c, H, col) { // H: three half-extent vectors
+      for (let i = 0; i < 3; i++) for (const sg of [1, -1]) {
+        const d = V.sc(H[i], sg), e1 = H[(i + 1) % 3], e2 = H[(i + 2) % 3], n = V.nrm(d), f = V.add(c, d);
+        const q = (a, b) => V.add(f, V.add(V.sc(e1, a), V.sc(e2, b)));
+        [q(-1, -1), q(1, -1), q(1, 1), q(-1, -1), q(1, 1), q(-1, 1)].forEach(p => push(m, p, n, col));
+      }
+    }
+    const core = mk(), boost = mk(), upper = mk(), sm = mk(), cm = mk(), wings = mk(), icps = mk(), heat = mk(), chutes = mk(), lines = mk();
+    // Space Launch System: orange core stage, two white boosters, the upper stage and Orion under its launch abort system
+    lathe(core, [[0, -8], [.5, -8], [.5, -.3], [.45, 0], [0, 0]], COL.orange);
+    for (const [x, z] of [[.22, .22], [-.22, .22], [.22, -.22], [-.22, -.22]]) lathe(core, [[.07, -8], [.13, -8.45], [0, -8.45]], COL.dark, 12, [x, 0, z]);
+    for (const x of [.76, -.76]) {
+      lathe(boost, [[0, -8.2], [.24, -8.2], [.24, -1.6], [.17, -1.05], [0, -.85]], COL.white, 16, [x, 0, 0]);
+      lathe(boost, [[.1, -8.2], [.18, -8.6], [0, -8.6]], COL.dark, 12, [x, 0, 0]);
+    }
+    lathe(upper, [[0, 0], [.45, 0], [.45, 1.1], [.5, 1.3], [.5, 2.2], [.22, 3.0], [.12, 3.15], [0, 3.15]], COL.white);
+    lathe(upper, [[0, 3.15], [.08, 3.15], [.08, 4.1], [.11, 4.1], [.11, 4.3], [.06, 4.3], [0, 4.6]], COL.white, 12);
+    // Orion: the European Service Module, the crew module, and four solar wings in an X
+    lathe(sm, [[0, -1.05], [.5, -1.05], [.5, -.22]], COL.silver);
+    lathe(sm, [[.5, -.22], [.5, -.04], [.56, -.02]], COL.gold);
+    lathe(sm, [[.12, -1.05], [.24, -1.45], [0, -1.45]], COL.dark, 14);
+    lathe(cm, [[.56, -.02], [.56, .05], [.22, .8], [.14, .84], [0, .86]], COL.cm);
+    for (let q = 0; q < 4; q++) {
+      const th = (45 + 90 * q) * Math.PI / 180, d = [Math.cos(th), 0, Math.sin(th)], t = [-Math.sin(th), 0, Math.cos(th)];
+      for (let k = 0; k < 3; k++) box(wings, V.add([0, -.6, 0], V.sc(d, .97 + k * .82)), [V.sc(d, .39), [0, .27, 0], V.sc(t, .012)], COL.panel);
+      box(wings, V.add([0, -.6, 0], V.sc(d, 1.7)), [V.sc(d, 1.2), [0, .02, 0], V.sc(t, .02)], COL.gold);
+    }
+    lathe(icps, [[.5, -1.08], [.45, -1.3], [.45, -2.4], [.3, -2.6], [0, -2.6]], COL.white);
+    lathe(icps, [[.1, -2.6], [.2, -2.95], [0, -2.95]], COL.dark, 12);
+    lathe(heat, [[0, -.1], [.56, -.02]], COL.heat);
+    // three main parachutes, orange and white
+    for (let j = 0; j < 3; j++) {
+      const a = j * 2 * Math.PI / 3 + .5, o = [1.55 * Math.cos(a), 0, 1.55 * Math.sin(a)], pm = 1.2, R0 = 1.5, prof = [];
+      for (let k = 0; k <= 8; k++) { const ph = pm * k / 8; prof.push([R0 * Math.sin(ph), 4.6 + R0 * (Math.cos(ph) - Math.cos(pm))]); }
+      lathe(chutes, prof, null, 16, o, i => (i >> 1) % 2 ? COL.white : COL.chute);
+      for (let k = 0; k < 6; k++) {
+        const b = k * Math.PI / 3, rr = R0 * Math.sin(pm);
+        push(lines, [0, .86, 0], [0, 1, 0], COL.line); push(lines, [o[0] + rr * Math.cos(b), 4.6, o[2] + rr * Math.sin(b)], [0, 1, 0], COL.line);
+      }
+    }
+    const gpu = m => {
+      const b = a => { const x = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, x); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(a), gl.STATIC_DRAW); return x; };
+      return {p: b(m.P), n: b(m.N), c: b(m.C), count: m.P.length / 3};
+    };
+    return {core: gpu(core), boost: gpu(boost), upper: gpu(upper), sm: gpu(sm), cm: gpu(cm), wings: gpu(wings), icps: gpu(icps), heat: gpu(heat), chutes: gpu(chutes), lines: gpu(lines)};
+  })();
+  const glowBuf = gl.createBuffer(), ridePathBuf = gl.createBuffer();
+
+  // model matrix: basis B = [X, Y, Z] (Y = the way the craft points), origin o, scale s; k scales the mesh about local pivot pv
+  function mW(B, o, s, k = 1, pv = [0, 0, 0]) {
+    const [X, Y, Z] = B, p = V.add(V.add(V.sc(X, pv[0]), V.sc(Y, pv[1])), V.sc(Z, pv[2])), O = V.add(o, V.sc(p, s * (1 - k))), q = s * k;
+    return new Float32Array([X[0] * q, X[1] * q, X[2] * q, 0, Y[0] * q, Y[1] * q, Y[2] * q, 0, Z[0] * q, Z[1] * q, Z[2] * q, 0, O[0], O[1], O[2], 1]);
+  }
+  function basis(Y, up) { let Z = V.sub(up, V.sc(Y, V.dot(up, Y))); if (V.len(Z) < 1e-4) Z = Math.abs(Y[1]) < .9 ? [0, 1, 0] : [1, 0, 0]; Z = V.nrm(V.sub(Z, V.sc(Y, V.dot(Z, Y)))); return [V.cross(Y, Z), Y, Z]; }
+  const rotAx = (v, a, t) => { const c = Math.cos(t), s = Math.sin(t), d = V.dot(a, v), x = V.cross(a, v); return [v[0] * c + x[0] * s + a[0] * d * (1 - c), v[1] * c + x[1] * s + a[1] * d * (1 - c), v[2] * c + x[2] * s + a[2] * d * (1 - c)]; };
+  const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const easeIO = u => u < .5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2;
+
+  // timeline (seconds): turn to Florida, zoom down to the pad, countdown, then the flight segments
+  const RA = 1.8, RB = 5.6, RL = 9.6;
+  const SEG_T = [0, .02, .2, .46, .58, .91, 1], SEG_D = [7, 9, 10, 10, 10, 9];
+  const SEG_X = SEG_D.reduce((a, d) => (a.push(a[a.length - 1] + d), a), [0]), FL = SEG_X[SEG_X.length - 1], HOLD = 4, OUT = 3.6;
+  const DATES = [[0, 1], [.2, 2], [.46, 6], [.58, 6.99], [.9, 10], [1, 10]]; // Apr 1 launch · Apr 2 on to the Moon · Apr 6 far side · Apr 10 splashdown
+  const dateOf = t => { for (let i = 1; i < DATES.length; i++) if (t <= DATES[i][0]) { const [a, d0] = DATES[i - 1], [b, d1] = DATES[i]; return `April ${Math.floor(d0 + (d1 - d0) * (t - a) / (b - a) + 1e-6)}, 2026`; } return 'April 10, 2026'; };
+  function pchip(x, y) { // smooth, monotone speed profile: starts from rest on the pad, ends at rest in the water
+    const n = x.length, h = [], d = [], m = new Array(n).fill(0);
+    for (let i = 0; i < n - 1; i++) { h[i] = x[i + 1] - x[i]; d[i] = (y[i + 1] - y[i]) / h[i]; }
+    for (let i = 1; i < n - 1; i++) if (d[i - 1] * d[i] > 0) { const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]); }
+    return t => {
+      t = Math.max(x[0], Math.min(x[n - 1], t)); let i = 0; while (i < n - 2 && t > x[i + 1]) i++;
+      const u = (t - x[i]) / h[i], u2 = u * u, u3 = u2 * u;
+      return (2 * u3 - 3 * u2 + 1) * y[i] + (u3 - 2 * u2 + u) * h[i] * m[i] + (-2 * u3 + 3 * u2) * y[i + 1] + (u3 - u2) * h[i] * m[i + 1];
+    };
+  }
+
+  let ride = null;
+  const rideBtn = $('#moonBtn');
+  function setRideUI(on) {
+    document.body.classList.toggle('riding', on); rideBtn.setAttribute('aria-pressed', String(on));
+    rideBtn.querySelector('.lbl').textContent = on ? 'End flight' : 'Fly Artemis II';
+  }
+  function startRide() {
+    if (ride) return;
+    track('artemis-ride', 'Fly on Artemis II');
+    if (!playing) setPlay(true);
+    mission = null; pathN = 0; yawAnim = null; vYaw = vPitch = 0; caption('');
+    // turn the Earth so Florida faces us
+    const y0 = yaw; let best = yaw, bz = -2;
+    for (let i = 0; i < 360; i++) { yaw = i * Math.PI / 180; const z = toWorld(rot(), KSC)[2]; if (z > bz) { bz = z; best = yaw; } }
+    yaw = y0;
+    const d = ((best - yaw) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+    ride = {t0: T, lastT: T, yaw0: yaw, yaw1: yaw + d, ly: 0, lp: 0, zoom: 1, zoom0: 1, parts: [], debris: [], ev: {}, acc: {}, draws: [], glow: 0, pathN: 0};
+    setRideUI(true);
+    toast('Buckle up. Drag to look around the spacecraft. Press End flight, or Esc, to come home early.', 5200);
+  }
+  function endRide() {
+    if (!ride || ride.exit) return;
+    if (!cam) { finishRide(); return; }
+    ride.exit = {t: T, tf: T - ride.t0 - RL, from: {eye: cam.eye.slice(), tgt: cam.tgt.slice(), up: cam.up.slice()}};
+  }
+  function finishRide() {
+    ride = null; cam = null; pathN = 0; lastEnd = T; prevPhi = null;
+    setRideUI(false); caption('');
+  }
+  function buildRide() {
+    const r = ride, R = rot(), K = toWorld(R, KSC), e1 = V.nrm(MP);
+    if (!r.frame) { // the flight plane runs through Kennedy and the Moon, so liftoff heads straight out
+      const e2 = V.nrm(V.sub(K, V.sc(e1, V.dot(K, e1))));
+      r.frame = {e2, th0: Math.atan2(V.dot(K, e2), V.dot(K, e1))};
+    }
+    const res = missionPath(r.frame, R, true), pts = res.pts, cum = [0];
+    for (const q of pts) if (q.t > .021 && q.t < .9) { const l = V.len(q.p); if (l < 1.14) q.p = V.sc(q.p, 1.14 / l); } // stay above the atmosphere
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + V.len(V.sub(pts[i].p, pts[i - 1].p)));
+    const arcAt = t => { let i = 0; while (i < pts.length - 1 && pts[i].t < t) i++; return cum[i]; };
+    const knots = SEG_T.map(arcAt); knots[knots.length - 1] = cum[cum.length - 1];
+    const find = s => { let lo = 0, hi = cum.length - 1; while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (cum[mid] <= s) lo = mid; else hi = mid; } return lo; };
+    const at = s => { s = Math.max(0, Math.min(cum[cum.length - 1], s)); const i = find(s), j = Math.min(i + 1, pts.length - 1), u = (s - cum[i]) / ((cum[j] - cum[i]) || 1); return {p: V.mix(pts[i].p, pts[j].p, u), t: pts[i].t + (pts[j].t - pts[i].t) * u}; };
+    const N = V.nrm(V.cross(res.e1, res.e2));
+    const g0 = V.sub(at(arcAt(.02)).p, K), g = V.nrm(V.sub(g0, V.sc(K, V.dot(g0, K)))), side = V.nrm(V.cross(K, g));
+    r.path = {pts, cum, at, sAt: pchip(SEG_X, knots), K, S: res.S, N, g, side, mp: MP.slice(), total: cum[cum.length - 1]};
+  }
+  function emit(key, rate, dT, fn) { const r = ride; r.acc[key] = (r.acc[key] || 0) + rate * dT; while (r.acc[key] >= 1) { r.acc[key] -= 1; if (r.parts.length < 1800) r.parts.push(fn()); } }
+  const rnd3 = k => { let x, y, z; do { x = Math.random() * 2 - 1; y = Math.random() * 2 - 1; z = Math.random() * 2 - 1; } while (x * x + y * y + z * z > 1); return [x * k, y * k, z * k]; };
+  const part = (p, v, life, size, a, w, pink) => ({p: p.slice(), v, age: 0, life: life * (.6 + .8 * Math.random()), size: size * (.7 + .6 * Math.random()), a, w, pink});
+  function puff(at, n, k = 1) { for (let i = 0; i < n; i++) ride.parts.push(part(at, rnd3(.012 * k), 1.4, .004 * k, .5, 1, 0)); }
+  function dolly(A, B, e) { // A far, B near: covers distance geometrically, so the zoom feels even
+    const dA = V.len(V.sub(A.eye, B.tgt)), dB = Math.max(1e-4, V.len(V.sub(B.eye, B.tgt))), q = Math.min(.999, dB / dA);
+    const w = (Math.pow(q, e) - q) / (1 - q);
+    return {eye: V.add(B.eye, V.sc(V.sub(A.eye, B.eye), w)), tgt: V.mix(A.tgt, B.tgt, 1 - w), up: V.nrm(V.mix(A.up, B.up, 1 - w))};
+  }
+
+  function rideUpdate(dtR) {
+    const r = ride, tau = T - r.t0, dT = Math.max(0, Math.min(.1, T - r.lastT)); r.lastT = T;
+    if (!dragging) { r.ly *= Math.exp(-dtR * 1.4); r.lp *= Math.exp(-dtR * 1.4); }
+    const VIEW0 = {eye: [0, 0, dist], tgt: [0, 0, 0], up: [0, 1, 0]};
+    if (tau < RA && !r.exit) { // turn the globe so Florida faces us
+      yaw = r.yaw0 + (r.yaw1 - r.yaw0) * easeIO(tau / RA); cam = null; pathN = 0;
+      caption('Artemis II · Heading to Launch Complex 39B, Kennedy Space Center, Florida'); return;
+    }
+    if (!r.path || Math.abs(r.path.mp[0] - MP[0]) + Math.abs(r.path.mp[1] - MP[1]) > 1e-6) { if (!r.path) yaw = r.yaw1; buildRide(); }
+    const pth = r.path, K = pth.K, tf = r.exit ? r.exit.tf : tau - RL;
+    const sNow = tf <= 0 ? 0 : pth.sAt(Math.min(tf, FL)), here = pth.at(sNow), c = here.p, tag = tf <= 0 ? 0 : here.t;
+    const fRaw = tf <= 0 ? K : V.nrm(V.sub(pth.at(sNow + .012).p, pth.at(sNow - .012).p));
+    const kF = 1 - Math.exp(-dT * 5), kU = 1 - Math.exp(-dT * 2.2);
+    r.fS = !r.fS || tf <= 0 ? K.slice() : V.nrm(V.mix(r.fS, fRaw, kF));
+    const dM = V.len(V.sub(c, MP)), wM = sstep(1.25, .75, dM);
+    const rad = V.nrm(V.mix(V.nrm(c), V.nrm(V.sub(c, MP)), wM));
+    const wR = sstep(.93, .6, Math.abs(V.dot(rad, r.fS)));
+    const upT = V.nrm(V.mix(pth.N, rad, wR));
+    r.uS = !r.uS || tf <= 0 ? upT : V.nrm(V.mix(r.uS, upT, kU));
+    const fS = r.fS, ev = r.ev, ap = tf / SEG_D[0], B = basis(fS, r.uS), now = T;
+    const draws = [], glow = [];
+    const ORI = 10.6 * SC; // where Orion sits above the base of the rocket
+    // ----- events -----
+    if (tf >= 0 && !ev.lift) { ev.lift = now; const fl = nearestLand({c: cellAt(28.4, -81.2).c, r: cellAt(28.4, -81.2).r + 1}); if (fl) flares.push({c: fl.c, top: fl.top, ign: T + .2, spawn: T, s: 1.4, hold: 2.6, decay: 1.4, strong: true}); }
+    if (ap >= .5 && !ev.srb) { ev.srb = now; const o = V.add(c, V.sc(fS, 8.6 * SC)); r.debris.push({m: MESH.boost, B, o, v: V.add(V.sc(fS, -.003), V.sc(rad, -.001)), t0: now}); puff(V.add(c, V.sc(fS, 7 * SC)), 50); }
+    if (ap >= .9 && !ev.core) { ev.core = now; const o = V.add(c, V.sc(fS, 8.6 * SC)); r.debris.push({m: MESH.core, B, o, v: V.sc(fS, -.004), t0: now}); puff(V.add(c, V.sc(fS, 8.6 * SC)), 60); }
+    if (tag >= .05 && !ev.icps) { ev.icps = now; r.debris.push({m: MESH.icps, B, o: V.add(c, V.sc(fS, ORI)), v: V.sc(fS, -.006), t0: now}); puff(V.add(c, V.sc(fS, ORI - 1.1 * SC)), 30, .6); }
+    if (tag >= .905 && !ev.cmsep) {
+      ev.cmsep = now; const o = V.add(c, V.sc(fS, ORI));
+      r.debris.push({m: MESH.sm, B, o, v: V.add(V.sc(fS, -.006), V.sc(r.uS, .002)), t0: now}, {m: MESH.wings, B, o, v: V.add(V.sc(fS, -.006), V.sc(r.uS, .002)), t0: now});
+      puff(o, 40, .6);
+    }
+    const alt = V.len(c);
+    if (tag > .95 && alt < 1.045 && !ev.chute) ev.chute = now;
+    if (tf >= FL && !ev.splash) {
+      ev.splash = now; track('artemis-splashdown', 'Rode Artemis II all the way home');
+      for (let i = 0; i < 110; i++) { const t = V.nrm(V.sub(rnd3(1), V.sc(rad, V.dot(rnd3(1), rad)))); r.parts.push(part(c, V.add(V.sc(t, .006 + .01 * Math.random()), V.sc(rad, .004 + .008 * Math.random())), 1.8, .0035, .55, 1, 0)); }
+      const fl = nearestLand({c: cellAt(32.9, -117.1).c, r: cellAt(32.9, -117.1).r + 1});
+      if (fl) flares.push({c: fl.c, top: fl.top, ign: T + .4, spawn: T, s: 1.5, hold: 3.2, decay: 1.6, strong: true});
+    }
+    // ----- the spacecraft -----
+    let off = 6 * SC, heatK = 0, capsule = false;
+    const lerpOff = (a, b, t) => a + (b - a) * sstep(0, 1, t);
+    if (tf < 0 || ap < .9) { // SLS on the pad and climbing
+      const o = V.add(c, V.sc(fS, 8.6 * SC));
+      draws.push([MESH.core, mW(B, o, SC)], [MESH.upper, mW(B, o, SC)]);
+      if (ap < .5) draws.push([MESH.boost, mW(B, o, SC)]);
+      // engines: the core's four RS-25s light a few seconds before liftoff, the boosters at liftoff
+      const lit = tf > -2.2, burn = ap < .9 && lit;
+      if (burn && dT > 0) {
+        const big = tf >= 0 && ap < .5, base = c;
+        emit('core', tf < 0 ? 50 : big ? 220 : 130, dT, () => {
+          const src = big && Math.random() < .66 ? V.add(base, V.sc(B[0], (Math.random() < .5 ? .76 : -.76) * SC)) : base;
+          return part(V.add(src, rnd3(.0008)), V.add(V.sc(fS, -(tf < 0 ? .008 : .05)), rnd3(tf < 0 ? .01 : .012)), tf < 0 ? .9 : 1.5, tf < 0 ? .004 : .006, .32, 1, 0);
+        });
+      }
+      if (lit) glow.push([c[0], c[1], c[2], tf < 0 ? .45 : .7, tf < 0 ? .01 : .016, 1, 0]);
+    } else {
+      // Orion, solar wings opening after the core stage drops away
+      off = lerpOff(6 * SC, ORI - .5 * SC, (now - ev.core) / 2.5);
+      let oOff = ORI;
+      if (tag >= .905) { capsule = true; oOff = ORI * (1 - sstep(.905, .975, tag)); off = oOff; }
+      const o = V.add(c, V.sc(fS, oOff));
+      if (!capsule) {
+        const wk = sstep(.3, 2.6, now - ev.core);
+        draws.push([MESH.sm, mW(B, o, SC)], [MESH.cm, mW(B, o, SC)], [MESH.wings, mW(B, o, SC, Math.max(.05, wk), [0, -.6, 0])]);
+        if (!ev.icps) draws.push([MESH.icps, mW(B, o, SC)]);
+        if (tag >= .2 && tag < .232) { // translunar injection burn
+          const eng = V.add(o, V.sc(fS, -1.45 * SC));
+          if (dT > 0) emit('tli', 90, dT, () => part(eng, V.add(V.sc(fS, -.035), rnd3(.004)), .9, .0022, .45, 1.2, 0));
+          glow.push([eng[0], eng[1], eng[2], .9, .009, 1.2, 0]);
+        }
+      } else {
+        // reentry: the crew module, heat shield first, wrapped in plasma; then three parachutes
+        const chuteK = ev.chute ? sstep(0, 1.4, now - ev.chute) : 0;
+        const Yc = V.nrm(V.mix(V.sc(fS, -1), rad, chuteK));
+        const Bc = basis(Yc, r.uS);
+        draws.push([MESH.cm, mW(Bc, o, SC)], [MESH.heat, mW(Bc, o, SC)]);
+        if (chuteK > 0) {
+          const k = Math.max(.02, chuteK), sway = Math.sin(now * 1.3) * .03;
+          const Bs = basis(V.nrm(V.add(Yc, V.sc(Bc[0], sway))), r.uS);
+          draws.push([MESH.chutes, mW(Bs, o, SC, k, [0, .86, 0])], [MESH.lines, mW(Bs, o, SC, k, [0, .86, 0]), gl.LINES]);
+        }
+        heatK = sstep(1.36, 1.17, alt) * sstep(1.035, 1.075, alt);
+        if (heatK > .01) {
+          const hs = V.add(o, V.sc(Yc, -.1 * SC));
+          if (dT > 0) emit('plasma', 260 * heatK, dT, () => part(V.add(hs, V.sc(V.nrm(V.sub(rnd3(1), V.sc(fS, V.dot(rnd3(1), fS)))), .7 * SC)), V.add(V.sc(fS, -.03), rnd3(.006)), .5, .0036, .38 * heatK, .2, .7));
+          glow.push([hs[0], hs[1], hs[2], .55 * heatK, .013, .35, .6]);
+        }
+        r.heatDir = Yc;
+      }
+    }
+    for (const d of r.debris) { if (now - d.t0 < 6) draws.push([d.m, mW(d.B, V.add(d.o, V.sc(d.v, now - d.t0)), SC)]); }
+    r.debris = r.debris.filter(d => now - d.t0 < 6);
+    r.draws = draws; r.heat = heatK;
+    // ----- particles -----
+    const P2 = r.parts;
+    for (let i = P2.length - 1; i >= 0; i--) { const q = P2[i]; q.age += dT; if (q.age >= q.life) { P2.splice(i, 1); continue; } q.p = V.add(q.p, V.sc(q.v, dT)); q.v = V.sc(q.v, Math.exp(-dT * .8)); }
+    if (ev.splash && now - ev.splash < 1.2) { const k = 1 - (now - ev.splash) / 1.2; glow.push([c[0], c[1], c[2], 1.2 * k, .05 * (1.5 - k), 1, 0]); }
+    const gArr = new Float32Array((P2.length + glow.length) * 7); let j = 0;
+    for (const q of P2) { const u = q.age / q.life; gArr.set([q.p[0], q.p[1], q.p[2], q.a * (1 - u) ** 1.5, q.size * (1 + u * 2.2), q.w * (1 - u * 1.3), q.pink], j); j += 7; }
+    for (const g of glow) { gArr.set(g, j); j += 7; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf); gl.bufferData(gl.ARRAY_BUFFER, gArr, gl.DYNAMIC_DRAW); r.glow = j / 7;
+    // ----- the path: where you've been, faintly where you're going -----
+    const anchor = V.add(c, V.sc(fS, off));
+    { const pts = pth.pts, arr = new Float32Array(Math.ceil(pts.length / 3) * 6); let n = 0;
+      for (let i = 0; i < pts.length; i += 3) { const p = pts[i].p; if (V.len(V.sub(p, anchor)) < .03) continue; const done = pth.cum[i] <= sNow;
+        arr.set([p[0], p[1], p[2], done ? .5 : .15, done ? 2.2 : 1.6, 0], n); n += 6; }
+      gl.bindBuffer(gl.ARRAY_BUFFER, ridePathBuf); gl.bufferData(gl.ARRAY_BUFFER, arr.subarray(0, n), gl.DYNAMIC_DRAW); r.pathN = n / 6; }
+    pathN = 0;
+    // ----- the camera, riding on the outside -----
+    // over the shoulder: the spacecraft in the foreground, Earth or the Moon beyond it
+    // (Earth below in orbit, Earth falling behind after TLI, the Moon ahead and below, then Earth ahead all the way home)
+    const toE = V.nrm(V.sc(c, -1)), toM = V.nrm(V.sub(MP, c));
+    const wMoon = sstep(.28, .34, tag) * (1 - sstep(.575, .63, tag));
+    const dTv = V.nrm(V.add(V.sc(fS, .2), V.sc(V.nrm(V.mix(toE, toM, wMoon)), .8)));
+    r.dS = !r.dS || tf <= 0 ? dTv : V.nrm(V.mix(r.dS, dTv, 1 - Math.exp(-dT * 2.4)));
+    const d = r.dS, z = r.zoom * (capsule ? .75 : 1), D = .034 * z * (aspect < 1 ? 1.3 : 1), narrow = Math.min(1, aspect / 1.25);
+    let upv = V.sub(pth.N, V.sc(d, V.dot(pth.N, d))); upv = V.len(upv) < 1e-3 ? r.uS : V.nrm(upv);
+    const sideC = V.nrm(V.cross(d, upv));
+    let eye = V.add(anchor, V.add(V.add(V.sc(d, -D), V.sc(sideC, .3 * narrow * D)), V.sc(upv, .28 * D)));
+    let tgt = V.add(anchor, V.sc(d, 1.4 * D));
+    if (ap < 1) { // on the pad: standing beside the rocket, on its sunlit side, then following it up
+      const sgn = V.dot(pth.side, L) >= 0 ? 1 : -1;
+      const eyeP = V.add(V.sc(K, 1.026), V.add(V.sc(pth.g, -.074), V.sc(pth.side, .04 * sgn))), tgtP = V.add(c, V.sc(K, 5 * SC));
+      const w = sstep(.12, .85, Math.max(0, ap));
+      eye = V.mix(eyeP, eye, w); tgt = V.mix(tgtP, tgt, w); upv = V.nrm(V.mix(K, upv, w));
+    }
+    { // under the parachutes: swing round to the side for splashdown
+      const w = sstep(FL - 4, FL - 1, tf);
+      if (w > 0) {
+        const rS = V.nrm(c), s2 = V.nrm(V.cross(rS, pth.N));
+        eye = V.mix(eye, V.add(anchor, V.add(V.sc(s2, .045 * r.zoom), V.sc(rS, .007 * r.zoom))), w);
+        tgt = V.mix(tgt, V.add(anchor, V.sc(rS, .011)), w); upv = V.nrm(V.mix(upv, rS, w));
+      }
+    }
+    if (r.ly || r.lp) { // drag to look around the spacecraft
+      const side = V.nrm(V.cross(V.sub(tgt, eye), upv));
+      let a = V.sub(eye, anchor), b = V.sub(tgt, anchor);
+      a = rotAx(rotAx(a, upv, r.ly), side, r.lp); b = rotAx(rotAx(b, upv, r.ly), side, r.lp);
+      eye = V.add(anchor, a); tgt = V.add(anchor, b);
+    }
+    { const l = V.len(eye); if (l < 1.006) eye = V.sc(eye, 1.006 / l); } // never inside the Earth
+    let pose = {eye, tgt, up: upv};
+    if (r.exit) {
+      const e = Math.min(1, (T - r.exit.t) / 2.8);
+      pose = dolly(VIEW0, r.exit.from, 1 - easeIO(e));
+      caption(''); cam = pose; if (e >= 1) finishRide(); return;
+    }
+    if (tau < RB) pose = dolly(VIEW0, pose, easeIO((tau - RA) / (RB - RA)));
+    if (tf > FL + HOLD) { const e = (tf - FL - HOLD) / OUT; pose = dolly(VIEW0, pose, 1 - easeIO(Math.min(1, e))); if (e >= 1) { cam = pose; finishRide(); return; } }
+    cam = pose;
+    // ----- captions -----
+    let txt;
+    if (tau < RB) txt = 'Artemis II · Heading to Launch Complex 39B, Kennedy Space Center, Florida';
+    else if (tf < 0) txt = `Artemis II · On the pad at Launch Complex 39B · April 1, 2026${tf > -3 ? ' · T–' + Math.ceil(-tf) : ''}`;
+    else if (tf >= FL) txt = 'Splashdown off San Diego · Welcome home, Reid, Victor, Christina and Jeremy · April 10, 2026';
+    else {
+      let p;
+      if (ap < .5) p = 'Liftoff from Kennedy Space Center, Florida';
+      else if (ap < .9) p = 'Boosters away. The core stage climbs on';
+      else if (tag < .02 || now - ev.core < 3) p = 'Core stage separates. Orion opens its solar wings';
+      else if (ev.icps && now - ev.icps < 3.5) p = 'Orion separates from its upper stage';
+      else if (tag < .2) p = 'A day in high Earth orbit';
+      else if (tag < .3) p = 'Translunar injection: on to the Moon';
+      else if (tag < .46) p = 'Coasting to the Moon';
+      else if (tag < .58) p = 'Around the far side of the Moon';
+      else if (tag < .905) p = 'The free return home';
+      else if (ev.chute) p = 'Three parachutes open';
+      else p = 'Reentry: the heat shield takes the fire';
+      txt = `Artemis II · ${p} · ${dateOf(tag)} · not to scale`;
+    }
+    caption(txt);
+  }
+
+  function drawRide(P, VW, EYE, glowPass) {
+    const r = ride;
+    if (!glowPass) {
+      gl.disable(gl.CULL_FACE); gl.disable(gl.BLEND); gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
+      gl.useProgram(craftP.p);
+      gl.uniformMatrix4fv(craftP.u.uP, false, P); gl.uniformMatrix4fv(craftP.u.uV, false, VW);
+      gl.uniform3f(craftP.u.uL, L[0], L[1], L[2]); gl.uniform3f(craftP.u.uCam, EYE[0], EYE[1], EYE[2]);
+      const hd = r.heatDir || [0, 1, 0]; gl.uniform3f(craftP.u.uHeatDir, -hd[0], -hd[1], -hd[2]);
+      const a = craftP.a('aP'), b = craftP.a('aN'), cc = craftP.a('aC');
+      for (const [m, W, mode] of r.draws) {
+        gl.uniformMatrix4fv(craftP.u.uW, false, W);
+        gl.uniform1f(craftP.u.uHeat, (m === MESH.cm || m === MESH.heat) ? r.heat || 0 : 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.p); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.n); gl.enableVertexAttribArray(b); gl.vertexAttribPointer(b, 3, gl.FLOAT, false, 0, 0);
+        gl.bindBuffer(gl.ARRAY_BUFFER, m.c); gl.enableVertexAttribArray(cc); gl.vertexAttribPointer(cc, 3, gl.FLOAT, false, 0, 0);
+        gl.drawArrays(mode || gl.TRIANGLES, 0, m.count);
+      }
+      gl.disableVertexAttribArray(a); gl.disableVertexAttribArray(b); gl.disableVertexAttribArray(cc);
+      gl.enable(gl.CULL_FACE);
+      return;
+    }
+    // path dots, then glowing plumes and plasma
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.depthMask(false); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    if (r.pathN) {
+      gl.useProgram(pathP.p);
+      gl.uniformMatrix4fv(pathP.u.uP, false, P); gl.uniformMatrix4fv(pathP.u.uV, false, VW); gl.uniform1f(pathP.u.uPx, Math.max(1, cv.height / 900));
+      const a1 = pathP.a('aP'), a2 = pathP.a('aA');
+      gl.bindBuffer(gl.ARRAY_BUFFER, ridePathBuf);
+      gl.enableVertexAttribArray(a1); gl.vertexAttribPointer(a1, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 3, gl.FLOAT, false, 24, 12);
+      gl.drawArrays(gl.POINTS, 0, r.pathN);
+      gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2);
+    }
+    if (r.glow) {
+      gl.useProgram(glowP.p);
+      gl.uniformMatrix4fv(glowP.u.uP, false, P); gl.uniformMatrix4fv(glowP.u.uV, false, VW);
+      gl.uniform1f(glowP.u.uPx, cv.height / 2 / Math.tan(FOV / 2));
+      const a1 = glowP.a('aP'), a2 = glowP.a('aA');
+      gl.bindBuffer(gl.ARRAY_BUFFER, glowBuf);
+      gl.enableVertexAttribArray(a1); gl.vertexAttribPointer(a1, 3, gl.FLOAT, false, 28, 0);
+      gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 4, gl.FLOAT, false, 28, 12);
+      gl.drawArrays(gl.POINTS, 0, r.glow);
+      gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2);
+    }
+    gl.enable(gl.CULL_FACE);
+  }
+
+  // ---------- 🤟 People of the world: a blocky little person in each place, arms up, signing "I love you" ----------
+  // name | lat | lon | outfit | skin palette | extra points that also count as this place (lat:lon, …)
+  const PLACES_RAW = `Japan|36|138|kimono|A
+South Korea|36.5|127.8|hanbok|A
+North Korea|40|127|hanbok|A
+China|34|108|china|A|30:115 42:88 45:125 25:103
+Taiwan|23.7|121|hakka|A
+Mongolia|46.8|103|deel|A
+Vietnam|16|107.5|aodai|B
+Laos|19|102.5|thai|B
+Cambodia|12.5|105|thai|B
+Thailand|15|101|thai|B
+Myanmar|21|96|longyi|B
+Malaysia|4|102|malay|B|3:114
+Singapore|1.35|103.8|kebaya|B
+Indonesia|-2.5|118|batik|B|-7:110 0:102 -4:138
+Brunei|4.5|114.7|malay|B
+Philippines|12.9|122|barong|B
+Timor-Leste|-8.8|125.7|tais|B
+India|22|79|sari|C|13:78 28:77 25:87
+Pakistan|30|70|shalwar|C
+Bangladesh|23.7|90.3|sari|C
+Sri Lanka|7.8|80.7|sari|C
+Nepal|28.3|84|nepal|C
+Bhutan|27.4|90.4|gho|B
+Maldives|3.2|73.2|kurta|C
+Afghanistan|33.9|67.7|shalwar|D
+Kazakhstan|48|67|chapan|J|50:80
+Uzbekistan|41.4|64.6|chapan|J
+Turkmenistan|39|59.5|chapan|J
+Kyrgyzstan|41.2|74.8|kalpak|J
+Tajikistan|38.9|71.3|chapan|J
+Iran|32.4|53.7|qashqai|D
+Iraq|33.2|43.7|levant|D
+Syria|35|38.5|levant|D
+Lebanon|33.9|35.9|levant|D
+Jordan|31|36.3|levant|D
+Israel|31.5|34.9|tembel|D
+Palestine|31.9|35.2|levant|D
+Saudi Arabia|24|45|gulf|D
+Yemen|15.5|48|gulf|D
+Oman|21|57|gulf|D
+United Arab Emirates|24|54|gulf|D
+Qatar|25.3|51.2|gulf|D
+Bahrain|26|50.6|gulf|D
+Kuwait|29.3|47.5|gulf|D
+Turkey|39|35|anatolia|D
+Cyprus|35|33|greek|E
+Georgia|42.3|43.4|chokha|E
+Armenia|40.1|45|chokha|E
+Azerbaijan|40.1|47.6|chokha|D
+Russia|61|96|sarafan|E|56:40 60:60 65:130 55:85
+Ukraine|49|31.5|vyshyvanka|E
+Belarus|53.7|28|vyshyvanka|E
+Poland|52|19.4|folkred|E
+Lithuania|55.2|23.9|baltic|E
+Latvia|56.9|24.6|baltic|E
+Estonia|58.6|25|baltic|E
+Finland|64|26|nordic|E
+Sweden|62|15|nordic|E
+Norway|61|9|nordic|E
+Denmark|56|9.5|nordic|E
+Iceland|65|-18.5|lopi|E
+Ireland|53.2|-8|irish|E
+United Kingdom|54|-2.5|kilt|E
+Netherlands|52.2|5.3|dutch|E
+Belgium|50.6|4.6|dutch|E
+Luxembourg|49.8|6.1|dutch|E
+France|46.5|2.5|breton|E
+Monaco|43.7|7.4|breton|E
+Spain|40.2|-3.7|flamenco|E
+Andorra|42.5|1.5|flamenco|E
+Portugal|39.6|-8|minho|E
+Germany|51|10.4|alpine|E
+Switzerland|46.8|8.2|alpine|E
+Austria|47.5|14.5|alpine|E
+Liechtenstein|47.15|9.55|alpine|E
+Italy|42.8|12.5|italian|E
+San Marino|43.9|12.45|italian|E
+Vatican City|41.9|12.45|italian|E
+Malta|35.9|14.4|italian|E
+Slovenia|46.1|14.9|folkblue|E
+Croatia|45.1|15.2|folkred|E
+Bosnia and Herzegovina|44.2|17.8|folkred|E
+Serbia|44|20.9|folkred|E
+Montenegro|42.7|19.4|balkan|E
+Kosovo|42.6|20.9|balkan|E
+North Macedonia|41.6|21.7|balkan|E
+Albania|41.1|20|balkan|E
+Greece|39.1|22|greek|E
+Bulgaria|42.7|25.5|folkred|E
+Romania|45.9|25|folkred|E
+Moldova|47.2|28.5|folkred|E
+Hungary|47.2|19.5|matyo|E
+Slovakia|48.7|19.7|folkblue|E
+Czechia|49.8|15.5|folkblue|E
+Morocco|31.8|-7.1|maghreb|D
+Algeria|28|2.6|maghreb|D
+Tunisia|34|9.5|maghreb|D
+Libya|27|17|maghreb|D
+Egypt|26.8|30.8|egypt|D
+Sudan|15.5|30|sahel|F
+South Sudan|7.3|30.5|kitenge|F
+Mauritania|20.3|-10.5|sahel|F
+Mali|17.5|-4|sahel|F
+Niger|17.6|8|sahel|F
+Chad|15.4|18.7|sahel|F
+Senegal|14.5|-14.5|sahel|F
+Gambia|13.45|-15.4|sahel|F
+Guinea-Bissau|12|-15|sahel|F
+Guinea|10.4|-10.9|sahel|F
+Sierra Leone|8.5|-11.8|kente|F
+Liberia|6.4|-9.4|kente|F
+Côte d’Ivoire|7.5|-5.5|kente|F
+Burkina Faso|12.2|-1.6|sahel|F
+Ghana|7.9|-1|kente|F
+Togo|8.6|0.8|kente|F
+Benin|9.3|2.3|agbada|F
+Nigeria|9.1|8.7|agbada|F
+Cameroon|5.7|12.4|agbada|F
+Central African Republic|6.6|20.9|kitenge|F
+Equatorial Guinea|1.6|10.4|kitenge|F
+Gabon|-0.8|11.6|kitenge|F
+Republic of the Congo|-0.7|15.2|kitenge|F
+DR Congo|-2.9|23.6|kitenge|F
+Ethiopia|9.1|40.5|habesha|F
+Eritrea|15.2|39.8|habesha|F
+Djibouti|11.8|42.6|horn|F
+Somalia|5.2|46.2|horn|F
+Kenya|0.2|37.9|maasai|F
+Tanzania|-6.4|34.9|maasai|F
+Uganda|1.4|32.3|gomesi|F
+Rwanda|-1.9|29.9|kitenge|F
+Burundi|-3.4|29.9|kitenge|F
+Angola|-11.2|17.9|kitenge|F
+Zambia|-13.1|27.8|kitenge|F
+Malawi|-13.25|34.3|kitenge|F
+Mozambique|-18.7|35.5|kitenge|F
+Zimbabwe|-19|29.2|ndebele|F
+Botswana|-22.3|24.7|ndebele|F
+Namibia|-22.6|17.1|ndebele|F
+South Africa|-30.6|22.9|ndebele|F
+Lesotho|-29.6|28.2|basotho|F
+Eswatini|-26.5|31.5|ndebele|F
+Madagascar|-18.8|46.9|lamba|F
+Comoros|-11.9|43.9|horn|F
+Mauritius|-20.3|57.6|sari|C
+Seychelles|-4.7|55.5|madras|L
+Cape Verde|16|-24|madras|L
+São Tomé and Príncipe|0.2|6.6|kitenge|F
+United States|39.5|-98|western|H|45:-120 35:-85 41:-75 64:-150 33:-112
+Canada|57|-101|canada|H|50:-75 53:-123 64:-100 47:-64
+Mexico|23.6|-102.5|mexico|G
+Guatemala|15.8|-90.2|huipil|G
+Belize|17.2|-88.5|madras|L
+Honduras|15.2|-86.2|huipil|G
+El Salvador|13.8|-88.9|huipil|G
+Nicaragua|12.9|-85.2|huipil|G
+Costa Rica|9.75|-83.75|pollera|G
+Panama|8.5|-80.8|pollera|G
+Cuba|21.5|-78|guayabera|L
+Jamaica|18.1|-77.3|madras|L
+Haiti|19|-72.3|madras|L
+Dominican Republic|18.7|-70.2|guayabera|L
+Bahamas|25|-77.4|madras|L
+Trinidad and Tobago|10.7|-61.2|madras|L
+Barbados|13.2|-59.5|madras|L
+Saint Lucia|13.9|-61|madras|L
+Saint Vincent and the Grenadines|13.25|-61.2|madras|L
+Grenada|12.1|-61.7|madras|L
+Dominica|15.4|-61.4|madras|L
+Antigua and Barbuda|17.1|-61.8|madras|L
+Saint Kitts and Nevis|17.3|-62.7|madras|L
+Colombia|4.6|-74.3|cumbia|G
+Venezuela|7|-66|cumbia|G
+Guyana|4.9|-58.9|madras|L
+Suriname|4|-56|madras|L
+Ecuador|-1.8|-78.2|andes|G
+Peru|-9.2|-75|andes|G
+Bolivia|-16.3|-63.6|andes|G
+Brazil|-10.3|-53|baiana|G|-22:-45 -5:-65 -30:-53 -8:-38
+Paraguay|-23.4|-58.4|gaucho|G
+Uruguay|-32.5|-55.8|gaucho|G
+Argentina|-35|-65|gaucho|G|-45:-69 -27:-62
+Chile|-33|-71|huaso|G|-24:-69 -45:-73
+Australia|-25.3|133.8|outback|K|-32:117 -33:148 -18:145 -37:145
+New Zealand|-41|174|kiwi|K
+Papua New Guinea|-6.3|145|pacific|I
+Fiji|-17.7|178|pacific|I
+Solomon Islands|-9.6|160|pacific|I
+Vanuatu|-15.4|166.9|pacific|I
+Samoa|-13.8|-172|pacific|I
+Tonga|-21.2|-175.2|tonga|I
+Kiribati|1.4|173|pacific|I
+Tuvalu|-8.5|179.2|pacific|I
+Nauru|-0.5|166.9|pacific|I
+Marshall Islands|7.1|171.2|pacific|I
+Micronesia|6.9|158.2|pacific|I
+Palau|7.5|134.6|pacific|I
+Hawaiʻi|20.5|-157.3|hawaii|I
+Greenland|72|-40|greenland|M
+Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
+
+  const W_ = '#fbfbf7', K_ = '#1b1b1b', RED = '#d23a3a', GOLD = '#f2c14e', GRN = '#27ae60', BLU = '#2e7dcc', NAVY = '#1f3a5f', STRAW = '#e6cf8b';
+  // Each outfit: [feminine, masculine] looks (one look if they match). Kept simple and celebratory; every face is the same smile.
+  const OUTFITS = {
+    kimono: [{robe: {c: '#d6334a', len: 90}, pats: [{on: 'robe', t: 'floral', c: '#ffe3ea', c2: GOLD}], sash: {c: GOLD, w: 7}, collar: W_, hair: 'bun', flower: GOLD},
+      {robe: {c: '#2f3e6e', len: 90}, sash: {c: '#9aa3b5', w: 4}, collar: W_}],
+    hanbok: [{top: '#f5d547', skirt: {c: '#e2456b', len: 90, from: 50, flare: 9}, tie: '#c0392b', hair: 'bun'},
+      {top: '#f4f1ea', pants: '#9cc3e6', vest: '#2d5aa0'}],
+    china: [{robe: {c: '#c62828', len: 90}, pats: [{on: 'robe', t: 'floral', c: GOLD, c2: '#ffb3b3'}], collar: GOLD, hair: 'bun'},
+      {top: '#c62828', pants: K_, collar: GOLD, buttons: GOLD}],
+    hakka: [{robe: {c: '#d63031', len: 80}, pats: [{on: 'robe', t: 'floral', c: '#ffd166', c2: '#06d6a0'}], pants: '#264653', hair: 'long'},
+      {top: '#d63031', pats: [{on: 'top', t: 'floral', c: '#ffd166', c2: '#06d6a0'}], pants: '#264653'}],
+    aodai: [{robe: {c: '#e84a8f', len: 88}, pants: W_, hat: {t: 'conical', c: STRAW}, hair: 'long'},
+      {robe: {c: '#1f4e9a', len: 86}, pants: W_, hat: {t: 'conical', c: STRAW}}],
+    thai: [{top: '#8e44ad', skirt: {c: '#d4a017', len: 90}, drape: {c: '#8e44ad', c2: GOLD}, hair: 'bun'},
+      {top: W_, collar: W_, pants: '#6c3483', sash: {c: '#d4a017', w: 3}}],
+    longyi: [{top: '#fdf2e9', skirt: {c: GRN, len: 90}, pats: [{on: 'skirt', t: 'plaid', c: '#145a32'}], hair: 'bun', flower: '#f39c12'},
+      {top: W_, skirt: {c: '#2e4053', len: 90}, pats: [{on: 'skirt', t: 'plaid', c: '#7f8c8d'}], hat: {t: 'turban', c: '#f5cba7'}}],
+    batik: [{top: '#fdfefe', pats: [{on: 'top', t: 'floral', c: '#f5b7b1', c2: '#f5b7b1'}, {on: 'skirt', t: 'diamonds', c: '#e6b85c', c2: '#3d2314'}], skirt: {c: '#7b4a26', len: 90}, hair: 'bun'},
+      {top: '#7b4a26', pats: [{on: 'top', t: 'diamonds', c: '#e6b85c', c2: '#3d2314'}], pants: '#2c2c2c', hat: {t: 'kufi', c: K_}}],
+    kebaya: [{top: '#f1948a', pats: [{on: 'skirt', t: 'diamonds', c: '#85c1e9', c2: '#1b4f72'}], skirt: {c: '#2e86c1', len: 90}, hair: 'bun'},
+      {top: '#2e86c1', pats: [{on: 'top', t: 'diamonds', c: '#85c1e9', c2: '#1b4f72'}], pants: '#2c2c2c'}],
+    malay: [{robe: {c: '#f5a6c9', len: 90}, collar: GOLD, hair: 'bun', flower: W_},
+      {top: '#16a085', pants: '#16a085', skirt: {c: '#d4ac0d', len: 76, from: 60}, pats: [{on: 'skirt', t: 'diamonds', c: '#9a7d0a', c2: W_}], hat: {t: 'kufi', c: K_}}],
+    barong: [{top: '#f8e1ec', puff: '#f8e1ec', skirt: {c: '#c0392b', len: 90}, hair: 'bun'},
+      {top: '#f8f3e3', pats: [{on: 'top', t: 'emb', c: '#cbbf96'}], pants: K_}],
+    tais: [{top: '#fdebd0', skirt: {c: '#922b21', len: 90}, pats: [{on: 'skirt', t: 'stripesH', c: '#f4d03f', c2: K_}], hair: 'long'},
+      {top: W_, drape: {c: '#922b21', c2: '#f4d03f'}, pants: '#333'}],
+    sari: [{top: '#f39c12', skirt: {c: '#e67e22', len: 90}, drape: {c: '#c0392b', c2: GOLD}, hair: 'braids'},
+      {robe: {c: '#f5f5f5', len: 78}, pants: '#f5f5f5', vest: '#b9770e'}],
+    nepal: [{top: '#c0392b', skirt: {c: '#c0392b', len: 90}, drape: {c: '#922b21', c2: GOLD}, hair: 'braids'},
+      {robe: {c: W_, len: 78}, pants: W_, vest: '#212f3d', hat: {t: 'topi', c: '#e74c3c', c2: '#1abc9c'}}],
+    shalwar: [{robe: {c: GRN, len: 78}, pants: GRN, drape: {c: '#f1c40f', c2: '#f1c40f'}, hair: 'long'},
+      {robe: {c: '#d5d8dc', len: 78}, pants: '#d5d8dc', vest: '#283747', hat: {t: 'tam', c: '#a68a64'}}],
+    kurta: [{robe: {c: '#2e86c1', len: 90}, collar: GOLD, hair: 'long'},
+      {top: W_, skirt: {c: '#1a5276', len: 90, from: 60}}],
+    gho: [{robe: {c: '#1f618d', len: 90}, pats: [{on: 'robe', t: 'stripesH', c: '#f4d03f', c2: '#c0392b'}], hair: 'short'},
+      {robe: {c: '#7d3c98', len: 78}, pats: [{on: 'robe', t: 'plaid', c: '#4a235a'}], cuffs: W_, socks: K_}],
+    deel: [{robe: {c: '#c2185b', len: 80}, sash: {c: '#f39c12', w: 4}, boots: '#5d4037', hat: {t: 'mongol', c: '#c0392b', c2: '#5d4037'}, hair: 'braids'},
+      {robe: {c: '#2874a6', len: 80}, sash: {c: '#f39c12', w: 4}, boots: '#5d4037', hat: {t: 'mongol', c: '#c0392b', c2: '#5d4037'}}],
+    chapan: [{robe: {c: '#e74c3c', len: 90}, pats: [{on: 'robe', t: 'zig', c: '#f4d03f', c2: GRN}], hat: {t: 'tubeteika', c: K_, c2: W_}, hair: 'braids'},
+      {robe: {c: '#6c3483', len: 80}, pats: [{on: 'robe', t: 'zig', c: '#f4d03f', c2: GRN}], pants: K_, boots: K_, hat: {t: 'tubeteika', c: K_, c2: W_}}],
+    kalpak: [{robe: {c: '#a93226', len: 90}, vest: K_, hat: {t: 'cylcap', c: '#a93226'}, hair: 'braids'},
+      {robe: {c: '#1b4f72', len: 80}, pants: K_, boots: K_, hat: {t: 'kalpak', c: '#f4f6f6', c2: K_}}],
+    qashqai: [{top: GRN, skirt: {c: '#e74c3c', len: 90, tiers: 3, flare: 10}, hat: {t: 'scarf', c: '#f4d03f'}},
+      {top: W_, vest: '#5d4037', pants: K_, sash: {c: '#c0392b', w: 4}, hat: {t: 'cylcap', c: '#8d6e63'}}],
+    levant: [{robe: {c: K_, len: 90}, pats: [{on: 'robe', t: 'emb', c: '#d23a3a'}], hat: {t: 'scarf', c: W_}},
+      {robe: {c: '#f8f9f9', len: 90}, hat: {t: 'ghutra', c: W_, c2: K_, check: '#c0392b'}}],
+    gulf: [{robe: {c: '#117a8b', len: 90}, pats: [{on: 'robe', t: 'emb', c: GOLD}], hat: {t: 'scarf', c: K_}},
+      {robe: {c: '#fdfefe', len: 90}, hat: {t: 'ghutra', c: W_, c2: K_}}],
+    tembel: [{top: '#f4f6f6', skirt: {c: '#2e86c1', len: 78}, hat: {t: 'tembel', c: '#f4f6f6'}, hair: 'long'},
+      {top: '#2e86c1', pants: '#d5c4a1', hat: {t: 'tembel', c: '#f4f6f6'}}],
+    egypt: [{robe: {c: '#7d3c98', len: 90}, pats: [{on: 'robe', t: 'emb', c: '#f4d03f'}], hat: {t: 'scarf', c: K_}},
+      {robe: {c: '#85c1e9', len: 90}, hat: {t: 'turban', c: W_}}],
+    maghreb: [{robe: {c: '#117864', len: 90}, sash: {c: '#d4ac0d', w: 5}, pats: [{on: 'robe', t: 'emb', c: '#d4ac0d'}], hair: 'long'},
+      {robe: {c: '#a04000', len: 90}, pats: [{on: 'robe', t: 'stripesV', c: '#f5cba7'}], hat: {t: 'hoodpt', c: '#a04000'}}],
+    anatolia: [{top: W_, vest: '#c0392b', pants: '#6c3483', sash: {c: '#f4d03f', w: 4}, hat: {t: 'scarf', c: '#f1948a'}},
+      {top: W_, vest: '#1b2631', pants: '#1b2631', sash: {c: '#c0392b', w: 6}, hat: {t: 'cylcap', c: '#c0392b'}}],
+    chokha: [{robe: {c: '#f4f6f6', len: 90}, sash: {c: '#d4ac0d', w: 3}, hat: {t: 'scarf', c: '#f4f6f6'}, hair: 'braids'},
+      {robe: {c: '#2b2b2b', len: 80}, gazyri: '#d5d8dc', pants: K_, boots: K_, hat: {t: 'papakhi', c: '#5d4037'}}],
+    sarafan: [{top: W_, skirt: {c: '#c0392b', len: 90, from: 50}, pats: [{on: 'skirt', t: 'emb', c: '#f4d03f'}], hat: {t: 'kokoshnik', c: '#c0392b', c2: '#f4d03f'}, hair: 'braids'},
+      {top: '#c0392b', pats: [{on: 'top', t: 'emb', c: '#f4d03f'}], sash: {c: '#f4d03f', w: 3}, pants: NAVY, boots: K_}],
+    vyshyvanka: [{top: W_, pats: [{on: 'top', t: 'emb', c: '#c0392b'}], skirt: {c: K_, len: 80, flare: 6}, hat: {t: 'flowers', c: '#e74c3c', c2: '#f1c40f'}, hair: 'braids'},
+      {top: W_, pats: [{on: 'top', t: 'emb', c: '#c0392b'}], sash: {c: '#c0392b', w: 4}, pants: '#1f618d', boots: '#5d4037'}],
+    folkred: [{top: W_, vest: K_, skirt: {c: '#c0392b', len: 80, flare: 8}, apron: W_, pats: [{on: 'skirt', t: 'stripesV', c: '#f4d03f', c2: GRN}], hat: {t: 'flowers', c: '#e74c3c', c2: '#f1c40f'}, hair: 'braids'},
+      {top: W_, vest: '#c0392b', pants: W_, sash: {c: '#c0392b', w: 4}, boots: K_, hat: {t: 'cylcap', c: K_}}],
+    folkblue: [{top: W_, vest: NAVY, skirt: {c: '#2e86c1', len: 80, flare: 8}, apron: W_, pats: [{on: 'apron', t: 'floral', c: '#e74c3c', c2: GOLD}], hat: {t: 'flowers', c: '#e74c3c', c2: '#2e86c1'}, hair: 'braids'},
+      {top: W_, vest: NAVY, pants: '#f5f5dc', boots: K_, hat: {t: 'feather', c: K_}}],
+    matyo: [{top: K_, skirt: {c: K_, len: 80, flare: 10}, apron: K_, pats: [{on: 'skirt', t: 'floral', c: '#e74c3c', c2: '#f4d03f'}, {on: 'top', t: 'floral', c: '#e74c3c', c2: '#2e86c1'}], hat: {t: 'flowers', c: '#e74c3c', c2: '#f4d03f'}, hair: 'braids'},
+      {top: W_, pants: W_, vest: K_, boots: K_, hat: {t: 'bowler', c: K_}}],
+    baltic: [{top: W_, skirt: {c: '#c0392b', len: 90}, pats: [{on: 'skirt', t: 'stripesV', c: '#f4d03f', c2: GRN}], hat: {t: 'flowers', c: '#f4d03f', c2: GRN}, hair: 'braids'},
+      {top: W_, vest: '#7e5109', pants: '#566573', sash: {c: '#c0392b', w: 4}, boots: K_}],
+    nordic: [{top: W_, vest: '#c0392b', skirt: {c: NAVY, len: 90}, apron: '#f4f6f6', pats: [{on: 'apron', t: 'emb', c: '#c0392b'}], hair: 'braids'},
+      {top: W_, vest: '#c0392b', pants: K_, socks: W_, buttons: GOLD}],
+    lopi: [{top: '#8d6e63', pats: [{on: 'top', t: 'yoke', c: '#f4f6f6', c2: K_}], skirt: {c: '#2c3e50', len: 80}, hat: {t: 'toque', c: '#c0392b', c2: W_}, hair: 'long'},
+      {top: '#5d6d7e', pats: [{on: 'top', t: 'yoke', c: '#f4f6f6', c2: K_}], pants: '#2c3e50', hat: {t: 'toque', c: '#c0392b', c2: W_}}],
+    irish: [{robe: {c: '#1e8449', len: 78, flare: 9}, pats: [{on: 'robe', t: 'emb', c: '#f4d03f'}], socks: W_, hair: 'long'},
+      {top: '#efe6d2', pats: [{on: 'top', t: 'stripesV', c: '#d9ccb0'}], pants: '#5d6d7e', hat: {t: 'cap', c: '#7f8c8d'}}],
+    kilt: [{top: W_, vest: K_, skirt: {c: '#c0392b', len: 79, flare: 4}, pats: [{on: 'skirt', t: 'plaid', c: NAVY, c2: GRN}], socks: W_, hat: {t: 'tam', c: NAVY, c2: '#c0392b'}}],
+    dutch: [{top: '#2e86c1', skirt: {c: NAVY, len: 90}, apron: W_, hat: {t: 'bonnet', c: W_}, shoes: '#f4d03f'},
+      {top: NAVY, pants: K_, hat: {t: 'cap', c: K_}, shoes: '#f4d03f'}],
+    breton: [{top: W_, pats: [{on: 'top', t: 'stripesH', c: NAVY}], skirt: {c: '#c0392b', len: 79}, tie: '#c0392b', hat: {t: 'beret', c: K_}, hair: 'long'},
+      {top: W_, pats: [{on: 'top', t: 'stripesH', c: NAVY}], pants: NAVY, tie: '#c0392b', hat: {t: 'beret', c: K_}}],
+    flamenco: [{top: '#c0392b', skirt: {c: '#c0392b', len: 90, flare: 12, tiers: 3}, pats: [{on: 'skirt', t: 'dots', c: W_}, {on: 'top', t: 'dots', c: W_}], flower: '#f4d03f', hair: 'bun'},
+      {top: W_, vest: K_, sash: {c: '#c0392b', w: 5}, pants: '#5d6d7e', boots: K_, hat: {t: 'cordobes', c: K_}}],
+    minho: [{top: W_, skirt: {c: '#c0392b', len: 90}, apron: K_, pats: [{on: 'apron', t: 'floral', c: '#f4d03f', c2: GRN}], beads: ['#f1c40f'], hat: {t: 'scarf', c: '#c0392b'}},
+      {top: W_, vest: K_, sash: {c: '#c0392b', w: 5}, pants: K_, hat: {t: 'cylcap', c: '#c0392b'}}],
+    alpine: [{top: W_, vest: GRN, skirt: {c: '#c0392b', len: 80, flare: 8}, apron: '#2e86c1', hair: 'braids'},
+      {top: W_, pants: '#7e5109', shorts: 1, socks: '#f4f6f6', suspenders: '#7e5109', hat: {t: 'feather', c: '#1e8449'}}],
+    italian: [{top: W_, vest: K_, skirt: {c: '#c0392b', len: 90}, apron: '#f4d03f', hat: {t: 'scarf', c: W_}},
+      {top: W_, vest: K_, sash: {c: '#c0392b', w: 4}, pants: '#5d4037', hat: {t: 'cap', c: '#5d4037'}}],
+    greek: [{robe: {c: W_, len: 90}, vest: NAVY, pats: [{on: 'robe', t: 'emb', c: '#c0392b'}], beads: ['#f1c40f'], hair: 'braids'},
+      {top: W_, vest: NAVY, skirt: {c: W_, len: 79, flare: 9, from: 60}, pats: [{on: 'skirt', t: 'stripesV', c: '#d5d8dc'}], socks: W_, hat: {t: 'cylcap', c: '#c0392b'}}],
+    balkan: [{top: W_, vest: '#c0392b', skirt: {c: K_, len: 90}, apron: '#c0392b', pats: [{on: 'apron', t: 'emb', c: '#f4d03f'}], hat: {t: 'scarf', c: W_}},
+      {top: W_, vest: '#c0392b', pants: W_, sash: {c: K_, w: 4}, hat: {t: 'cylcap', c: W_}}],
+    kente: [{robe: {c: '#f1c40f', len: 90}, pats: [{on: 'robe', t: 'kente', c: GRN, c2: '#c0392b'}], hat: {t: 'wrap', c: GRN}},
+      {robe: {c: '#f1c40f', len: 90}, pats: [{on: 'robe', t: 'kente', c: GRN, c2: '#c0392b'}], drape: {c: '#c0392b', c2: K_}}],
+    agbada: [{top: '#f5b041', skirt: {c: '#6c3483', len: 90}, pats: [{on: 'skirt', t: 'dots', c: '#f5b041'}], hat: {t: 'gele', c: '#f5b041'}},
+      {robe: {c: '#2e86c1', len: 90, flare: 10}, pats: [{on: 'robe', t: 'emb', c: '#f4d03f'}], wide: 1, hat: {t: 'kufi', c: '#2e86c1'}}],
+    sahel: [{robe: {c: '#f39c12', len: 90, flare: 12}, pats: [{on: 'robe', t: 'floral', c: '#c0392b', c2: GRN}], wide: 1, hat: {t: 'wrap', c: '#c0392b'}},
+      {robe: {c: '#2874a6', len: 90, flare: 12}, pats: [{on: 'robe', t: 'emb', c: '#f4f6f6'}], wide: 1, hat: {t: 'turban', c: '#1b4f72'}}],
+    habesha: [{robe: {c: W_, len: 90}, pats: [{on: 'robe', t: 'hem', c: GRN, c2: '#f4d03f'}], drape: {c: W_, c2: GRN}, hair: 'braids'},
+      {robe: {c: W_, len: 78}, pants: W_, drape: {c: W_, c2: '#f4d03f'}}],
+    horn: [{robe: {c: '#f5b7b1', len: 90}, pats: [{on: 'robe', t: 'floral', c: '#fdfefe', c2: '#af7ac5'}], hat: {t: 'scarf', c: '#af7ac5'}},
+      {top: W_, skirt: {c: '#1f618d', len: 90, from: 60}, pats: [{on: 'skirt', t: 'plaid', c: '#154360'}], hat: {t: 'kufi', c: W_}}],
+    maasai: [{robe: {c: '#c0392b', len: 82}, pats: [{on: 'robe', t: 'plaid', c: '#7b241c', c2: NAVY}], beads: ['#c0392b', W_, '#2e86c1', '#f4d03f'], hair: 'short'},
+      {robe: {c: '#c0392b', len: 82}, pats: [{on: 'robe', t: 'plaid', c: '#7b241c', c2: NAVY}], beads: [W_, '#2e86c1']}],
+    kitenge: [{robe: {c: '#e67e22', len: 90}, pats: [{on: 'robe', t: 'bold', c: '#1f618d', c2: '#f4d03f'}], hat: {t: 'wrap', c: '#e67e22'}},
+      {top: '#1f618d', pats: [{on: 'top', t: 'bold', c: '#f4d03f', c2: '#e67e22'}], pants: K_}],
+    gomesi: [{robe: {c: '#d4ac0d', len: 90}, puff: '#d4ac0d', sash: {c: '#1e8449', w: 6}, hair: 'short'},
+      {robe: {c: W_, len: 90}, vest: '#5d4037'}],
+    ndebele: [{robe: {c: W_, len: 90}, pats: [{on: 'robe', t: 'ndebele', c: K_, c2: ['#c0392b', '#2e86c1', '#f4d03f', GRN]}], beads: ['#2e86c1', '#f4d03f', '#c0392b'], hat: {t: 'wrap', c: '#2e86c1'}},
+      {top: W_, drape: {c: '#c0392b', c2: '#f4d03f'}, pants: K_}],
+    basotho: [{poncho: {c: '#1f618d'}, pats: [{on: 'poncho', t: 'stripesH', c: '#f4d03f', c2: '#c0392b'}], top: '#1f618d', pants: K_, hat: {t: 'basotho', c: '#d4b06a'}}],
+    lamba: [{top: W_, drape: {c: W_, c2: '#d5d8dc'}, skirt: {c: '#a04000', len: 90}, hat: {t: 'straw', c: STRAW, c2: '#a04000'}}],
+    madras: [{robe: {c: '#f4d03f', len: 90}, pats: [{on: 'robe', t: 'plaid', c: '#c0392b', c2: GRN}], hat: {t: 'wrap', c: '#c0392b'}},
+      {top: W_, pants: '#d5c4a1', hat: {t: 'straw', c: STRAW, c2: K_}}],
+    guayabera: [{top: W_, skirt: {c: W_, len: 90, tiers: 3, flare: 12}, hat: {t: 'wrap', c: '#c0392b'}},
+      {top: W_, pats: [{on: 'top', t: 'stripesV', c: '#d5d8dc'}], pants: '#d5c4a1', hat: {t: 'straw', c: STRAW, c2: K_}}],
+    western: [{top: '#2e86c1', pats: [{on: 'top', t: 'plaid', c: '#1b4f72', c2: W_}], pants: '#2e4a7a', boots: '#7e5109', hat: {t: 'cowboy', c: '#efe3c8'}, hair: 'long'},
+      {top: '#c0392b', pats: [{on: 'top', t: 'plaid', c: '#7b241c', c2: K_}], pants: '#2e4a7a', boots: '#7e5109', hat: {t: 'cowboy', c: '#8d6e63'}}],
+    canada: [{top: '#c0392b', pats: [{on: 'top', t: 'check', c: K_}], pants: '#2e4a7a', boots: '#7e5109', hat: {t: 'toque', c: W_, c2: '#c0392b'}}],
+    mexico: [{top: W_, pats: [{on: 'top', t: 'floral', c: '#e74c3c', c2: GRN}, {on: 'skirt', t: 'stripesH', c: GRN, c2: W_}], skirt: {c: '#c0392b', len: 90, flare: 12}, hair: 'braids', flower: '#e74c3c'},
+      {top: K_, pants: K_, buttons: '#d5d8dc', tie: '#c0392b'}],
+    huipil: [{top: W_, pats: [{on: 'top', t: 'zig', c: '#c0392b', c2: '#8e44ad'}, {on: 'skirt', t: 'stripesV', c: '#5dade2'}], skirt: {c: NAVY, len: 90}, sash: {c: '#c0392b', w: 4}, hair: 'braids'},
+      {top: W_, pats: [{on: 'top', t: 'stripesV', c: '#c0392b'}], pants: '#c0392b', hat: {t: 'straw', c: STRAW, c2: K_}}],
+    pollera: [{top: W_, pats: [{on: 'top', t: 'emb', c: '#c0392b'}, {on: 'skirt', t: 'emb', c: '#c0392b'}], skirt: {c: W_, len: 90, flare: 14, tiers: 2}, hat: {t: 'flowers', c: '#f4d03f', c2: W_}},
+      {top: W_, pants: K_, hat: {t: 'straw', c: STRAW, c2: K_}}],
+    cumbia: [{top: W_, skirt: {c: '#f4d03f', len: 90, flare: 14, tiers: 3}, pats: [{on: 'skirt', t: 'stripesH', c: '#2e86c1', c2: '#c0392b'}], flower: '#c0392b', hair: 'bun'},
+      {top: W_, pants: W_, tie: '#c0392b', hat: {t: 'vueltiao', c: '#f4f6f6', c2: K_}}],
+    andes: [{top: '#e67e22', skirt: {c: '#c0392b', len: 80, flare: 12, tiers: 2}, drape: {c: '#8e44ad', c2: '#f4d03f'}, hat: {t: 'bowler', c: K_}, hair: 'braids'},
+      {top: W_, poncho: {c: '#c0392b'}, pats: [{on: 'poncho', t: 'stripesV', c: '#f4d03f', c2: K_}], pants: K_, hat: {t: 'chullo', c: '#c0392b', c2: '#f4d03f'}}],
+    baiana: [{top: W_, skirt: {c: W_, len: 90, flare: 14, tiers: 3}, beads: ['#f4d03f', '#c0392b', '#2e86c1'], hat: {t: 'wrap', c: W_}},
+      {top: W_, pants: W_, sash: {c: '#f4d03f', w: 3}}],
+    gaucho: [{top: W_, skirt: {c: '#2e86c1', len: 90, flare: 8}, flower: '#c0392b', hair: 'braids'},
+      {top: W_, poncho: {c: '#922b21'}, pats: [{on: 'poncho', t: 'stripesH', c: K_}], pants: K_, boots: K_, tie: W_, hat: {t: 'beret', c: K_}}],
+    huaso: [{top: W_, skirt: {c: '#c0392b', len: 80, flare: 10}, pats: [{on: 'skirt', t: 'floral', c: W_, c2: '#f4d03f'}], apron: W_, hair: 'braids'},
+      {top: W_, poncho: {c: '#c0392b', short: 1}, pats: [{on: 'poncho', t: 'stripesH', c: '#f4d03f', c2: NAVY}], pants: K_, boots: K_, hat: {t: 'cordobes', c: STRAW}}],
+    greenland: [{top: '#c0392b', beads: ['#2e86c1', '#f4d03f', '#c0392b', GRN, W_], pants: '#5d4037', boots: W_, hair: 'bun'},
+      {top: W_, pants: K_, boots: '#5d4037'}],
+    parka: [{top: '#e74c3c', pants: K_, boots: K_, hat: {t: 'hood', c: '#e74c3c', c2: '#efe6d2'}}],
+    outback: [{top: '#c8b48a', pants: '#2e4a7a', boots: '#7e5109', hat: {t: 'cowboy', c: '#7e5109'}}],
+    kiwi: [{top: K_, pants: '#5d6d7e', boots: K_, hat: {t: 'tembel', c: '#566573'}}],
+    pacific: [{top: '#e74c3c', skirt: {c: '#e74c3c', len: 90}, pats: [{on: 'top', t: 'floral', c: W_, c2: '#f4d03f'}, {on: 'skirt', t: 'floral', c: W_, c2: '#f4d03f'}], lei: '#f4d03f', flower: W_, hair: 'long'},
+      {top: '#2e86c1', pats: [{on: 'top', t: 'floral', c: W_, c2: '#f4d03f'}], skirt: {c: NAVY, len: 79, from: 60}, lei: GRN}],
+    tonga: [{top: '#e74c3c', skirt: {c: '#e74c3c', len: 90}, sash: {c: '#c8a86b', w: 12}, pats: [{on: 'sash', t: 'check', c: '#a1866f'}], lei: '#f4d03f', hair: 'long'},
+      {top: W_, skirt: {c: K_, len: 79, from: 60}, sash: {c: '#c8a86b', w: 12}, pats: [{on: 'sash', t: 'check', c: '#a1866f'}]}],
+    hawaii: [{robe: {c: '#2e86c1', len: 90, flare: 6}, pats: [{on: 'robe', t: 'floral', c: W_, c2: '#f4d03f'}], lei: '#f39c12', flower: W_, hair: 'long'},
+      {top: '#c0392b', pats: [{on: 'top', t: 'floral', c: W_, c2: '#f4d03f'}], pants: '#f5f0e1', lei: '#8e44ad'}]
+  };
+  const SKIN = ['#f6d7c3', '#eac09a', '#d9a273', '#b97a4e', '#8d5633', '#5e3820'];
+  const SKINS = {A: [0, 1, 1], B: [1, 2, 2, 3], C: [2, 3, 3, 4], D: [1, 2, 2, 3], E: [0, 0, 1, 2], F: [4, 4, 5, 5, 3], G: [1, 2, 3, 4, 2],
+    H: [0, 1, 2, 3, 4, 5], I: [2, 3, 3, 4], J: [1, 1, 2], K: [0, 1, 2, 4], L: [3, 4, 4, 5, 2], M: [1, 2]};
+  const HAIRS = {E: ['#3b2a1e', '#6b4423', '#c9a05a', '#2b1d14', '#8a3b1f'], H: ['#2b1d14', '#6b4423', '#c9a05a', '#16110d'], K: ['#3b2a1e', '#c9a05a', '#6b4423']};
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  // places that share an outfit each get their own colors, so a crowd isn't a row of twins
+  const VARY = {sahel: 1, kitenge: 1, madras: 1, gulf: 1, pacific: 1, sari: 1, folkred: 1, chapan: 1, kente: 1, guayabera: 1, levant: 1, nordic: 1, baltic: 1, ndebele: 1, huipil: 1, maasai: 0};
+  function hueShift(hex, deg) {
+    const n = parseInt(hex.slice(1), 16); let r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    if (d < .12 || l > .92 || l < .1) return hex; // keep whites, blacks and greys
+    const sat = d / (1 - Math.abs(2 * l - 1)); let hh = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    hh = ((hh * 60 + deg) % 360 + 360) % 360;
+    const C = (1 - Math.abs(2 * l - 1)) * sat, X = C * (1 - Math.abs((hh / 60) % 2 - 1)), m = l - C / 2;
+    const [r1, g1, b1] = hh < 60 ? [C, X, 0] : hh < 120 ? [X, C, 0] : hh < 180 ? [0, C, X] : hh < 240 ? [0, X, C] : hh < 300 ? [X, 0, C] : [C, 0, X];
+    return '#' + [r1, g1, b1].map(v => Math.round((v + m) * 255).toString(16).padStart(2, '0')).join('');
+  }
+  const vary = (o, deg) => typeof o === 'string' ? (/^#[0-9a-f]{6}$/i.test(o) ? hueShift(o, deg) : o) : Array.isArray(o) ? o.map(x => vary(x, deg)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, vary(v, deg)])) : o;
+  const PLACES = PLACES_RAW.split('\n').map((line, i) => {
+    const [name, la, lo, out, sk, extra] = line.split('|'), h = hash(name);
+    const looks = OUTFITS[out]; let look = looks[looks.length > 1 ? h % 2 : 0];
+    if (VARY[out]) look = vary(look, [0, 40, 150, 205, 290, 330][(h >>> 11) % 6]);
+    const skins = SKINS[sk], hairs = HAIRS[sk] || ['#1a120d', '#2b1d14'];
+    const pts = [[+la, +lo]].concat(extra ? extra.split(' ').map(p => p.split(':').map(Number)) : []);
+    return {name, i, lat: +la, lon: +lo, look, skin: SKIN[skins[(h >>> 3) % skins.length]], hair: hairs[(h >>> 7) % hairs.length], u: pts.map(([a, b]) => lla(a, b))};
+  });
+
+  // ---------- drawing one little person (64 × 96), three poses: arms down, arms out, arms up signing 🤟 ----------
+  const FW = 64, FH = 96, ACOLS = 32, ATLAS = 2048;
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16), f = c => Math.max(0, Math.min(255, Math.round(k < 0 ? c * (1 + k) : c + (255 - c) * k)));
+    return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+  }
+  function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function box(g, x, y, w, h, c, r = 0) { g.fillStyle = c; if (r) { rr(g, x, y, w, h, r); g.fill(); } else g.fillRect(x, y, w, h); }
+  function poly(g, pts, c) { g.fillStyle = c; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }
+  function circ(g, x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  function pattern(g, t, c, c2, x0, y0, x1, y1) {
+    const w = x1 - x0, h = y1 - y0;
+    if (t === 'stripesH') for (let y = y0 + 2, k = 0; y < y1; y += 5, k++) box(g, x0, y, w, 1.6, c2 && k % 2 ? c2 : c);
+    else if (t === 'stripesV') for (let x = x0 + 2, k = 0; x < x1; x += 4, k++) box(g, x, y0, 1.4, h, c2 && k % 2 ? c2 : c);
+    else if (t === 'plaid') { g.globalAlpha = .55; for (let y = y0 + 2; y < y1; y += 6) box(g, x0, y, w, 2.2, c); for (let x = x0 + 2; x < x1; x += 6) box(g, x, y0, 2.2, h, c); g.globalAlpha = 1; if (c2) { for (let y = y0 + 5; y < y1; y += 12) box(g, x0, y, w, .8, c2); for (let x = x0 + 5; x < x1; x += 12) box(g, x, y0, .8, h, c2); } }
+    else if (t === 'check') for (let y = y0, j = 0; y < y1; y += 4, j++) for (let x = x0 + (j % 2) * 4; x < x1; x += 8) box(g, x, y, 4, 4, c);
+    else if (t === 'dots') for (let y = y0 + 2, j = 0; y < y1; y += 5, j++) for (let x = x0 + 2 + (j % 2) * 2.5; x < x1; x += 5) circ(g, x, y, 1.1, c);
+    else if (t === 'floral') for (let y = y0 + 3, j = 0; y < y1; y += 8, j++) for (let x = x0 + 3 + (j % 2) * 4; x < x1; x += 8) { const cc = (j + x) % 2 && c2 ? c2 : c; for (let a = 0; a < 5; a++) circ(g, x + Math.cos(a * 1.257) * 1.6, y + Math.sin(a * 1.257) * 1.6, 1, cc); circ(g, x, y, .8, '#f7dc6f'); }
+    else if (t === 'emb') { for (let x = x0 + 1.5; x < x1; x += 3.2) { circ(g, x, y0 + 2, .9, c); circ(g, x, y1 - 2.5, .9, c); } for (let y = y0 + 5; y < y1 - 4; y += 3.2) circ(g, (x0 + x1) / 2, y, .9, c); }
+    else if (t === 'kente') for (let y = y0, j = 0; y < y1; y += 5, j++) for (let x = x0, k = 0; x < x1; x += 5, k++) { if ((j + k) % 2) box(g, x, y, 5, 5, (j % 3) ? c : c2); else box(g, x, y + 2, 5, 1, K_); }
+    else if (t === 'diamonds') for (let y = y0 + 3, j = 0; y < y1; y += 6, j++) for (let x = x0 + 3 + (j % 2) * 3; x < x1; x += 6) { poly(g, [[x, y - 2.4], [x + 2.4, y], [x, y + 2.4], [x - 2.4, y]], c); circ(g, x, y, .8, c2 || K_); }
+    else if (t === 'zig') { g.lineWidth = 1.3; for (let y = y0 + 3, j = 0; y < y1; y += 5, j++) { g.strokeStyle = c2 && j % 2 ? c2 : c; g.beginPath(); for (let x = x0, k = 0; x <= x1 + 3; x += 3, k++) g.lineTo(x, y + (k % 2 ? 1.6 : -1.6)); g.stroke(); } }
+    else if (t === 'hem') { box(g, x0, y1 - 7, w, 3, c); box(g, x0, y1 - 3.5, w, 2, c2); box(g, (x0 + x1) / 2 - 2, y0 + 2, 4, h - 9, c); }
+    else if (t === 'ndebele') { const cs = c2; for (let y = y0, j = 0; y < y1; y += 7, j++) for (let x = x0, k = 0; x < x1; x += 7, k++) { box(g, x, y, 7, 7, c); box(g, x + 1, y + 1, 5, 5, cs[(j * 3 + k) % cs.length]); if ((j + k) % 2) box(g, x + 2.5, y + 2.5, 2, 2, W_); } }
+    else if (t === 'bold') for (let y = y0 + 4, j = 0; y < y1; y += 9, j++) for (let x = x0 + 4 + (j % 2) * 4.5; x < x1; x += 9) { circ(g, x, y, 3.2, c); circ(g, x, y, 1.4, c2); }
+    else if (t === 'yoke') { box(g, x0, y0, w, 9, c); for (let x = x0 + 1, k = 0; x < x1; x += 3, k++) { poly(g, [[x, y0 + 9], [x + 1.5, y0 + 12], [x + 3, y0 + 9]], c); circ(g, x + 1.5, y0 + 4.5, .9, c2); } }
+  }
+  function regionClip(g, rgn, fn) { g.save(); g.beginPath(); rgn.path(g); g.clip(); fn(rgn.box); g.restore(); }
+
+  function drawPerson(g, P, frame) {
+    const L = P.look, skin = P.skin, skinD = shade(skin, -.22), hair = P.hair;
+    const regions = {};
+    const hasHat = L.hat && L.hat.t;
+    // hair behind the body
+    if (L.hair === 'long' && !(hasHat && ['ghutra', 'scarf', 'hood', 'hoodpt'].includes(L.hat.t))) box(g, 20, 29, 24, 25, hair, 4);
+    if (L.hat && (L.hat.t === 'ghutra' || L.hat.t === 'scarf')) { // cloth falling behind the shoulders
+      poly(g, [[18, 30], [46, 30], [48, 56], [16, 56]], L.hat.c);
+    }
+    if (L.hat && (L.hat.t === 'hood' || L.hat.t === 'hoodpt')) {
+      if (L.hat.t === 'hood') { circ(g, 32, 34, 14, L.hat.c2); circ(g, 32, 34, 12.5, L.hat.c); }
+      else poly(g, [[18, 46], [19, 30], [32, 11], [45, 30], [46, 46]], shade(L.hat.c, -.1));
+    }
+    // legs
+    const legC = L.pants || skin;
+    box(g, 22, 67, 9.5, 23, legC); box(g, 32.5, 67, 9.5, 23, legC);
+    if (L.shorts) { box(g, 22, 79, 9.5, 11, skin); box(g, 32.5, 79, 9.5, 11, skin); }
+    if (L.socks) { box(g, 22, 80, 9.5, 9, L.socks); box(g, 32.5, 80, 9.5, 9, L.socks); }
+    if (L.boots) { box(g, 21.5, 81, 10.5, 9.5, L.boots, 1.5); box(g, 32, 81, 10.5, 9.5, L.boots, 1.5); }
+    const shoe = L.shoes || (L.boots ? L.boots : '#2a2420');
+    box(g, 21, 88, 11, 4, shoe, 1.5); box(g, 32, 88, 11, 4, shoe, 1.5);
+    // torso
+    const topC = L.top || (L.robe && L.robe.c) || '#cccccc';
+    box(g, 21, 45, 22, 23, topC, 2);
+    regions.top = {box: [21, 45, 43, 68], path: q => rr(q, 21, 45, 22, 23, 2)};
+    if (L.robe) {
+      const f = L.robe.flare || 3, y1 = L.robe.len;
+      const path = q => { q.moveTo(23, 45); q.lineTo(41, 45); q.lineTo(43, 50); q.lineTo(43 + f, y1); q.lineTo(21 - f, y1); q.lineTo(21, 50); q.closePath(); };
+      g.fillStyle = L.robe.c; g.beginPath(); path(g); g.fill();
+      regions.robe = {box: [21 - f, 45, 43 + f, y1], path};
+      regions.top = regions.robe;
+    }
+    if (L.skirt) {
+      const s = L.skirt, y0 = s.from || 60, f = s.flare || 4, y1 = s.len;
+      const path = q => { q.moveTo(21, y0); q.lineTo(43, y0); q.lineTo(43 + f, y1); q.lineTo(21 - f, y1); q.closePath(); };
+      g.fillStyle = s.c; g.beginPath(); path(g); g.fill();
+      if (s.tiers) for (let k = 1; k < s.tiers + 1; k++) { const y = y0 + (y1 - y0) * k / (s.tiers + 1) + 2, e = f * (y - y0) / (y1 - y0); box(g, 21 - e, y, 22 + 2 * e, 1.3, shade(s.c, -.18)); }
+      regions.skirt = {box: [21 - f, y0, 43 + f, y1], path};
+    }
+    if (L.poncho) {
+      const y1 = L.poncho.short ? 60 : 68, path = q => { q.moveTo(24, 44); q.lineTo(40, 44); q.lineTo(52, y1); q.lineTo(12, y1); q.closePath(); };
+      g.fillStyle = L.poncho.c; g.beginPath(); path(g); g.fill();
+      regions.poncho = {box: [12, 44, 52, y1], path};
+    }
+    if (L.apron) { const y1 = Math.min(86, ((L.skirt && L.skirt.len) || 80) - 3); box(g, 25, 60, 14, y1 - 60, L.apron, 1.5); regions.apron = {box: [25, 60, 39, y1], path: q => q.rect(25, 60, 14, y1 - 60)}; }
+    if (L.sash) regions.sash = {box: [20, 60 - L.sash.w / 2, 44, 60 + L.sash.w / 2], path: q => q.rect(20, 60 - L.sash.w / 2, 24, L.sash.w)};
+    for (const p of L.pats || []) { if (p.on !== 'sash' && regions[p.on]) regionClip(g, regions[p.on], b => pattern(g, p.t, p.c, p.c2, ...b)); }
+    if (L.vest) { box(g, 21, 45, 6.5, 17, L.vest, 1.5); box(g, 36.5, 45, 6.5, 17, L.vest, 1.5); }
+    if (L.suspenders) { box(g, 25, 45, 2.2, 23, L.suspenders); box(g, 36.8, 45, 2.2, 23, L.suspenders); box(g, 25, 52, 14, 2, L.suspenders); }
+    if (L.sash) { box(g, 20, 60 - L.sash.w / 2, 24, L.sash.w, L.sash.c); const sp = (L.pats || []).find(p => p.on === 'sash'); if (sp) regionClip(g, regions.sash, b => pattern(g, sp.t, sp.c, sp.c2, ...b)); }
+    if (L.drape) { poly(g, [[21, 45], [28, 45], [43, 62], [43, 68], [38, 68]], L.drape.c); g.strokeStyle = L.drape.c2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(28, 45); g.lineTo(43, 62); g.stroke(); }
+    if (L.gazyri) for (let k = 0; k < 4; k++) { box(g, 23, 48 + k * 3, 4, 1.4, L.gazyri); box(g, 37, 48 + k * 3, 4, 1.4, L.gazyri); }
+    if (L.buttons) for (let k = 0; k < 4; k++) circ(g, 32, 49 + k * 4, .9, L.buttons);
+    if (L.collar) box(g, 27, 44, 10, 3.5, L.collar, 1);
+    if (L.tie) poly(g, [[27, 45], [37, 45], [32, 52]], L.tie);
+    if (L.beads) L.beads.forEach((c, k) => { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.ellipse(32, 44, 8 + k * 2, 4 + k * 2, 0, .05 * Math.PI, .95 * Math.PI); g.stroke(); });
+    if (L.lei) for (let k = 0; k <= 8; k++) { const a = Math.PI * (.08 + .84 * k / 8); circ(g, 32 + Math.cos(a) * 10, 44 + Math.sin(a) * 7, 2, k % 2 ? L.lei : shade(L.lei, .35)); }
+    // head and the same happy face for everyone
+    box(g, 22, 26, 20, 20, skin, 5);
+    circ(g, 28.3, 35, 1.45, '#1f1a17'); circ(g, 35.7, 35, 1.45, '#1f1a17');
+    g.strokeStyle = '#1f1a17'; g.lineWidth = 1.3; g.beginPath(); g.arc(32, 37.2, 4.3, .18 * Math.PI, .82 * Math.PI); g.stroke();
+    circ(g, 25.5, 39.5, 1.6, 'rgba(230,90,90,.25)'); circ(g, 38.5, 39.5, 1.6, 'rgba(230,90,90,.25)');
+    // hair
+    const covered = hasHat && ['ghutra', 'scarf', 'wrap', 'gele', 'turban', 'hood', 'hoodpt', 'kokoshnik', 'toque', 'chullo', 'papakhi'].includes(L.hat.t);
+    if (!covered) {
+      box(g, 21, 24, 22, 7, hair, 4); box(g, 21, 28, 2.6, 8, hair); box(g, 40.4, 28, 2.6, 8, hair);
+      if (L.hair === 'bun') circ(g, 32, 22, 5, hair);
+      if (L.hair === 'braids') { box(g, 19.5, 31, 3.4, 28, hair, 1.6); box(g, 41.1, 31, 3.4, 28, hair, 1.6); circ(g, 21.2, 59, 1.7, '#e74c3c'); circ(g, 42.8, 59, 1.7, '#e74c3c'); }
+      if (L.hair === 'long') { box(g, 19.5, 28, 4, 20, hair, 2); box(g, 40.5, 28, 4, 20, hair, 2); }
+    }
+    if (hasHat) hat(g, L.hat);
+    if (L.flower) { for (let a = 0; a < 5; a++) circ(g, 41 + Math.cos(a * 1.257) * 2.2, 28 + Math.sin(a * 1.257) * 2.2, 1.7, L.flower); circ(g, 41, 28, 1.2, '#f7dc6f'); }
+    // arms and hands
+    const ang = [10, 62, 152][frame], sleeve = L.sleeve || (L.robe ? L.robe.c : topC), aw = L.wide ? 10 : 7.5;
+    for (const side of [-1, 1]) {
+      g.save(); g.translate(side < 0 ? 21.5 : 42.5, 48); g.rotate(side < 0 ? ang * Math.PI / 180 : -ang * Math.PI / 180);
+      box(g, -aw / 2, -2, aw, 20, (L.poncho && frame === 0) ? L.poncho.c : sleeve, 2.5);
+      if (L.puff) circ(g, 0, 1, 5, L.puff);
+      if (L.cuffs) box(g, -aw / 2, 15, aw, 3, L.cuffs);
+      hand(g, frame, side < 0 ? -1 : 1, skin, skinD);
+      g.restore();
+    }
+  }
+  // the American Sign Language "I love you": thumb, index and pinky up; middle and ring folded down; palm facing out
+  function hand(g, frame, t, skin, line) {
+    const L = 17.5;
+    g.lineWidth = .9; g.strokeStyle = line;
+    const part = (x, y, w, h, r) => { rr(g, x, y, w, h, r); g.fillStyle = skin; g.fill(); g.stroke(); };
+    if (frame < 2) { part(-4, L, 8, 7, 2.5); return; }
+    // fingers point away from the shoulder (+y); thumb toward the head (side t)
+    part(t > 0 ? 1.2 : -3.9, L + 7, 2.7, 9, 1.3);      // index
+    part(t > 0 ? -4.4 : 1.8, L + 7, 2.6, 7.5, 1.3);    // pinky
+    part(-5, L - .5, 10, 9.5, 3);                       // palm
+    g.fillStyle = line; g.fillRect(t > 0 ? -1.9 : -1.6, L + 7.3, 3.5, 1.1); // middle and ring folded
+    part(t > 0 ? 3.5 : -10, L + 1.5, 6.5, 3, 1.4);      // thumb, out to the side
+  }
+  function hat(g, H) {
+    const c = H.c, c2 = H.c2 || shade(c, -.25), dk = shade(c, -.22);
+    switch (H.t) {
+      case 'conical': poly(g, [[32, 9], [7, 31], [57, 31]], c); g.strokeStyle = dk; g.lineWidth = .8; for (let k = 1; k < 4; k++) { g.beginPath(); g.moveTo(32, 9); g.lineTo(7 + k * 12.5, 31); g.stroke(); } break;
+      case 'beret': g.fillStyle = c; g.beginPath(); g.ellipse(31, 25.5, 12.5, 5, -.12, 0, 7); g.fill(); box(g, 31, 18.5, 1.6, 3, c); break;
+      case 'tam': g.fillStyle = c; g.beginPath(); g.ellipse(32, 25, 12, 5, 0, 0, 7); g.fill(); box(g, 21, 26, 22, 3, dk); circ(g, 32, 19.5, 2.6, c2); break;
+      case 'cap': box(g, 21, 21, 22, 9, c, 5); g.fillStyle = dk; g.beginPath(); g.ellipse(32, 29.5, 11.5, 2.4, 0, 0, 7); g.fill(); break;
+      case 'toque': box(g, 21, 18, 22, 13, c, 7); box(g, 20.5, 26, 23, 5.5, c2, 1.5); circ(g, 32, 16.5, 3.6, c2); break;
+      case 'chullo': box(g, 21, 18, 22, 13, c, 7); box(g, 20, 28, 4.5, 13, c, 2); box(g, 39.5, 28, 4.5, 13, c, 2); for (let k = 0; k < 3; k++) box(g, 21, 21 + k * 3.5, 22, 1.3, c2); circ(g, 32, 16.5, 3, c2); break;
+      case 'flowers': for (let k = 0; k < 7; k++) { const x = 21 + k * 3.7, y = 25 - Math.sin(k / 6 * Math.PI) * 3.5; circ(g, x, y, 2.6, k % 2 ? c2 : c); circ(g, x, y, .9, '#f7dc6f'); } break;
+      case 'kokoshnik': g.fillStyle = c; g.beginPath(); g.moveTo(19, 32); g.quadraticCurveTo(19, 13, 32, 11); g.quadraticCurveTo(45, 13, 45, 32); g.closePath(); g.fill(); g.strokeStyle = c2; g.lineWidth = 1.6; g.stroke(); for (let k = 0; k < 5; k++) circ(g, 24 + k * 4, 20 + Math.abs(2 - k) * 1.6, 1.1, c2); break;
+      case 'ghutra': box(g, 19, 23, 26, 9, c, 4); box(g, 19, 28, 4, 22, c); box(g, 41, 28, 4, 22, c); if (H.check) { g.fillStyle = H.check; for (let y = 24; y < 32; y += 3) for (let x = 20 + (y % 2); x < 44; x += 3) g.fillRect(x, y, 1.2, 1.2); } box(g, 20, 23.5, 24, 3, c2, 1.5); break;
+      case 'scarf': g.fillStyle = c; g.beginPath(); g.moveTo(19, 44); g.quadraticCurveTo(17, 20, 32, 20); g.quadraticCurveTo(47, 20, 45, 44); g.lineTo(42, 44); g.quadraticCurveTo(43, 27, 32, 27); g.quadraticCurveTo(21, 27, 22, 44); g.closePath(); g.fill(); break;
+      case 'wrap': g.fillStyle = c; g.beginPath(); g.ellipse(32, 23, 12.5, 8.5, 0, 0, 7); g.fill(); box(g, 20, 24, 24, 6, c, 3); circ(g, 36, 16.5, 3.3, shade(c, -.12)); break;
+      case 'gele': g.fillStyle = c; g.beginPath(); g.moveTo(19, 30); g.quadraticCurveTo(6, 16, 14, 9); g.quadraticCurveTo(32, 18, 50, 9); g.quadraticCurveTo(58, 16, 45, 30); g.closePath(); g.fill(); g.strokeStyle = dk; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(18 + k * 4, 27 - k * 3); g.quadraticCurveTo(32, 20 - k * 2, 46 - k * 4, 27 - k * 3); g.stroke(); } break;
+      case 'turban': g.fillStyle = c; g.beginPath(); g.ellipse(32, 23.5, 12.5, 8, 0, 0, 7); g.fill(); g.strokeStyle = dk; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(20.5, 27 - k * 3.5); g.quadraticCurveTo(32, 21 - k * 3, 43.5, 27 - k * 3.5); g.stroke(); } break;
+      case 'straw': box(g, 23, 17, 18, 11, c, 4); box(g, 23, 24, 18, 3, c2 || K_); g.fillStyle = c; g.beginPath(); g.ellipse(32, 28.5, 21, 3.6, 0, 0, 7); g.fill(); break;
+      case 'cowboy': box(g, 23, 15, 18, 13, c, 5); box(g, 30.5, 15, 3, 4, dk); box(g, 23, 24, 18, 2.4, dk); g.fillStyle = c; g.beginPath(); g.moveTo(9, 25); g.quadraticCurveTo(32, 33, 55, 25); g.quadraticCurveTo(32, 30, 9, 25); g.fill(); g.beginPath(); g.ellipse(32, 28, 19, 3, 0, 0, 7); g.fill(); break;
+      case 'cordobes': box(g, 23, 17, 18, 10, c, 1); box(g, 23, 24, 18, 2, K_ === c ? '#444' : K_); box(g, 10, 26, 44, 2.6, c, 1.3); break;
+      case 'tubeteika': box(g, 23, 20, 18, 9, c, 1.5); g.strokeStyle = c2; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(26 + k * 6, 24.5, 2, 0, 7); g.stroke(); } break;
+      case 'mongol': box(g, 21, 17, 22, 13, c, 7); box(g, 20, 25, 24, 6, c2, 2.5); circ(g, 32, 15.5, 2.4, GOLD); break;
+      case 'kalpak': poly(g, [[22, 29], [25, 10], [39, 10], [42, 29]], c); box(g, 24, 9, 16, 3, c, 1.5); g.strokeStyle = c2; g.lineWidth = 1; g.beginPath(); g.moveTo(24, 26); g.lineTo(27, 13); g.moveTo(40, 26); g.lineTo(37, 13); g.stroke(); box(g, 21, 26, 22, 3.5, c2, 1.5); break;
+      case 'kufi': box(g, 22, 20, 20, 9, c, 2); break;
+      case 'topi': poly(g, [[22, 29], [22, 21], [42, 18], [42, 29]], c); g.save(); g.beginPath(); g.rect(22, 18, 20, 11); g.clip(); pattern(g, 'zig', c2, GOLD, 22, 18, 42, 29); g.restore(); break;
+      case 'cylcap': box(g, 24, 17, 16, 12, c, 2.5); break;
+      case 'papakhi': box(g, 21, 13, 22, 17, c, 3); g.fillStyle = dk; for (let y = 15; y < 29; y += 3) for (let x = 22 + (y % 2) * 1.5; x < 43; x += 3) g.fillRect(x, y, 1.1, 1.1); break;
+      case 'bonnet': box(g, 21, 21, 22, 11, c, 5); poly(g, [[21, 27], [14, 25], [21, 32]], c); poly(g, [[43, 27], [50, 25], [43, 32]], c); break;
+      case 'hood': box(g, 20, 44, 24, 3, c2); g.strokeStyle = c2; g.lineWidth = 3; g.beginPath(); g.arc(32, 36, 12, Math.PI * .95, Math.PI * 2.05); g.stroke(); break;
+      case 'hoodpt': g.strokeStyle = c; g.lineWidth = 3; g.beginPath(); g.moveTo(21, 44); g.lineTo(21, 30); g.quadraticCurveTo(32, 18, 43, 30); g.lineTo(43, 44); g.stroke(); break;
+      case 'basotho': poly(g, [[32, 9], [15, 31], [49, 31]], c); circ(g, 32, 9, 2.6, c); g.strokeStyle = dk; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.moveTo(32 - (k + 1) * 4, 13 + k * 5.5); g.lineTo(32 + (k + 1) * 4, 13 + k * 5.5); g.stroke(); } break;
+      case 'vueltiao': box(g, 23, 17, 18, 10, c, 3); g.fillStyle = c; g.beginPath(); g.ellipse(32, 28, 20, 3.4, 0, 0, 7); g.fill(); g.strokeStyle = c2; g.lineWidth = 1; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(32, 28, 8 + k * 4.5, 1.6 + k * .6, 0, 0, 7); g.stroke(); } box(g, 23, 20, 18, 1.3, c2); box(g, 23, 24, 18, 1.3, c2); break;
+      case 'bowler': g.fillStyle = c; g.beginPath(); g.ellipse(32, 20.5, 7.5, 7, 0, Math.PI, 0); g.fill(); box(g, 24.5, 20, 15, 4, c); box(g, 21.5, 23, 21, 2.4, c, 1.2); break;
+      case 'tembel': poly(g, [[24, 27], [25, 17], [39, 17], [40, 27]], c); g.fillStyle = c; g.beginPath(); g.moveTo(17, 31); g.quadraticCurveTo(32, 24, 47, 31); g.quadraticCurveTo(32, 27, 17, 31); g.fill(); box(g, 18, 26, 28, 4, c, 2); break;
+      case 'feather': box(g, 23, 17, 18, 10, c, 3); box(g, 23, 23, 18, 2, GOLD); box(g, 18, 26, 28, 2.6, c, 1.3); g.strokeStyle = '#f4f6f6'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(39, 22); g.quadraticCurveTo(44, 14, 47, 9); g.stroke(); break;
+    }
+  }
+
+  // ---------- the atlas (built in small batches right after load) ----------
+  const atlasC = document.createElement('canvas'); atlasC.width = ATLAS; atlasC.height = ATLAS;
+  const ac = atlasC.getContext('2d');
+  const cellC = document.createElement('canvas'); cellC.width = FW; cellC.height = FH;
+  const cc = cellC.getContext('2d');
+  let atlasReady = false, atlasTex = null;
+  function buildAtlas() {
+    let i = 0;
+    const step = () => {
+      const end = Math.min(PLACES.length, i + 24);
+      for (; i < end; i++) for (let f = 0; f < 3; f++) {
+        const k = i * 3 + f, x = (k % ACOLS) * FW, y = Math.floor(k / ACOLS) * FH;
+        cc.clearRect(0, 0, FW, FH); drawPerson(cc, PLACES[i], f);
+        ac.save(); ac.shadowColor = 'rgba(10,8,20,.6)'; ac.shadowBlur = 2.2; ac.drawImage(cellC, x, y); ac.restore();
+      }
+      if (i < PLACES.length) setTimeout(step, 0);
+      else {
+        atlasTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, atlasTex);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, atlasC);
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        atlasReady = true;
+      }
+    };
+    setTimeout(step, 400);
+  }
+  buildAtlas();
+  const figBuf = gl.createBuffer();
+
+  // ---------- who appears, and when ----------
+  const people = []; // {p (place), u (unit vector on Earth, body frame), t0, life, h, label}
+  const labelPool = Array.from({length: 6}, () => { const d = document.createElement('div'); d.className = 'who'; d.setAttribute('aria-hidden', 'true'); document.body.appendChild(d); return d; });
+  function placeNear(lat, lon, maxDeg = 14) {
+    const u = lla(lat, lon), lim = Math.cos(maxDeg * Math.PI / 180); let best = null, bd = lim;
+    for (const p of PLACES) for (const q of p.u) { const d = V.dot(u, q); if (d > bd) { bd = d; best = p; } }
+    return best;
+  }
+  function personFor143(f) { // a person steps up beside a 143 that just lit
+    if (!atlasReady || !f.strong) return;
+    const lat = 90 - (f.top + 3) / ROWS * 180, lon = (f.c + .5) / COLS * 360 - 180;
+    const p = placeNear(lat + 3.5, lon); if (!p) return;
+    if (people.some(q => q.p === p && T - q.t0 < q.life) || people.filter(q => q.label).length >= 5) return;
+    people.push({p, u: lla(lat - .5, lon + 6.5), t0: T, life: 5.2, h: .25, label: true});
+  }
+  let everyoneAt = -99;
+  function everyone() { // Let 143 Shine: a person in every place, arms raised
+    if (!atlasReady) return;
+    for (let i = people.length - 1; i >= 0; i--) if (!people[i].label) people.splice(i, 1);
+    const R = rot();
+    for (const p of PLACES) {
+      const w = toWorld(R, p.u[0]), facing = w[2];
+      people.push({p, u: p.u[0], t0: T + .2 + (1 - Math.max(0, facing)) * .7 + Math.random() * .35, life: 6.2, h: .12, label: false});
+    }
+    everyoneAt = T;
+  }
+  const easeBack = x => { const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+  function drawPeople(P, VW, R) {
+    for (const d of labelPool) d.style.opacity = '0';
+    if (cam || !atlasReady || !people.length) return;
+    for (let i = people.length - 1; i >= 0; i--) if (T - people[i].t0 > people[i].life) people.splice(i, 1);
+    const eye = [0, 0, dist], list = [];
+    for (const q of people) {
+      const age = T - q.t0; if (age < 0) continue;
+      const w = toWorld(R, q.u), facing = V.dot(w, V.nrm(V.sub(eye, w)));
+      if (facing < .04) continue;
+      const fin = easeBack(Math.min(1, age / .38)), fout = Math.min(1, (q.life - age) / .7);
+      const a = Math.min(1, age / .15) * Math.max(0, fout) * Math.min(1, (facing - .04) / .22);
+      const frame = age < .5 ? 0 : age < .66 ? 1 : 2;
+      const bob = frame === 2 ? Math.abs(Math.sin((age - .66) * 5.2)) * .07 * q.h : 0;
+      list.push({q, w, a, h: q.h * (aspect < 1 ? 1.3 : 1) * Math.max(.05, fin) * (.75 + .25 * facing), frame, bob});
+    }
+    list.sort((x, y) => x.w[2] - y.w[2]);
+    const arr = new Float32Array(list.length * 6 * 9); let j = 0;
+    const cw = FW / ATLAS, ch = FH / ATLAS;
+    for (const it of list) {
+      const k = it.q.p.i * 3 + it.frame, u0 = (k % ACOLS) * cw, v0 = Math.floor(k / ACOLS) * ch, u1 = u0 + cw, v1 = v0 + ch;
+      const A = [it.w[0], it.w[1] + it.bob, it.w[2]];
+      for (const [cx, cy, uu, vv] of [[-.5, 0, u0, v1], [.5, 0, u1, v1], [.5, 1, u1, v0], [-.5, 0, u0, v1], [.5, 1, u1, v0], [-.5, 1, u0, v0]]) {
+        arr.set([A[0], A[1], A[2], cx, cy, it.h, it.a, uu, vv], j); j += 9;
+      }
+    }
+    gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    gl.useProgram(figP.p);
+    gl.uniformMatrix4fv(figP.u.uP, false, P); gl.uniformMatrix4fv(figP.u.uV, false, VW);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.uniform1i(figP.u.uTex, 0);
+    const a1 = figP.a('aA'), a2 = figP.a('aQ'), a3 = figP.a('aT');
+    gl.bindBuffer(gl.ARRAY_BUFFER, figBuf); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(a1); gl.vertexAttribPointer(a1, 3, gl.FLOAT, false, 36, 0);
+    gl.enableVertexAttribArray(a2); gl.vertexAttribPointer(a2, 4, gl.FLOAT, false, 36, 12);
+    gl.enableVertexAttribArray(a3); gl.vertexAttribPointer(a3, 2, gl.FLOAT, false, 36, 28);
+    gl.drawArrays(gl.TRIANGLES, 0, list.length * 6);
+    gl.disableVertexAttribArray(a1); gl.disableVertexAttribArray(a2); gl.disableVertexAttribArray(a3);
+    gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.blendFunc(gl.ONE, gl.ONE);
+    // name tags under the people who came with a 143
+    const b = cv.getBoundingClientRect(); let n = 0;
+    const PV = (m, v) => [0, 1, 2, 3].map(r => m[r] * v[0] + m[4 + r] * v[1] + m[8 + r] * v[2] + m[12 + r] * v[3]);
+    for (const it of list) {
+      if (!it.q.label || n >= labelPool.length || it.a < .05) continue;
+      const vv = PV(VW, [it.w[0], it.w[1], it.w[2], 1]), cl = PV(P, vv);
+      const x = b.left + (cl[0] / cl[3] * .5 + .5) * b.width, y = b.top + (1 - (cl[1] / cl[3] * .5 + .5)) * b.height;
+      const d = labelPool[n++]; const txt = '🤟 ' + it.q.p.name;
+      if (d.textContent !== txt) d.textContent = txt;
+      d.style.transform = `translate(${x.toFixed(1)}px,${(y + 3).toFixed(1)}px) translateX(-50%)`; d.style.opacity = (Math.min(1, it.a) * .95).toFixed(2);
+    }
+  }
+
+  const dot = $('#beatDot'); // (the tempo button was removed; kept null-safe)
   let last = performance.now(), dragging = false;
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (playing) {
       if (song.on && actx) T = song.tAnchor + (actx.currentTime - song.aAnchor); else T += dt;
-      yaw += spin * dt;
+      if (ride) { /* the Earth holds still while you ride */ }
+      else if (yawAnim) {
+        const u = Math.min(1, (performance.now() - yawAnim.t0) / yawAnim.dur), e = u < .5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
+        yaw = yawAnim.from + (yawAnim.to - yawAnim.from) * e;
+        if (u >= 1) { yawAnim = null; startMission(); }
+      } else yaw += spin * dt;
+      if (!ride) { // Orion lifts off each time Florida turns into view (rested between flights)
+        const ph = kscPhi(rot());
+        if (!mission && !yawAnim && ph !== null && prevPhi !== null && prevPhi < -.55 && ph >= -.55 && T - lastEnd > 20) startMission();
+        if (!mission && !yawAnim && T > 2.5 && T < 3 && lastEnd < 0 && ph !== null && ph > -.9 && ph < .3) startMission();
+        prevPhi = ph;
+      }
       schedule();
       rainAcc += dt; let dirty = false;
       while (rainAcc > TICK) { rainTick(T); rainAcc -= TICK; dirty = true; }
@@ -646,13 +1992,14 @@ function main() {
     }
     const ph = (T - beat0) / beatLen, fr = ph - Math.floor(ph), down = (Math.floor(ph) % 4 + 4) % 4 === 0;
     const beatEnv = Math.exp(-fr * 7) * (down ? 1 : .6);
-    dot.style.opacity = (.25 + .75 * beatEnv).toFixed(2);
-    if (!dragging) {
+    if (dot) dot.style.opacity = (.25 + .75 * beatEnv).toFixed(2);
+    if (!dragging && !ride) {
       yaw += vYaw * dt; pitch += vPitch * dt;
       vYaw *= Math.exp(-dt * 2.5); vPitch *= Math.exp(-dt * 2.5);
       pitch += (Math.max(-.2, Math.min(.75, pitch)) - pitch) * Math.min(1, dt * 2);
     }
     pitch = Math.max(-1.25, Math.min(1.25, pitch));
+    if (ride) rideUpdate(dt); else updateMission(rot());
     draw(playing ? beatEnv : 0);
     requestAnimationFrame(frame);
   }
@@ -665,13 +2012,22 @@ function main() {
   cv.addEventListener('pointerdown', e => {
     cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY});
     if (ptrs.size === 1) { dragging = true; downAt = {x: e.clientX, y: e.clientY, t: performance.now(), moved: 0}; vYaw = vPitch = 0; cv.classList.add('drag'); }
-    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; downAt = null; }
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); zoom0 = zoom; if (ride) ride.zoom0 = ride.zoom; downAt = null; }
   });
   cv.addEventListener('pointermove', e => {
     const p = ptrs.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; zoom = Math.max(.6, Math.min(2.2, zoom0 * Math.hypot(a.x - b.x, a.y - b.y) / pinch0)); fit(); return; }
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], q = Math.hypot(a.x - b.x, a.y - b.y) / pinch0;
+      if (ride) { ride.zoom = Math.max(.5, Math.min(3, ride.zoom0 / q)); return; }
+      zoom = Math.max(.6, Math.min(2.2, zoom0 * q)); fit(); return;
+    }
     const k = 3.2 / cv.getBoundingClientRect().height;
+    if (ride) {
+      ride.ly -= dx * k; ride.lp = Math.max(-1.3, Math.min(1.3, ride.lp + dy * k));
+      if (downAt) downAt.moved += Math.abs(dx) + Math.abs(dy);
+      return;
+    }
     yaw += dx * k; pitch += dy * k;
     vYaw = dx * k * 60; vPitch = dy * k * 60;
     if (downAt) downAt.moved += Math.abs(dx) + Math.abs(dy);
@@ -680,13 +2036,14 @@ function main() {
     ptrs.delete(e.pointerId);
     if (ptrs.size === 0) {
       dragging = false; cv.classList.remove('drag');
-      if (downAt && downAt.moved < 8 && performance.now() - downAt.t < 400) tap(e.clientX, e.clientY);
+      if (downAt && downAt.moved < 8 && performance.now() - downAt.t < 400) { if (!ride) tap(e.clientX, e.clientY); else if (document.body.classList.contains('clean')) setClean(false); }
       downAt = null;
     }
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  cv.addEventListener('wheel', e => { e.preventDefault(); zoom = Math.max(.6, Math.min(2.2, zoom * Math.exp(-e.deltaY * .0012))); fit(); }, {passive: false});
+  cv.addEventListener('wheel', e => { e.preventDefault(); if (ride) { ride.zoom = Math.max(.5, Math.min(3, ride.zoom * Math.exp(e.deltaY * .0012))); return; } zoom = Math.max(.6, Math.min(2.2, zoom * Math.exp(-e.deltaY * .0012))); fit(); }, {passive: false});
   let oceanTold = false;
+  let tapsCounted = 0;
   function tap(x, y) {
     const p = pick(x, y);
     if (!p) { if (document.body.classList.contains('clean')) setClean(false); return; }
@@ -694,20 +2051,20 @@ function main() {
     const spot = nearestLand(p);
     if (!spot) { if (!oceanTold) { toast('143s only bloom on land. Try a continent, or Hawaii.'); oceanTold = true; } return; }
     const k = Math.ceil((T + .45 - beat0) / beatLen); // land on the next beat
-    flares.forEach(f => { if (f.c === spot.c && !f.lit) f.c = -1; });
-    for (let i = flares.length - 1; i >= 0; i--) if (flares[i].c < 0) flares.splice(i, 1);
+    for (let i = flares.length - 1; i >= 0; i--) if (flares[i].c === spot.c && !flares[i].lit) { cols[spot.c].held = false; flares.splice(i, 1); }
     flares.push({c: spot.c, top: spot.top, ign: beat0 + k * beatLen, spawn: T, s: 1.5, hold: 3 * beatLen, decay: 2 * beatLen, strong: true});
+    if (++tapsCounted <= 20) track('tap-143', 'Tapped land to light a 143');
   }
 
   // ---------- controls ----------
-  const playBtn = $('#play'), palBtn = $('#pal'), reelBtn = $('#reel'), recBtn = $('#rec');
+  const playBtn = $('#play'), reelBtn = $('#reel'), recBtn = $('#rec');
   function setPlay(v) {
     playing = v;
     if (song.on && actx) { try { v ? actx.resume() : actx.suspend(); } catch (e) {} }
     playBtn.querySelector('.lbl').textContent = v ? 'Pause' : 'Play';
     $('#playIcon').setAttribute('d', v ? 'M8 5v14M16 5v14' : 'M7 4.5v15l12-7.5z');
   }
-  function setPal(v) { palette = v; palBtn.querySelector('.lbl').textContent = v ? 'Matrix rain' : 'Rainbow rain'; }
+  function setPal(v) { palette = v; }
   function setReel(v) {
     reel = v; document.body.classList.toggle('reel', v); reelBtn.setAttribute('aria-pressed', String(v));
     requestAnimationFrame(resize);
@@ -720,12 +2077,22 @@ function main() {
     } catch (e) { toast('Full screen is not available in this view.'); }
   }
   playBtn.onclick = () => setPlay(!playing);
-  function sendLove() { if (!playing) setPlay(true); if (song.on) { const k = Math.ceil((T + .5 - beat0) / beatLen); addFlare(randomLand(), beat0 + k * beatLen, {s: 1.35, hold: 2.6 * beatLen, decay: 1.6 * beatLen, strong: true}); } else heartbeatSoon(); }
+  function sendLove() { track('light-143', 'Let 143 Shine'); flashAt = performance.now(); if (!playing) setPlay(true); everyone(); if (song.on) { const k = Math.ceil((T + .5 - beat0) / beatLen); addFlare(randomLand(), beat0 + k * beatLen, {s: 1.35, hold: 2.6 * beatLen, decay: 1.6 * beatLen, strong: true}); } else heartbeatSoon(); }
   $('#send').onclick = sendLove;
-  palBtn.onclick = () => setPal(palette ? 0 : 1);
+  $('#moonBtn').onclick = () => { ride ? endRide() : startRide(); };
   reelBtn.onclick = () => setReel(!reel);
   $('#clean').onclick = () => setClean(true);
   $('#fs').onclick = full;
+  // share: the phone's share sheet where there is one, otherwise copy the link
+  const SHARE = {title: 'Love in the code', text: '143 means “I love you.” A Christmas gift for you: our pale blue dot, held in love. 🌍', url: 'https://143world.org/joy/'};
+  $('#share').onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share(SHARE); track('sent-143-share', 'Sent a 143 (share sheet)'); return; }
+      catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(SHARE.text + ' ' + SHARE.url); track('sent-143-link', 'Sent a 143 (copied link)'); toast('Link copied. Paste it to someone you love.'); }
+    catch (e) { toast('Share this link: 143world.org/joy', 6000); }
+  };
   setPlay(playing);
   setBpm(bpm, false);
   if (reduce) toast('Motion is paused because your device asks for reduced motion. Press play to start.', 5000);
@@ -750,13 +2117,10 @@ function main() {
     if (taps.length >= 8) {
       setBpm(v, false);
       // the first tap was a "1": line the bars up with it
-      const first = taps.find(x => true), n = Math.round((T - first.t) / beatLen);
-      beat0 = T - n * beatLen - ((T - first.t) - n * beatLen);
-      beat0 = first.t; nextBeat = Math.ceil((T - beat0) / beatLen); phraseBase = 0;
+      beat0 = taps[0].t; nextBeat = Math.ceil((T - beat0) / beatLen); phraseBase = 0;
       tapInfo.textContent = `Locked: ${bpm} BPM. Keep tapping to refine, or press Done.`;
     } else tapInfo.textContent = `About ${v} BPM… ${8 - taps.length} more`;
   }
-  $('#tempoBtn').onclick = () => openTempo(pop.hidden);
   $('#tempoDone').onclick = () => openTempo(false);
   $('#tap').addEventListener('pointerdown', e => { e.preventDefault(); doTap(); });
   $('#tap').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); doTap(); } });
@@ -765,6 +2129,7 @@ function main() {
   addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input,textarea')) return;
     const k = e.key.toLowerCase();
+    if ((!$('#about').hidden || !$('#welcomeBg').hidden) && k !== 'escape') return; // reading the welcome or About: no shortcuts
     if (k === ' ') { e.preventDefault(); sendLove(); }
     else if (k === 't') doTap();
     else if (k === 'p') setPlay(!playing);
@@ -772,12 +2137,14 @@ function main() {
     else if (k === 'r') setReel(!reel);
     else if (k === 'h') setClean(!document.body.classList.contains('clean'));
     else if (k === 'f') full();
-    else if (k === 'escape') { closeClip(); openTempo(false); openMusic(false); }
+    else if (k === 'a') { ride ? endRide() : startRide(); }
+    else if (k === 'escape') { if (!$('#welcomeBg').hidden) { closeWelcome('skip'); return; } if (!$('#about').hidden) { openAbout(false); return; } closeClip(); openTempo(false); openMusic(false); if (ride) endRide(); }
     wake();
   });
 
   let idleT = 0;
-  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!rec && pop.hidden && $('#music').hidden) document.body.classList.add('idle'); }, 3800); }
+  let firstLookUntil = performance.now() + 12000; // time to read the intro before anything fades
+  function wake() { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!rec && pop.hidden && $('#music').hidden && $('#about').hidden && $('#welcomeBg').hidden) document.body.classList.add('idle'); }, Math.max(3800, firstLookUntil - performance.now())); }
   ['pointermove', 'pointerdown'].forEach(ev => addEventListener(ev, wake, {passive: true}));
   wake();
   setTimeout(() => $('#hint').classList.add('gone'), 9000);
@@ -844,6 +2211,7 @@ function main() {
     }
   }
   function songStart() {
+    track('music-box', 'Played the music box');
     if (!ensureAudio()) { toast('Audio is not available in this browser.'); return; }
     try { actx.resume(); } catch (e) {}
     if (song.on) songStop(true); else song.saved = bpm;
@@ -857,7 +2225,7 @@ function main() {
     clearInterval(song.timer); song.timer = setInterval(pump, 40); pump();
     if (!playing) setPlay(true);
     $('#songBtn').textContent = 'Stop'; $('#musicBtn').classList.add('on');
-    $('#bpmLbl').textContent = `${bpm} BPM`; $('#bpm').value = bpm;
+    $('#bpm').value = bpm;
   }
   function songStop(restarting) {
     if (!song.on) return;
@@ -876,26 +2244,68 @@ function main() {
 
   const TRACKS = [
     {t: 'joy (feat. Joe Bae)', a: 'Alabaster Co.', q: 'joy Alabaster Co Joe Bae', note: 'from FRUIT'},
-    {t: 'Joy to the World', a: 'Whitney Houston', q: 'Joy to the World Whitney Houston', note: 'from The Preacher’s Wife'},
+    {t: 'Ode to Joy to the World', a: 'The Piano Guys', q: 'Ode to Joy to the World The Piano Guys', note: '', yt: 'https://www.youtube.com/watch?v=JyVEKsNFDjw'},
+    {t: 'Joy to the World', a: 'Whitney Houston', q: 'Joy to the World Whitney Houston', note: ''},
+    {t: 'Joy to the World', a: 'Dolly Parton', q: 'Joy to the World Dolly Parton', note: ''},
     {t: 'Joy to the World', a: 'Pentatonix', q: 'Joy to the World Pentatonix', note: 'a cappella'},
-    {t: 'Joy to the World (Joyful, Joyful)', a: 'Phil Wickham', q: 'Joy to the World Joyful Joyful Phil Wickham', note: ''},
+    {t: 'Joy to the World', a: 'Temple Praise Band', q: '', note: '', yt: 'https://www.youtube.com/watch?v=RihPNxg15IU', ytOnly: true},
     {t: 'Joy to the World', a: 'Forrest Frank', q: 'Joy to the World Forrest Frank', note: ''}
   ];
   const esc = x => String(x).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   $('#tracks').innerHTML = TRACKS.map(k => {
     const q = encodeURIComponent(k.q);
-    return `<li><div><b>${esc(k.t)}</b> <small>· ${esc(k.a)}${k.note ? ', ' + esc(k.note) : ''}</small></div><div class="links">
+    const yt = k.yt || `https://www.youtube.com/results?search_query=${q}`;
+    return `<li><div><b>${esc(k.t)}</b> <small>· ${esc(k.a)}${k.note ? ', ' + esc(k.note) : ''}</small></div><div class="links">${k.ytOnly ? '' : `
       <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a>
-      <a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a>
-      <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a></div></li>`;
+      <a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a>`}
+      <a href="${esc(yt)}" target="_blank" rel="noopener">YouTube</a></div></li>`;
   }).join('');
-  function openMusic(v) { if (v) openTempo(false); $('#music').hidden = !v; if (v) $('#songBtn').focus(); }
+  function openMusic(v) { if (v) { openTempo(false); openAbout(false); } $('#music').hidden = !v; if (v) $('#songBtn').focus(); }
+  let aboutFrom = null;
+  function openAbout(v) {
+    const el = $('#about'); if (v === !el.hidden) return;
+    if (v) { openMusic(false); openTempo(false); aboutFrom = document.activeElement; el.hidden = false; $('#aboutDone').focus({preventScroll: true}); el.scrollTop = 0; track('about', 'Opened About'); }
+    else { el.hidden = true; if (aboutFrom && aboutFrom.focus) aboutFrom.focus(); aboutFrom = null; }
+  }
+  $('#aboutBtn').onclick = () => openAbout($('#about').hidden);
+  // a welcome on the first visit: headphones on, a song of joy, then slow down and watch
+  const welcomeBg = $('#welcomeBg');
+  let welcomed = false; try { welcomed = localStorage.getItem('143-welcomed') === '1'; } catch (e) {}
+  if (/[?&#]welcome\b/.test(location.search + location.hash)) welcomed = false;
+  function closeWelcome(how) {
+    if (welcomeBg.hidden) return;
+    welcomeBg.classList.remove('show'); setTimeout(() => { welcomeBg.hidden = true; }, 450);
+    try { localStorage.setItem('143-welcomed', '1'); } catch (e) {}
+    track('welcome-' + how, how === 'music' ? 'Welcome: played the music box' : how === 'songs' ? 'Welcome: chose a song' : 'Welcome: looked around');
+    firstLookUntil = performance.now() + 12000; wake();
+    const h = $('#hint'); h.classList.remove('gone'); setTimeout(() => h.classList.add('gone'), 9000);
+  }
+  $('#wGo').onclick = () => { closeWelcome('music'); songStart(); };
+  $('#wSongs').onclick = () => { closeWelcome('songs'); openMusic(true); };
+  $('#wSkip').onclick = () => closeWelcome('skip');
+  welcomeBg.addEventListener('click', e => { if (e.target === welcomeBg) closeWelcome('skip'); });
+  $('#welcome').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...$('#welcome').querySelectorAll('button')], i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+  if (!welcomed) setTimeout(() => { welcomeBg.hidden = false; requestAnimationFrame(() => welcomeBg.classList.add('show')); $('#wGo').focus({preventScroll: true}); }, 700);
+  $('#aboutLink').addEventListener('click', e => { e.preventDefault(); openAbout(true); });
+  $('#aboutDone').onclick = () => openAbout(false);
+  $('#about').addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const f = [...$('#about').querySelectorAll('a[href],button')], i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+  });
+  addEventListener('pointerdown', e => { if (!$('#about').hidden && !e.target.closest('#about,#aboutBtn,#aboutLink')) openAbout(false); });
   $('#musicBtn').onclick = () => openMusic($('#music').hidden);
   $('#musicDone').onclick = () => openMusic(false);
 
   // ---------- recording ----------
   let dl = null;
-  (async () => { try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) { dl = null; } recBtn.hidden = !dl; $('#tempoBtn').hidden = !dl; })();
+  (async () => { try { if (window.claude && claude.use) dl = await claude.use('downloads'); } catch (e) { dl = null; } recBtn.hidden = !dl; })();
   let clipAudio = false, rec = null, chunks = [], recStart = 0, recTick = 0, clipBlob = null, clipExt = 'webm';
   const MAX_SEC = 30; let recMax = MAX_SEC;
   function mime(audio) {
