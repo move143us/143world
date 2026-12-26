@@ -2156,7 +2156,7 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
   const SHARE = {title: 'Love in the code', text: 'I’m sending you a 143 🤟 (“I love you”). Tap the Earth to light one up, then pass a 143 forward.', url: 'https://143world.org/joy/?ref=sent'};
   $('#share').onclick = async () => {
     if (navigator.share) {
-      try { await navigator.share({title: SHARE.title, text: SHARE.text + '\n' + SHARE.url}); track('sent-143-share', 'Sent a 143 (share sheet)'); return; } // the link rides inside the text: Messages on a Mac drops the text when a separate url is given
+      try { await navigator.share({text: SHARE.text + '\n' + SHARE.url}); track('sent-143-share', 'Sent a 143 (share sheet)'); return; } // the link rides inside the text: Messages on a Mac drops the text when a separate url is given
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(SHARE.text + ' ' + SHARE.url); track('sent-143-link', 'Sent a 143 (copied link)'); toast('Link copied. Paste it to someone you love.'); }
