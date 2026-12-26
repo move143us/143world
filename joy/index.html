@@ -82,6 +82,14 @@ body.reel #gl{width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);box-shadow:0
 #hint{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translateX(-50%);padding:8px 14px;border-radius:999px;background:rgba(9,11,24,.5);color:var(--dim);font-size:14px;white-space:nowrap;transition:opacity 1.2s}
 #hint.gone{opacity:0}
 #hint{z-index:3;pointer-events:none;background:rgba(9,11,24,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#nudge{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 70px);transform:translate(-50%,10px);z-index:4;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(9,11,24,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);font-size:15px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s,transform .6s}
+#nudge.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#nudge button{font:inherit;cursor:pointer;border:0;border-radius:999px;touch-action:manipulation}
+#nudgeGo{background:var(--red);color:#fff;font-weight:700;padding:10px 18px;white-space:nowrap;flex:none}
+#nudgeX{background:transparent;color:var(--dim);width:40px;height:40px;font-size:24px;line-height:1}
+#nudgeX:hover{color:var(--ink)}
+@media (max-width:700px){#nudge{bottom:calc(max(16px,env(safe-area-inset-bottom)) + 120px);white-space:normal;width:max-content;max-width:calc(100vw - 24px)}}
+body.riding #nudge{opacity:0!important;pointer-events:none!important}
 #mission{position:fixed;left:50%;top:calc(max(16px,env(safe-area-inset-top)) + 4px);transform:translateX(-50%);margin:0;padding:7px 14px;border-radius:999px;background:rgba(9,11,24,.55);color:var(--ink);font-size:13px;white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .8s;pointer-events:none}
 #mission.on{opacity:.92}
 @media (min-width:900px){#mission{left:auto;right:18px;transform:none}}
@@ -117,6 +125,7 @@ body.clean .who{display:none}
 </style>
 <p id="mission" class="ui" aria-live="polite"></p>
 <p id="hint" class="ui">Tap any land to light a 143 · then send one to someone you love</p>
+<div id="nudge" class="ui" role="status" aria-live="polite"><span>Send this to someone you love 🤟</span><button id="nudgeGo" type="button">Send 143</button><button id="nudgeX" type="button" aria-label="Not now"><span aria-hidden="true">×</span></button></div>
 <nav id="bar" class="ui fade" aria-label="Controls">
   <button id="musicBtn" type="button" aria-haspopup="dialog" title="Songs of joy"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span class="lbl">Play Music</span></button>
   <button id="send" type="button" title="Send light out from the globe, then a 1-4-3 heartbeat (Space)"><svg viewBox="0 0 24 24"><path d="M12 2.5c-1.6 2-2.3 3.2-2.3 4.3a2.3 2.3 0 0 0 4.6 0c0-1.1-.7-2.3-2.3-4.3z"/><path d="M12 9.1v1.4"/><rect x="8.5" y="10.5" width="7" height="11" rx="1"/></svg><span class="lbl">Let 143 Shine</span></button>
@@ -2121,17 +2130,33 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
     } catch (e) { toast('Full screen is not available in this view.'); }
   }
   playBtn.onclick = () => setPlay(!playing);
-  function sendLove() { track('light-143', 'Let 143 Shine'); flashAt = performance.now(); if (!playing) setPlay(true); everyone(); if (song.on) { const k = Math.ceil((T + .5 - beat0) / beatLen); addFlare(randomLand(), beat0 + k * beatLen, {s: 1.35, hold: 2.6 * beatLen, decay: 1.6 * beatLen, strong: true}); } else heartbeatSoon(); }
+  function sendLove() { track('light-143', 'Let 143 Shine'); flashAt = performance.now(); if (!playing) setPlay(true); everyone(); if (song.on) { const k = Math.ceil((T + .5 - beat0) / beatLen); addFlare(randomLand(), beat0 + k * beatLen, {s: 1.35, hold: 2.6 * beatLen, decay: 1.6 * beatLen, strong: true}); } else heartbeatSoon(); setTimeout(() => nudge('shine'), 7000); }
   $('#send').onclick = sendLove;
   $('#moonBtn').onclick = () => { ride ? endRide() : startRide(); };
   reelBtn.onclick = () => setReel(!reel);
   $('#clean').onclick = () => setClean(true);
   $('#fs').onclick = full;
   // share: the phone's share sheet where there is one, otherwise copy the link
-  const SHARE = {title: 'Love in the code', text: '143 means ‘I Love You’ 🤟. Sending you this Christmas gift: Rejoice, our world is held in love!', url: 'https://143world.org/joy/'};
+  // a gentle invitation to pass it on, at the moments people are most moved (once per visit)
+  let nudged = false, nudgeT = 0;
+  function nudge(why, tries = 0) {
+    if (nudged) return;
+    if (ride || document.body.classList.contains('clean') || document.body.classList.contains('reel') || !$('#music').hidden || !$('#about').hidden || !$('#welcomeBg').hidden) {
+      if (tries < 4) setTimeout(() => nudge(why, tries + 1), 4000);
+      return;
+    }
+    nudged = true; wake(); $('#hint').classList.add('gone');
+    $('#nudge').classList.add('show'); track('nudge-' + why, 'Send prompt shown (' + why + ')');
+    clearTimeout(nudgeT); nudgeT = setTimeout(hideNudge, 12000);
+  }
+  function hideNudge() { clearTimeout(nudgeT); $('#nudge').classList.remove('show'); }
+  $('#nudgeGo').onclick = () => { track('nudge-send', 'Tapped Send in the prompt'); hideNudge(); $('#share').click(); };
+  $('#nudgeX').onclick = hideNudge;
+  $('#share').addEventListener('click', () => { nudged = true; hideNudge(); });
+  const SHARE = {title: 'Love in the code', text: 'I’m sending you a 143 🤟 (“I love you”). Tap the Earth to light one up, then pass a 143 forward.', url: 'https://143world.org/joy/?ref=sent'};
   $('#share').onclick = async () => {
     if (navigator.share) {
-      try { await navigator.share(SHARE); track('sent-143-share', 'Sent a 143 (share sheet)'); return; }
+      try { await navigator.share({title: SHARE.title, text: SHARE.text + '\n' + SHARE.url}); track('sent-143-share', 'Sent a 143 (share sheet)'); return; } // the link rides inside the text: Messages on a Mac drops the text when a separate url is given
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     try { await navigator.clipboard.writeText(SHARE.text + ' ' + SHARE.url); track('sent-143-link', 'Sent a 143 (copied link)'); toast('Link copied. Paste it to someone you love.'); }
@@ -2278,7 +2303,10 @@ Antarctica|-80|20|parka|H|-75:90 -75:-90 -75:180 -70:-60 -70:150`;
         if (e.kind === 'mel') { bell(song.bus, t, e.m, e.d * beatLen, .2); bell(verb, t, e.m, e.d * beatLen, .06); }
         else pad(song.bus, t, e.c, e.d);
       }
-      if (++song.i >= EV.length) { song.i = 0; song.k++; }
+      if (++song.i >= EV.length) {
+        song.i = 0; song.k++;
+        if (song.k === 1) { const run = song.aAnchor, endIn = Math.max(0, song.aAnchor + L - actx.currentTime); setTimeout(() => { if (song.on && song.aAnchor === run) nudge('song'); }, endIn * 1000 + 600); } // first time through the song
+      }
     }
   }
   function songStart() {
